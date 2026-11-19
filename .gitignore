@@ -1,9 +1,53 @@
-logs
-target
-/.bsp
-/.idea
-/.idea_modules
-/.classpath
-/.project
-/.settings
-/RUNNING_PID
+# ==========================================
+# SBT & Play Framework
+# ==========================================
+target/
+project/target/
+project/project/
+lib_managed/
+src_managed/
+
+# Fichiers générés par Play / SBT
+RUNNING_PID
+logs/
+*.log
+*.hprof
+*.pid
+*.gz
+*.zip
+*.rar
+*.7z
+
+# ==========================================
+# Fichiers sensibles / locaux (secrets, config locale)
+# ==========================================
+conf/application.local.conf
+.env
+.env.*
+
+# ==========================================
+# IDE & Éditeurs (IntelliJ IDEA, VS Code, Eclipse)
+# ==========================================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.bsp/
+.metals/
+.bloop/
+.classpath
+.project
+.settings/
+
+# ==========================================
+# Système d'exploitation (Windows, macOS, Linux)
+# ==========================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+*~
