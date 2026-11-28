@@ -1,0 +1,370 @@
+@*
+ * Formulaire « Intervention » (création + édition)
+ * @param pannes        pannes (bloc « Panne liée »)
+ * @param interventions interventions (mode édition)
+ * @param ascenseurs    ascenseurs (nom + bâtiment)
+ * @param batiments     bâtiments (nom)
+ * @param creer         route POST de création d'une intervention
+ * @param modifier      route POST de modification d'une intervention (idIntervention)
+ * @param resoudre      route POST qui déclare une panne résolue (idPanne)
+ *
+ * Ancres reçues :
+ *  - #form-intervention     + a[data-panne]        → mode création
+ *  - #edition-intervention  + a[data-intervention] → mode édition
+ *@
+@(pannes: Seq[models.Panne],
+  interventions: Seq[models.Intervention],
+  ascenseurs: Seq[models.Ascenseur],
+  batiments: Seq[models.Batiment],
+  creer: Call,
+  modifier: Long => Call,
+  resoudre: Long => Call)(implicit request: RequestHeader)
+
+@import helper._
+@import play.api.libs.json._
+@import java.time.format.DateTimeFormatter
+
+@* Données injectées dans la page pour le JS *@
+@donnees = @{
+  val fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
+
+  def asc(id: Long): Option[models.Ascenseur] =
+    ascenseurs.find(_.idAscenseur.contains(id))
+
+  def nomBat(id: Long): String =
+    batiments.find(_.idBatiment.contains(id)).map(_.nom).getOrElse("")
+
+  def cat(c: String): String = c match {
+    case "ELECTRIQUE"   => "Électrique"
+    case "MECANIQUE"    => "Mécanique"
+    case "ELECTRONIQUE" => "Électronique"
+    case "AUTRE"        => "Autre"
+    case autre          => autre
+  }
+
+  val jsonPannes: Seq[(String, JsValue)] =
+    pannes.flatMap { p =>
+      p.idPanne.map { id =>
+        val batiment: String    = asc(p.idAscenseur).map(a => nomBat(a.idBatiment)).getOrElse("")
+        val ascenseur: String   = asc(p.idAscenseur).map(_.nom).getOrElse("")
+        val categorie: String   = cat(p.categorie)
+        val date: String        = p.datePanne.format(fmt)
+        val description: String = p.description.getOrElse("")
+        val urlResoudre: String = resoudre(id).url
+
+        val obj: JsValue = Json.obj(
+          "batiment"    -> batiment,
+          "ascenseur"   -> ascenseur,
+          "categorie"   -> categorie,
+          "date"        -> date,
+          "description" -> description,
+          "resoudre"    -> urlResoudre
+        )
+        id.toString -> obj
+      }
+    }
+
+  val jsonInterventions: Seq[(String, JsValue)] =
+    interventions.flatMap { i =>
+      i.idIntervention.map { id =>
+        val idPanne: Long       = i.idPanne
+        val typeInt: String     = i.`type`
+        val description: String = i.description.getOrElse("")
+        val statut: String      = i.statut
+        val debut: String       = i.dateDebut.format(fmt)
+        val fin: String         = i.dateFin.map(_.format(fmt)).getOrElse("")
+        val urlModifier: String = modifier(id).url
+
+        val obj: JsValue = Json.obj(
+          "idPanne"     -> idPanne,
+          "type"        -> typeInt,
+          "description" -> description,
+          "statut"      -> statut,
+          "debut"       -> debut,
+          "fin"         -> fin,
+          "modifier"    -> urlModifier
+        )
+        id.toString -> obj
+      }
+    }
+
+  val urlCreer: String = creer.url
+
+  val racine: JsValue = Json.obj(
+    "pannes"        -> JsObject(jsonPannes),
+    "interventions" -> JsObject(jsonInterventions),
+    "creer"         -> urlCreer
+  )
+
+  Json.stringify(racine).replace("<", "\\u003c")
+}
+
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md sm:p-space-lg scroll-mt-24"
+         id="form-intervention">
+  <!-- Ancre du mode édition -->
+  <div id="edition-intervention" class="scroll-mt-24"></div>
+
+  <!-- En-tête -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md border-b border-surface-container mb-space-md gap-space-sm">
+    <div>
+      <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Intervention</h2>
+      <span class="font-body-sm text-body-sm text-on-surface-variant">Formulaire technique d'exécution et rapport d'intervention</span>
+    </div>
+    <span id="form-mode-badge"
+          class="inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-surface-container text-on-surface-variant">
+      Aucune sélection
+    </span>
+  </div>
+
+  <!-- Message tant que rien n'est sélectionné -->
+  <p id="intervention-vide" class="font-body-md text-body-md text-on-surface-variant">
+    Choisissez « Créer une intervention » sur une panne, ou « Ouvrir » sur une de vos interventions.
+  </p>
+
+  <form id="intervention-form" method="POST" action="@creer" class="hidden">
+    @CSRF.formField
+    <input type="hidden" name="idPanne" id="intervention-panne">
+    <input type="hidden" name="type" id="intervention-type" value="CORRECTIVE">
+    <input type="hidden" name="statut" id="intervention-statut" value="PLANIFIEE">
+    <input type="hidden" name="idBatiment" value="@request.getQueryString("idBatiment").getOrElse("")">
+
+    <!-- Panne liée (lecture seule) -->
+    <div class="mb-space-md bg-surface-container-low rounded-lg p-space-md">
+      <div class="font-label-sm text-label-sm font-semibold text-on-surface-variant uppercase tracking-wider mb-space-xs">Panne liée</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm mb-space-sm">
+        <div>
+          <span class="block font-label-sm text-label-sm text-on-surface-variant">Bâtiment</span>
+          <span class="font-body-md text-body-md text-on-surface font-semibold" id="form-field-building">—</span>
+        </div>
+        <div>
+          <span class="block font-label-sm text-label-sm text-on-surface-variant">Ascenseur</span>
+          <span class="font-body-md text-body-md text-on-surface font-semibold" id="form-field-elevator">—</span>
+        </div>
+        <div>
+          <span class="block font-label-sm text-label-sm text-on-surface-variant">Catégorie</span>
+          <span class="font-body-md text-body-md text-on-surface font-semibold" id="form-field-category">—</span>
+        </div>
+        <div>
+          <span class="block font-label-sm text-label-sm text-on-surface-variant">Signalée le</span>
+          <span class="font-body-md text-body-md text-on-surface" id="form-field-reporter">—</span>
+        </div>
+      </div>
+      <div>
+        <span class="block font-label-sm text-label-sm text-on-surface-variant mb-0.5">Description de la panne</span>
+        <p class="font-body-md text-body-md text-on-surface" id="form-field-fault-desc">—</p>
+      </div>
+    </div>
+
+    <!-- Type -->
+    <div class="mb-space-md">
+      <label class="block font-label-md text-label-md text-on-surface font-semibold mb-space-sm">Type d'intervention</label>
+      <div class="inline-flex rounded-lg bg-surface-container p-1 max-w-xs w-full">
+        <button type="button" data-type="CORRECTIVE" class="type-btn flex-1 py-1.5 px-3 rounded-md font-label-md text-label-md transition-all">Corrective</button>
+        <button type="button" data-type="PREVENTIVE" class="type-btn flex-1 py-1.5 px-3 rounded-md font-label-md text-label-md transition-all">Préventive</button>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-space-md">
+      <label class="block font-label-md text-label-md text-on-surface font-semibold mb-space-sm" for="intervention-desc">
+        Description de l'intervention (travaux prévus)
+      </label>
+      <textarea id="intervention-desc" name="description" rows="2" required
+        class="w-full p-space-md bg-surface-container-lowest text-on-surface font-body-md text-body-md border border-outline-variant/60 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-secondary/20 resize-y"></textarea>
+    </div>
+
+    <!-- Section édition -->
+    <div class="hidden border-t border-surface-container pt-space-md mb-space-md" id="edit-mode-section">
+      <div class="mb-space-md">
+        <div class="flex items-center justify-between mb-space-sm">
+          <label class="font-label-md text-label-md text-on-surface font-semibold">Changer l'état de l'intervention</label>
+          <span class="font-body-sm text-body-sm text-on-surface-variant">Transitions autorisées selon l'avancement</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm max-w-xl" role="group">
+          <button type="button" data-statut="PLANIFIEE" class="statut-btn h-11 rounded-lg font-label-md text-label-md transition-colors disabled:opacity-40 disabled:cursor-not-allowed">Planifiée</button>
+          <button type="button" data-statut="EN_COURS"  class="statut-btn h-11 rounded-lg font-label-md text-label-md transition-colors disabled:opacity-40 disabled:cursor-not-allowed">En cours</button>
+          <button type="button" data-statut="TERMINEE"  class="statut-btn h-11 rounded-lg font-label-md text-label-md transition-colors disabled:opacity-40 disabled:cursor-not-allowed">Terminée</button>
+          <button type="button" data-statut="ANNULEE"   class="statut-btn h-11 rounded-lg font-label-md text-label-md transition-colors disabled:opacity-40 disabled:cursor-not-allowed">Annulée</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md mb-space-md">
+        <div>
+          <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Date de début</span>
+          <div class="h-11 px-space-md bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg flex items-center font-mono" id="form-date-start">—</div>
+        </div>
+        <div>
+          <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Date de fin</span>
+          <div class="h-11 px-space-md bg-surface-container-low text-on-surface-variant font-body-md text-body-md rounded-lg flex items-center font-mono" id="form-date-end">—</div>
+        </div>
+      </div>
+
+      <div class="mb-space-md">
+        <label class="block font-label-md text-label-md text-on-surface font-semibold mb-space-sm" for="form-tech-report">Compte rendu technique</label>
+        <textarea id="form-tech-report" name="compteRendu" rows="3"
+          class="w-full p-space-md bg-surface-container-lowest text-on-surface font-body-md text-body-md border border-outline-variant/60 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-secondary/20 resize-y"></textarea>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm">
+      <button type="submit" id="btn-action-primary"
+        class="h-11 px-space-lg rounded-lg font-label-lg text-label-lg font-semibold bg-primary text-on-primary hover:bg-primary-container transition-colors shadow-sm flex items-center justify-center gap-space-xs">
+        Créer l'intervention
+      </button>
+      <button type="submit" id="btn-action-resolve" formaction="" formnovalidate disabled
+        title="Activé lorsque le statut est marqué comme Terminée"
+        class="hidden h-11 px-space-lg rounded-lg font-label-lg text-label-lg font-semibold bg-tertiary-container text-on-tertiary hover:opacity-90 transition-opacity shadow-sm flex items-center justify-center gap-space-xs disabled:opacity-40 disabled:cursor-not-allowed">
+        <span class="material-symbols-outlined text-[18px]">task_alt</span>
+        <span>Déclarer la panne résolue</span>
+      </button>
+    </div>
+
+    <p class="mt-space-md font-body-sm text-body-sm text-on-surface-variant">
+      L'ascenseur reste en maintenance tant que l'intervention n'est pas terminée.
+    </p>
+  </form>
+</section>
+
+<script type="application/json" id="intervention-data">@Html(donnees)</script>
+
+<script>
+  (function () {
+    const data = JSON.parse(document.getElementById("intervention-data").textContent);
+
+    const form        = document.getElementById("intervention-form");
+    const vide        = document.getElementById("intervention-vide");
+    const badge       = document.getElementById("form-mode-badge");
+    const champPanne  = document.getElementById("intervention-panne");
+    const champType   = document.getElementById("intervention-type");
+    const champStat   = document.getElementById("intervention-statut");
+    const desc        = document.getElementById("intervention-desc");
+    const rapport     = document.getElementById("form-tech-report");
+    const sectionEd   = document.getElementById("edit-mode-section");
+    const btnPrinc    = document.getElementById("btn-action-primary");
+    const btnResoudre = document.getElementById("btn-action-resolve");
+    const typeBtns    = form.querySelectorAll(".type-btn");
+    const statBtns    = form.querySelectorAll(".statut-btn");
+
+    const libelles = { PLANIFIEE: "Planifiée", EN_COURS: "En cours", TERMINEE: "Terminée", ANNULEE: "Annulée" };
+    const transitions = {
+      PLANIFIEE: ["EN_COURS", "ANNULEE"],
+      EN_COURS:  ["TERMINEE", "ANNULEE"],
+      TERMINEE:  [],
+      ANNULEE:   []
+    };
+
+    function texte(id, valeur) { document.getElementById(id).textContent = valeur || "—"; }
+
+    function afficherPanne(idPanne) {
+      const p = data.pannes[idPanne] || {};
+      champPanne.value = idPanne;
+      texte("form-field-building", p.batiment);
+      texte("form-field-elevator", p.ascenseur);
+      texte("form-field-category", p.categorie);
+      texte("form-field-reporter", p.date);
+      texte("form-field-fault-desc", p.description);
+      btnResoudre.setAttribute("formaction", p.resoudre || "");
+    }
+
+    function choisirType(type) {
+      champType.value = type;
+      typeBtns.forEach(function (b) {
+        const actif = b.dataset.type === type;
+        b.classList.toggle("bg-surface-container-lowest", actif);
+        b.classList.toggle("shadow-sm", actif);
+        b.classList.toggle("font-semibold", actif);
+        b.classList.toggle("text-on-surface", actif);
+        b.classList.toggle("text-on-surface-variant", !actif);
+        b.classList.toggle("font-medium", !actif);
+      });
+    }
+
+    function choisirStatut(statut) {
+      champStat.value = statut;
+      statBtns.forEach(function (b) {
+        const actif = b.dataset.statut === statut;
+        b.classList.toggle("bg-secondary", actif);
+        b.classList.toggle("text-on-secondary", actif);
+        b.classList.toggle("font-semibold", actif);
+        b.classList.toggle("shadow-sm", actif);
+        b.classList.toggle("bg-surface-container-low", !actif);
+        b.classList.toggle("text-on-surface", !actif);
+        b.classList.toggle("font-medium", !actif);
+      });
+      btnResoudre.disabled = statut !== "TERMINEE";
+    }
+
+    function ouvrir() {
+      vide.classList.add("hidden");
+      form.classList.remove("hidden");
+    }
+
+    // ---------- Mode création ----------
+    function modeCreation(idPanne) {
+      ouvrir();
+      form.action = data.creer;
+      afficherPanne(idPanne);
+      choisirType("CORRECTIVE");
+      champStat.value = "PLANIFIEE";
+      desc.value = "";
+      desc.disabled = false;
+      typeBtns.forEach(function (b) { b.disabled = false; });
+      sectionEd.classList.add("hidden");
+      btnResoudre.classList.add("hidden");
+      btnPrinc.classList.remove("hidden");
+      btnPrinc.textContent = "Créer l'intervention";
+      badge.textContent = "Mode Création";
+      badge.className = "inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-primary-fixed text-on-primary-fixed";
+    }
+
+    // ---------- Mode édition ----------
+    function modeEdition(idIntervention) {
+      const i = data.interventions[idIntervention];
+      if (!i) return;
+      ouvrir();
+      form.action = i.modifier;
+      afficherPanne(String(i.idPanne));
+      choisirType(i.type);
+      desc.value = i.description;
+      rapport.value = "";
+      texte("form-date-start", i.debut);
+      texte("form-date-end", i.fin || "— (en cours)");
+      sectionEd.classList.remove("hidden");
+      btnResoudre.classList.remove("hidden");
+
+      // Transitions autorisées depuis le statut actuel
+      const permis = [i.statut].concat(transitions[i.statut] || []);
+      statBtns.forEach(function (b) { b.disabled = !permis.includes(b.dataset.statut); });
+      choisirStatut(i.statut);
+
+      // Intervention clôturée : lecture seule
+      const cloturee = i.statut === "TERMINEE" || i.statut === "ANNULEE";
+      desc.disabled = cloturee;
+      rapport.disabled = cloturee;
+      typeBtns.forEach(function (b) { b.disabled = cloturee; });
+      btnPrinc.classList.toggle("hidden", cloturee);
+      btnPrinc.textContent = "Enregistrer";
+
+      badge.textContent = "Mode Édition · " + (libelles[i.statut] || i.statut);
+      badge.className = "inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold bg-secondary-fixed text-on-secondary-fixed";
+    }
+
+    typeBtns.forEach(function (b) {
+      b.addEventListener("click", function () { choisirType(b.dataset.type); });
+    });
+    statBtns.forEach(function (b) {
+      b.addEventListener("click", function () { choisirStatut(b.dataset.statut); });
+    });
+
+    // Liens venant des autres composants
+    document.addEventListener("click", function (e) {
+      const lien = e.target.closest("a[data-panne], a[data-intervention]");
+      if (!lien) return;
+      if (lien.dataset.panne) modeCreation(lien.dataset.panne);
+      else modeEdition(lien.dataset.intervention);
+    });
+
+    choisirType("CORRECTIVE");
+  })();
+</script>

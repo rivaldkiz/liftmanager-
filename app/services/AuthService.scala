@@ -4,6 +4,7 @@ import javax.inject._
 import repositories.UtilisateurRepository
 import models.Utilisateur
 import models.Enums
+import services.HistoriqueService
 
 import org.mindrot.jbcrypt.BCrypt
 
@@ -11,7 +12,8 @@ import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class AuthService @Inject() (
-    utilisateurRepository: UtilisateurRepository
+    utilisateurRepository: UtilisateurRepository,
+    historiqueService: HistoriqueService
 )(implicit ec: ExecutionContext) {
 
   // =====================================================
@@ -119,14 +121,38 @@ class AuthService @Inject() (
               )
 
               // Enregistrement dans Oracle
-              utilisateurRepository.create(utilisateur).map {
+              utilisateurRepository.create(utilisateur).flatMap {
 
                 case 1 =>
-                  Right(1)
+
+                  // Récupération de l'utilisateur créé
+                  utilisateurRepository.findByEmail(emailNettoye).flatMap {
+
+                    case Some(utilisateur) =>
+
+                      // Enregistrement dans l'historique
+                      historiqueService
+                        .enregistrer(
+                          utilisateur.idUser.get,
+                          Enums.TypeAction.Inscription,
+                          Some("Inscription d'un nouveau résident")
+                        )
+                        .map { _ =>
+                          Right(1)
+                        }
+
+                    case None =>
+                      Future.successful(
+                        Left("Impossible de retrouver l'utilisateur créé.")
+                      )
+                  }
 
                 case _ =>
-                  Left("L'inscription n'a pas pu être effectuée.")
+                  Future.successful(
+                    Left("L'inscription n'a pas pu être effectuée.")
+                  )
               }
+
           }
       }
     }
@@ -151,18 +177,24 @@ class AuthService @Inject() (
 
       utilisateurRepository
         .findByEmail(emailNettoye)
-        .map {
+        .flatMap {
 
           case Some(utilisateur)
               if utilisateur.statut == Enums.StatutUtilisateur.Actif &&
-                BCrypt.checkpw(
-                  motDePasse,
-                  utilisateur.motDePasse
-                ) =>
-            Some(utilisateur)
+                BCrypt.checkpw(motDePasse, utilisateur.motDePasse) =>
+
+            historiqueService
+              .enregistrer(
+                utilisateur.idUser.get,
+                Enums.TypeAction.Connexion,
+                Some("Connexion réussie")
+              )
+              .map { _ =>
+                Some(utilisateur)
+              }
 
           case _ =>
-            None
+            Future.successful(None)
         }
     }
   }

@@ -77,6 +77,7 @@ object Enums {
   }
   object TypeAction {
     val Connexion = "CONNEXION"; val Deconnexion = "DECONNEXION";
+    val Inscription = "INSCRIPTION";
     val AppelCree = "APPEL_CREE"
     val AppelAffecte = "APPEL_AFFECTE"; val Embarquement = "EMBARQUEMENT";
     val Debarquement = "DEBARQUEMENT"
@@ -87,10 +88,14 @@ object Enums {
     val SimulationDemarree = "SIMULATION_DEMARREE";
     val SimulationArretee = "SIMULATION_ARRETEE"
     val UtilisateurBloque = "UTILISATEUR_BLOQUE";
-    val UtilisateurModifie = "UTILISATEUR_MODIFIE"
+    val UtilisateurModifie = "UTILISATEUR_MODIFIE";
+    val InterventionCreee = "INTERVENTION_CREEE";
+    val InterventionTerminee = "INTERVENTION_TERMINEE";
+    val InterventionModifiee = "INTERVENTION_MODIFIEE"
     val values = Seq(
       Connexion,
       Deconnexion,
+      Inscription,
       AppelCree,
       AppelAffecte,
       Embarquement,
@@ -103,7 +108,10 @@ object Enums {
       SimulationDemarree,
       SimulationArretee,
       UtilisateurBloque,
-      UtilisateurModifie
+      UtilisateurModifie,
+      InterventionCreee,
+      InterventionTerminee,
+      InterventionModifiee
     )
   }
 }

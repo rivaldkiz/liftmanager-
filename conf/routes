@@ -24,11 +24,13 @@ POST /login     controllers.AuthController.login()
 
 #ROUTE DE DASHBORD
 GET /dashbord       controllers.UtilisateurController.dashbord()
+GET /dashbord/resident       controllers.UtilisateurController.resident()
+GET /dashbord/technicien       controllers.UtilisateurController.technicien()
 
 
 #ROUTE DE DASHBORD
 
-GET /resident       controllers.UtilisateurController.resident()
+
 
 
 #ROUTE POUR LES BATIMENTS
@@ -40,3 +42,8 @@ POST /appel        controllers.AppelController.save()
 
 #ROUTE POUR LES PANNES 
 POST /panne        controllers.PanneController.save()
+
+
+#ROUTE POUR LES INTERVENTIONS
+POST /interventions      controllers.InterventionController.save()
+POST  /interventions/:id   controllers.InterventionController.update(id: Long)

@@ -23,43 +23,6 @@ class PanneController @Inject() (
     request.session.get("userId").flatMap(_.toLongOption)
 
 //   // =====================================================
-//   // 1. AFFICHER TOUTES LES PANNES
-//   // =====================================================
-
-//   def index: Action[AnyContent] = Action.async { implicit request =>
-//     utilisateurConnecte(request) match {
-
-//       case None =>
-//         Future.successful(
-//           Redirect("/connexion")
-//             .flashing("error" -> "Veuillez vous connecter")
-//         )
-
-//       case Some(_) =>
-
-//         panneService.listerToutes().map { pannes =>
-//           Ok(views.html.pannes.index(pannes))
-//         }
-//     }
-//   }
-
-//   // =====================================================
-//   // 2. AFFICHER LE FORMULAIRE DE SIGNALEMENT
-//   // =====================================================
-
-//   def create: Action[AnyContent] = Action { implicit request =>
-//     utilisateurConnecte(request) match {
-
-//       case None =>
-//         Redirect("/connexion")
-//           .flashing("error" -> "Veuillez vous connecter")
-
-//       case Some(_) =>
-//         Ok(views.html.pannes.create())
-//     }
-//   }
-
-//   // =====================================================
 //   // 3. ENREGISTRER UNE NOUVELLE PANNE
 //   // =====================================================
 
@@ -100,7 +63,8 @@ class PanneController @Inject() (
           idAscenseur = ascenseur,
           idUser = user,
           description = description,
-          categorie = categorie
+          categorie = categorie,
+          statut = Enums.StatutPanne.Signalee
         )
 
         panneService.signaler(panne).map {

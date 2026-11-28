@@ -4,13 +4,14 @@ import javax.inject._
 import play.api.mvc._
 import scala.concurrent.{ExecutionContext, Future}
 
-import services.AppelService
+import services.{AppelService, EtageService}
 import models.{Appel, Enums}
 
 @Singleton
 class AppelController @Inject() (
     cc: ControllerComponents,
-    appelService: AppelService
+    appelService: AppelService,
+    etageservice: EtageService
 )(implicit ec: ExecutionContext)
     extends AbstractController(cc) {
 
@@ -22,34 +23,10 @@ class AppelController @Inject() (
     request.session.get("userId").flatMap(_.toLongOption)
 
   // =====================================================
-  // 1. AFFICHER LA LISTE DES APPELS
+  //  ENREGISTRER UN NOUVEL APPEL
   // =====================================================
 
-//   def index: Action[AnyContent] = Action.async { implicit request =>
-//     utilisateurConnecte(request) match {
-
-//       case None =>
-//         Future.successful(
-//           Redirect("/connexion")
-//             .flashing("error" -> "Veuillez vous connecter")
-//         )
-
-//       case Some(_) =>
-//         appelService.listerTous().map { appels =>
-//           Ok(views.html.appels.index(appels))
-//         }
-//     }
-//   }
-
-  // =====================================================
-  // 2. AFFICHER LE FORMULAIRE DE CREATION
-  // =====================================================
-
-  // =====================================================
-  // 3. ENREGISTRER UN NOUVEL APPEL
-  // =====================================================
-
-  def save: Action[AnyContent] = Action.async { implicit request =>
+  def save: Action[AnyContent] = Action.async { request =>
     val donnees =
       request.body.asFormUrlEncoded.getOrElse(Map.empty)
 
@@ -60,7 +37,8 @@ class AppelController @Inject() (
         .getOrElse("")
         .trim
 
-    val idUser = utilisateurConnecte(request)
+    val idUser =
+      utilisateurConnecte(request)
 
     val depart =
       scala.util.Try(valeur("depart").toLong).toOption
@@ -69,116 +47,81 @@ class AppelController @Inject() (
       scala.util.Try(valeur("destination").toLong).toOption
 
     val avecBagages =
-      donnees.contains("avecBagages")
+      valeur("avecBagages") == "true"
 
+    // Retour sur la page résident, sur le même bâtiment
     val idBat = valeur("idBatiment")
-
     val urlResident =
       if (idBat.isEmpty) "/resident"
       else s"/resident?idBatiment=$idBat"
+
+    def erreur(message: String): Future[Result] =
+      Future.successful(Redirect(urlResident).flashing("error" -> message))
 
     (idUser, depart, destination) match {
 
       case (None, _, _) =>
         Future.successful(
-          Redirect("/login")
-            .flashing("error" -> "Veuillez vous connecter")
+          Redirect("/login").flashing("error" -> "Veuillez vous connecter")
         )
+
+      case (Some(_), Some(dep), Some(dest)) if dep == dest =>
+        erreur("Le départ et la destination doivent être différents")
 
       case (Some(user), Some(dep), Some(dest)) =>
 
-        val appel = Appel(
-          idAppel = None,
-          idUser = user,
-          depart = dep,
-          destination = dest,
-          idSimulation = None,
-          direction = "",
-          avecBagages = avecBagages
-        )
+        // Les deux recherches sont lancées en parallèle
+        val futurDepart = etageservice.rechercherParId(dep)
+        val futurDestination = etageservice.rechercherParId(dest)
 
-        appelService.creer(appel).map {
+        (for {
+          etageDepart <- futurDepart
+          etageDestination <- futurDestination
+        } yield (etageDepart, etageDestination)).flatMap {
 
-          case Right(_) =>
-            Redirect(urlResident)
-              .flashing("success" -> "Votre appel a été enregistré")
+          case (Some(eDep), Some(eDest))
+              if eDep.idBatiment != eDest.idBatiment =>
+            erreur("Les deux étages doivent appartenir au même bâtiment")
 
-          case Left(erreur) =>
-            Redirect(urlResident)
-              .flashing("error" -> erreur)
+          case (Some(eDep), Some(eDest)) if eDep.numero == eDest.numero =>
+            erreur("Le départ et la destination doivent être différents")
+
+          case (Some(eDep), Some(eDest)) =>
+
+            // Direction déduite des numéros d'étage
+            val direction =
+              if (eDest.numero > eDep.numero) Enums.DirectionAppel.Montee
+              else Enums.DirectionAppel.Descente
+
+            val appel = Appel(
+              idAppel = None,
+              idUser = user,
+              depart = dep,
+              destination = dest,
+              idSimulation = None,
+              direction = direction,
+              avecBagages = avecBagages,
+              statut = Enums.StatutAppel.EnAttente
+            )
+
+            appelService.creer(appel).map {
+              case Right(_) =>
+                Redirect(urlResident)
+                  .flashing("success" -> "Votre appel a été enregistré")
+
+              case Left(message) =>
+                Redirect(urlResident)
+                  .flashing("error" -> message)
+            }
+
+          case _ =>
+            erreur("Étage de départ ou de destination introuvable")
         }
 
       case _ =>
-        Future.successful(
-          Redirect(urlResident)
-            .flashing("error" -> "Veuillez renseigner correctement les étages")
-        )
+        erreur("Veuillez renseigner correctement les étages")
     }
   }
-  // =====================================================
-  // 4. AFFICHER LES DETAILS D'UN APPEL
-  // =====================================================
-
-//   def details(id: Long): Action[AnyContent] = Action.async { implicit request =>
-//     utilisateurConnecte(request) match {
-
-//       case None =>
-//         Future.successful(
-//           Redirect("/connexion")
-//             .flashing("error" -> "Veuillez vous connecter")
-//         )
-
-//       case Some(user) =>
-
-//         appelService.rechercherParId(id).map {
-
-//           case None =>
-//             NotFound("Appel introuvable")
-
-//           case Some(appel) =>
-
-//             // Un résident ne consulte que ses propres appels.
-//             if (appel.idUser != user) {
-//               Forbidden("Vous ne pouvez pas consulter cet appel")
-//             } else {
-//               Ok(views.html.appels.details(appel))
-//             }
-//         }
-//     }
-//   }
-
-  // =====================================================
-  // 5. AFFICHER L'HISTORIQUE D'UN UTILISATEUR
-  // =====================================================
-
-//   def historique(idUser: Long): Action[AnyContent] = Action.async {
-//     implicit request =>
-//       utilisateurConnecte(request) match {
-
-//         case None =>
-//           Future.successful(
-//             Redirect("/connexion")
-//               .flashing("error" -> "Veuillez vous connecter")
-//           )
-
-//         case Some(user) =>
-
-//           // Empêche un utilisateur de consulter
-//           // l'historique d'un autre utilisateur.
-//           if (user != idUser) {
-
-//             Future.successful(
-//               Forbidden("Accès non autorisé")
-//             )
-
-//           } else {
-
-//             appelService.listerParUtilisateur(user).map { appels =>
-//               Ok(views.html.appels.historique(appels))
-//             }
-//           }
-//       }
-//   }
 
   // =====================================================
   // 6. ANNULER UN APPEL

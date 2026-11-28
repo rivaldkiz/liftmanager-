@@ -7,7 +7,7 @@
   etages: Seq[models.Etage],
   ascenseurs: Seq[models.Ascenseur],
   urlPage: Call,
-  appelAction: Call,
+  // appelAction: Call,
   selectId: String = "building-select")(implicit request: RequestHeader)
 
 @adresse = @{ batiments.find(_.idBatiment == selectedId).flatMap(_.adresse).getOrElse("") }
@@ -42,12 +42,7 @@
     </div>
   </section>
 
-  @if(batiments.isEmpty) {
-    <p class="font-body-md text-body-md text-on-surface-variant">Aucun bâtiment disponible.</p>
-  } else {
-    @components.dashbord.appelForm(etages, appelAction)
-    @components.dashbord.ascenseurTable(ascenseurs)
-  }
+  
 </div>
 
 <script>

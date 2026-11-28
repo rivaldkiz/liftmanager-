@@ -1,0 +1,82 @@
+@*
+ * Tableau « Ascenseurs accessibles » du technicien
+ * @param ascenseurs    ascenseurs à afficher
+ * @param batiments     bâtiments (pour afficher leur nom)
+ * @param pannes        pannes (pour relier les interventions aux ascenseurs)
+ * @param interventions interventions (pour la date de la dernière)
+ *@
+@(ascenseurs: Seq[models.Ascenseur],
+  batiments: Seq[models.Batiment],
+  pannes: Seq[models.Panne],
+  interventions: Seq[models.Intervention])
+
+@import java.time.format.DateTimeFormatter
+
+@nomBatiment(id: Long) = @{
+  batiments.find(_.idBatiment.contains(id)).map(_.nom).getOrElse("—")
+}
+
+@* Date de la dernière intervention sur un ascenseur *@
+@derniereIntervention(a: models.Ascenseur) = @{
+  val idsPannes = pannes.filter(p => a.idAscenseur.contains(p.idAscenseur)).flatMap(_.idPanne).toSet
+  interventions
+    .filter(i => idsPannes.contains(i.idPanne))
+    .map(_.dateDebut)
+    .maxOption
+    .map(_.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+    .getOrElse("—")
+}
+
+@etat(e: String) = @{
+  e match {
+    case "ARRET"       => ("À l'arrêt",      "bg-surface-container text-on-surface-variant font-medium")
+    case "MONTEE"      => ("En montée",      "bg-secondary-fixed text-on-secondary-fixed font-medium")
+    case "DESCENTE"    => ("En descente",    "bg-secondary-fixed text-on-secondary-fixed font-medium")
+    case "OUVERTURE"   => ("Ouverture",      "bg-tertiary-fixed text-on-tertiary-fixed font-semibold")
+    case "OUVERT"      => ("Ouvert",         "bg-tertiary-fixed text-on-tertiary-fixed font-semibold")
+    case "FERMETURE"   => ("Fermeture",      "bg-tertiary-fixed text-on-tertiary-fixed font-semibold")
+    case "PANNE"       => ("En panne",       "bg-error-container text-on-error-container font-semibold")
+    case "MAINTENANCE" => ("En maintenance", "bg-surface-container-high text-on-surface-variant font-medium")
+    case autre         => (autre,            "bg-surface-container text-on-surface-variant font-medium")
+  }
+}
+
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md sm:p-space-lg">
+  <div class="mb-space-md">
+    <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Ascenseurs accessibles</h2>
+    <p class="font-body-sm text-body-sm text-on-surface-variant">État opérationnel et télémétrie en temps réel des cabines sous contrat</p>
+  </div>
+
+  @if(ascenseurs.isEmpty) {
+    <p class="font-body-md text-body-md text-on-surface-variant">Aucun ascenseur.</p>
+  } else {
+    <div class="overflow-x-auto -mx-space-md sm:mx-0">
+      <table class="w-full text-left font-body-md text-body-md border-collapse">
+        <thead>
+          <tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+            <th class="py-space-sm px-space-md rounded-l-lg font-medium" scope="col">Bâtiment</th>
+            <th class="py-space-sm px-space-md font-medium" scope="col">Ascenseur</th>
+            <th class="py-space-sm px-space-md font-medium" scope="col">Étage</th>
+            <th class="py-space-sm px-space-md font-medium" scope="col">État</th>
+            <th class="py-space-sm px-space-md rounded-r-lg font-medium" scope="col">Dernière intervention</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-surface-container">
+          @for(a <- ascenseurs) {
+            <tr class="hover:bg-surface-container-low/50 transition-colors">
+              <td class="py-space-md px-space-md font-semibold text-on-surface">@nomBatiment(a.idBatiment)</td>
+              <td class="py-space-md px-space-md text-on-surface">@a.nom</td>
+              <td class="py-space-md px-space-md text-on-surface">Étage @a.position</td>
+              <td class="py-space-md px-space-md">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm @etat(a.etat)._2">
+                  @etat(a.etat)._1
+                </span>
+              </td>
+              <td class="py-space-md px-space-md text-on-surface-variant font-body-sm text-body-sm">@derniereIntervention(a)</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

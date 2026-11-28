@@ -1,2 +1,83 @@
-@(user: Utilisateur)(implicit request: RequestHeader)
+@(
+    user: models.Utilisateur,
+    batiments: Seq[models.Batiment],
+    etages: Seq[models.Etage],
+    ascenseurs: Seq[models.Ascenseur],
+    pannes: Seq[models.Panne],
+    idBatiment: Option[Long],
+    historiques: Seq[models.Historique],
+    interventions: Seq[models.Intervention]
+)(implicit request: RequestHeader)
 
+
+
+@main("dashboard/technicien/@user.nom"){
+
+   <div class="max-w-[1100px] w-full mx-auto px-6 py-8">
+
+        
+    
+   
+    @components.dashbord.header(utilisateur = user, "notifications")
+
+   
+
+    <div class="mb-8 flex flex-col gap-2">
+
+     @components.feedback.flash()
+            @*// cree une erreur car il n y a pas les appel de l utlisateur*@
+      @components.dashbord.batimentSelect(
+        batiments   = batiments,
+        selectedId  = idBatiment,
+        etages      = etages,
+        ascenseurs  = ascenseurs,
+        urlPage     = routes.UtilisateurController.technicien(),   
+        )
+
+    @components.dashbord.kpiTechnicien(pannes, interventions)
+
+
+    @components.dashbord.ascenseurTechnicien(ascenseurs, batiments, pannes, interventions)
+
+    @components.dashbord.panneTechnicien(pannes, ascenseurs, batiments, interventions)
+
+    @components.dashbord.mesInterventions(
+    interventions,
+    pannes,
+    ascenseurs,
+    batiments,
+    id => routes.AuthController.to_login()
+    )
+
+
+    @components.dashbord.interventionForm(
+    pannes,
+    interventions,
+    ascenseurs,
+    batiments,
+    routes.InterventionController.save(),
+    id => routes.InterventionController.update(id: Long),
+    id => routes.AuthController.to_login()
+    )
+    </div>
+
+    @components.dashbord.historique(historiques)
+
+    @components.dashbord.panneModal(ascenseurs, routes.PanneController.save())
+</div>
+    @components.dashbord.footer(Seq(
+    "Assistance technique" -> "/assistance",
+    "Mentions légales"     -> "/mentions-legales"
+    ))
+
+}
+
+@*@components.dashbord.interventionForm(
+  pannes,
+  interventions,
+  ascenseurs,
+  batiments,
+  routes.InterventionController.save(),
+  id => routes.InterventionController.update(id),
+  id => routes.PanneController.resoudre(id)
+)*@

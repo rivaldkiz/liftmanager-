@@ -1,0 +1,218 @@
+@*
+ * Tableau « Mes interventions » du technicien
+ * @param interventions    interventions du technicien
+ * @param pannes           pannes (pour la colonne « Panne liée »)
+ * @param ascenseurs       ascenseurs (nom de l'ascenseur de la panne)
+ * @param batiments        bâtiments (nom affiché sous l'ascenseur)
+ * @param prendreEnCharge  route POST qui passe une intervention en EN_COURS
+ *
+ * Ancres :
+ *  - chaque ligne porte id="intervention-<id>" (cible de « Voir l'intervention »)
+ *  - « Ouvrir » / « Voir » pointent vers #edition-intervention (futur composant)
+ *@
+@(interventions: Seq[models.Intervention],
+  pannes: Seq[models.Panne],
+  ascenseurs: Seq[models.Ascenseur],
+  batiments: Seq[models.Batiment],
+  prendreEnCharge: Long => Call)(implicit request: RequestHeader)
+
+@import helper._
+@import java.time.LocalDateTime
+@import java.time.format.DateTimeFormatter
+
+@dateCourte(d: LocalDateTime) = @{ d.format(DateTimeFormatter.ofPattern("dd/MM HH:mm")) }
+
+@panne(id: Long) = @{ pannes.find(_.idPanne.contains(id)) }
+@ascenseur(id: Long) = @{ ascenseurs.find(_.idAscenseur.contains(id)) }
+@nomBatiment(id: Long) = @{ batiments.find(_.idBatiment.contains(id)).map(_.nom).getOrElse("") }
+
+@categorie(c: String) = @{
+  c match {
+    case "ELECTRIQUE"   => "Électrique"
+    case "MECANIQUE"    => "Mécanique"
+    case "ELECTRONIQUE" => "Électronique"
+    case "AUTRE"        => "Autre"
+    case autre          => autre
+  }
+}
+
+@typeTexte(t: String) = @{
+  t match {
+    case "PREVENTIVE" => "Préventive"
+    case "CORRECTIVE" => "Corrective"
+    case autre        => autre
+  }
+}
+
+@statut(s: String) = @{
+  s match {
+    case "PLANIFIEE" => ("Planifiée", "bg-surface-container-high text-on-surface-variant font-medium")
+    case "EN_COURS"  => ("En cours",  "bg-secondary-fixed text-on-secondary-fixed font-semibold")
+    case "TERMINEE"  => ("Terminée",  "bg-tertiary-fixed text-on-tertiary-fixed font-semibold")
+    case "ANNULEE"   => ("Annulée",   "bg-surface-container text-on-surface-variant font-medium")
+    case autre       => (autre,       "bg-surface-container text-on-surface-variant font-medium")
+  }
+}
+
+@filtres = @{ Seq(
+  "all"       -> "Toutes",
+  "PLANIFIEE" -> "Planifiées",
+  "EN_COURS"  -> "En cours",
+  "TERMINEE"  -> "Terminées",
+  "ANNULEE"   -> "Annulées"
+) }
+
+@liste = @{ interventions.sortBy(_.dateDebut)(Ordering[LocalDateTime].reverse) }
+
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md sm:p-space-lg" id="mes-interventions">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md mb-space-md">
+    <div>
+      <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Mes interventions</h2>
+      <span class="font-body-sm text-body-sm text-on-surface-variant">Suivi de mes missions de maintenance attribuées</span>
+    </div>
+
+    <!-- Filtres -->
+    <div class="flex flex-wrap items-center gap-space-xs">
+      @for(((code, texte), idx) <- filtres.zipWithIndex) {
+        <button type="button" data-filter="@code"
+          class="interv-filter-btn h-8 px-space-md rounded-full font-label-sm text-label-sm transition-colors
+                 @if(idx == 0) { font-semibold bg-primary text-on-primary } else { font-medium bg-surface-container-low text-on-surface hover:bg-surface-container }">
+          @texte
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="overflow-x-auto -mx-space-md sm:mx-0 @if(liste.isEmpty) { hidden }" id="interventions-tableau">
+    <table class="w-full text-left font-body-md text-body-md border-collapse">
+      <thead>
+        <tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+          <th class="py-space-sm px-space-md rounded-l-lg font-medium" scope="col">Panne liée</th>
+          <th class="py-space-sm px-space-md font-medium" scope="col">Type</th>
+          <th class="py-space-sm px-space-md font-medium" scope="col">Description</th>
+          <th class="py-space-sm px-space-md font-medium" scope="col">Statut</th>
+          <th class="py-space-sm px-space-md font-medium" scope="col">Début</th>
+          <th class="py-space-sm px-space-md font-medium" scope="col">Fin</th>
+          <th class="py-space-sm px-space-md text-right rounded-r-lg font-medium" scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-surface-container">
+        @for(interv <- liste; idI <- interv.idIntervention) {
+          <tr id="intervention-@idI" data-status="@interv.statut"
+              class="interv-row scroll-mt-24 hover:bg-surface-container-low/50 target:bg-primary-fixed/30 transition-colors">
+
+            <td class="py-space-md px-space-md font-semibold text-on-surface whitespace-nowrap">
+              @panne(interv.idPanne) match {
+                case Some(p) => {
+                  @ascenseur(p.idAscenseur).map(_.nom).getOrElse("Ascenseur inconnu") · @categorie(p.categorie)
+                  <span class="block text-on-surface-variant font-body-sm text-body-sm font-normal">
+                    @ascenseur(p.idAscenseur).map(a => nomBatiment(a.idBatiment)).getOrElse("")
+                  </span>
+                }
+                case None => {
+                  Panne n°@interv.idPanne
+                }
+              }
+            </td>
+
+            <td class="py-space-md px-space-md">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface">
+                @typeTexte(interv.`type`)
+              </span>
+            </td>
+
+            <td class="py-space-md px-space-md text-on-surface font-body-sm text-body-sm max-w-xs">
+              @interv.description.getOrElse("—")
+            </td>
+
+            <td class="py-space-md px-space-md">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm @statut(interv.statut)._2">
+                @statut(interv.statut)._1
+              </span>
+            </td>
+
+            <td class="py-space-md px-space-md text-on-surface-variant font-body-sm text-body-sm whitespace-nowrap">
+              @dateCourte(interv.dateDebut)
+            </td>
+
+            <td class="py-space-md px-space-md text-on-surface-variant font-body-sm text-body-sm whitespace-nowrap">
+              @interv.dateFin.map(d => dateCourte(d)).getOrElse("—")
+            </td>
+
+            <td class="py-space-md px-space-md text-right whitespace-nowrap">
+              @interv.statut match {
+                case "PLANIFIEE" => {
+                  <form method="POST" action="@prendreEnCharge(idI)" class="inline">
+                    @CSRF.formField
+                    <button type="submit"
+                      class="h-9 px-space-md rounded-lg font-label-sm text-label-sm font-semibold bg-secondary text-on-secondary hover:bg-primary transition-colors">
+                      Prendre en charge
+                    </button>
+                  </form>
+                }
+                case "EN_COURS" => {
+                  <a href="#edition-intervention" data-intervention="@idI"
+                     class="h-9 px-space-md rounded-lg font-label-sm text-label-sm font-semibold bg-surface-container text-primary hover:bg-surface-container-high transition-colors inline-flex items-center">
+                    Ouvrir
+                  </a>
+                }
+                case _ => {
+                  <a href="#edition-intervention" data-intervention="@idI"
+                     class="h-9 px-space-md rounded-lg font-label-sm text-label-sm font-medium bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors inline-flex items-center">
+                    Voir
+                  </a>
+                }
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="py-space-xl text-center @if(liste.nonEmpty) { hidden }" id="empty-state-interventions">
+    <p class="font-body-md text-body-md text-on-surface-variant">Aucune intervention pour le moment.</p>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const section = document.getElementById("mes-interventions");
+    if (!section) return;
+
+    const boutons = section.querySelectorAll(".interv-filter-btn");
+    const lignes  = section.querySelectorAll(".interv-row");
+    const vide    = document.getElementById("empty-state-interventions");
+    const tableau = document.getElementById("interventions-tableau");
+
+    const actif   = ["font-semibold", "bg-primary", "text-on-primary"];
+    const inactif = ["font-medium", "bg-surface-container-low", "text-on-surface", "hover:bg-surface-container"];
+
+    function filtrer(code) {
+      let visibles = 0;
+      lignes.forEach(function (l) {
+        const ok = code === "all" || l.dataset.status === code;
+        l.classList.toggle("hidden", !ok);
+        if (ok) visibles++;
+      });
+
+      boutons.forEach(function (b) {
+        const estActif = b.dataset.filter === code;
+        actif.forEach(c => b.classList.toggle(c, estActif));
+        inactif.forEach(c => b.classList.toggle(c, !estActif));
+      });
+
+      vide.classList.toggle("hidden", visibles > 0);
+      tableau.classList.toggle("hidden", visibles === 0);
+    }
+
+    boutons.forEach(function (b) {
+      b.addEventListener("click", function () { filtrer(b.dataset.filter); });
+    });
+
+    // Arrivée via « Voir l'intervention » : on réaffiche tout pour que la ligne visée soit visible
+    window.addEventListener("hashchange", function () {
+      if (location.hash.startsWith("#intervention-")) filtrer("all");
+    });
+  })();
+</script>

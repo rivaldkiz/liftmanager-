@@ -10772,3 +10772,440 @@ WARNING: Unmatched cancel notification for request id 9875
 2026.11.28 01:19:01 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\appelForm.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)
 2026.11.28 01:19:01 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\appelForm.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
 2026.11.28 01:19:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\appelForm.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:24:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:24:34 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala
+2026.11.28 01:24:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Nov 28, 2026 1:24:34 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 9976
+2026.11.28 01:24:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:24:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:24:45 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:24:45 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:24:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:24:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:24:57 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:24:57 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:25:02 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:25:02 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:25:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:25:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:25:59 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala
+2026.11.28 01:25:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:25:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:25:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:25:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:00 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:01 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:01 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:18 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala
+2026.11.28 01:26:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:20 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:20 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:22 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Nov 28, 2026 1:26:22 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 10094
+2026.11.28 01:26:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:33 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:36 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:26:39 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:28:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Enums.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:28:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:28:17 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala
+2026.11.28 01:28:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:28:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Nov 28, 2026 1:28:17 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 10138
+2026.11.28 01:28:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:28:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:28:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:00 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:00 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala
+2026.11.28 01:29:00 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:00 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:01 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:07 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:12 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala
+2026.11.28 01:29:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:26 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:26 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:26 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:26 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:29:31 INFO  empty definition using pc, found symbol in pc:  (full report at: "C:\Users\franc\Desktop\elevatormanager\.metals\.reports\metals-full\2026-11-28\r_empty-definition_00-44-24-546.md")
+2026.11.28 01:29:36 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala
+2026.11.28 01:29:36 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Nov 28, 2026 1:30:40 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 10241
+2026.11.28 01:30:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:47 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:53 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala
+2026.11.28 01:30:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:30:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Appel.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:08 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala
+2026.11.28 01:31:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Nov 28, 2026 1:31:08 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 10297
+2026.11.28 01:31:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:25 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:54 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:56 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala
+2026.11.28 01:31:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:57 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:31:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:39:38 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:39:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:39:42 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala
+2026.11.28 01:39:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:39:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:39:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:39:49 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:39:49 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:39:51 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala
+2026.11.28 01:39:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:39:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:39:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:40:49 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\panneModal.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:40:49 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\panneModal.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:40:49 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\panneModal.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:40:58 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\panneModal.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:40:58 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\panneModal.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+Nov 28, 2026 1:41:19 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 10498
+2026.11.28 01:41:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:20 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:22 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:22 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:22 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:22 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:22 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:41:23 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)
+2026.11.28 01:41:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:42:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:42:59 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala
+2026.11.28 01:42:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:00 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:42:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:05 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:12 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala
+2026.11.28 01:43:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:31 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala
+2026.11.28 01:43:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:37 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:43:38 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AppelService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Panne.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:17 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\models\Panne.scala
+2026.11.28 01:44:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Panne.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Panne.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Panne.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Panne.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Panne.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Panne.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Panne.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Panne.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Panne.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:51 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala
+2026.11.28 01:44:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Exception in thread "pool-3235-thread-1" java.lang.InterruptedException
+	at scala.meta.internal.metals.FutureCancelToken.checkCanceled(FutureCancelToken.scala:29)
+	at scala.meta.internal.pc.CompilerAccess.onCompilerJobQueue$$anonfun$1(CompilerAccess.scala:208)
+	at scala.meta.internal.pc.CompilerJobQueue$Job.run(CompilerJobQueue.scala:153)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026.11.28 01:44:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:44:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:45:00 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:45:02 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:45:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:45:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:45:06 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:45:06 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:45:06 INFO  empty definition using pc, found symbol in pc:  (full report at: "C:\Users\franc\Desktop\elevatormanager\.metals\.reports\metals-full\2026-11-28\r_empty-definition_00-44-24-546.md")
+2026.11.28 01:45:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Nov 28, 2026 1:45:56 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 10686
+2026.11.28 01:45:57 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:45:57 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala
+2026.11.28 01:45:57 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:45:57 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:45:57 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:00 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:00 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:00 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:05 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:05 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:05 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:07 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:07 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:07 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:07 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:07 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:09 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala
+2026.11.28 01:46:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:46:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\panneModal.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\panneModal.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\panneModal.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\panneModal.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:24 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\panneModal.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:26 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\panneModal.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:48 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:48 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:48 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:55 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:55 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:55 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:55 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:47:57 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)
+2026.11.28 01:47:57 INFO  empty definition using pc, found symbol in pc:  (full report at: "C:\Users\franc\Desktop\elevatormanager\.metals\.reports\metals-full\2026-11-19\r_empty-definition_21-14-44-056.md")
+2026.11.28 01:47:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:48:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:48:09 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala
+2026.11.28 01:48:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:48:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:48:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:48:28 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:48:29 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala
+2026.11.28 01:48:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:51:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:51:51 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala
+2026.11.28 01:51:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:51:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:51:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:51:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:00 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:01 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala
+2026.11.28 01:52:01 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:06 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:06 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:06 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:06 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:07 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:07 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:08 INFO  Created report: Optional[file:///C:/Users/franc/Desktop/elevatormanager/app/controllers/AppelController.scala]
+2026.11.28 01:52:08 INFO  empty definition using pc, found symbol in pc:  (full report at: "C:\Users\franc\Desktop\elevatormanager\.metals\.reports\metals-full\2026-11-28\r_empty-definition_01-52-08-859.md")
+2026.11.28 01:52:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:11 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala
+2026.11.28 01:52:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:52:18 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala
+2026.11.28 01:52:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 01:58:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:00:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:00:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\models\Panne.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:00:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\header.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:00:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\header.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:00:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\header.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:00:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\header.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\footer.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\footer.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\footer.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:12 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\footer.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)
+2026.11.28 02:01:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\footer.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:24 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:24 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:24 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:26 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:26 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:28 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:28 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:28 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:28 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:28 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:28 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)
+2026.11.28 02:01:30 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:30 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:32 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:33 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:32 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:34 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)
+2026.11.28 02:01:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:01:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:06:01 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\resident.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:06:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:06:40 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala
+2026.11.28 02:06:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:06:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:06:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:06:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 02:06:58 INFO  Shutting down server
+2026.11.28 02:06:58 INFO  Memory monitor stopped
+2026.11.28 02:06:58 INFO  shutting down Metals
+2026.11.28 02:06:59 INFO  Exiting server
+2026.11.28 08:06:13 INFO  Started: Metals version 1.6.9 in folders 'C:\Users\franc\Desktop\elevatormanager' for client Visual Studio Code 1.148.0.
+2026.11.28 08:06:13 INFO  Memory monitor started
+2026.11.28 08:06:16 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.11.28 08:06:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.28 08:06:17 INFO  Attempting to connect to the build server...

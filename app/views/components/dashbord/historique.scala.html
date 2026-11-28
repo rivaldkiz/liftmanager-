@@ -1,0 +1,72 @@
+@*
+ * Carte « Mon historique »
+ * @param historiques historiques de l'utilisateur
+ * @param limite      nombre de lignes affichées
+ *@
+@(historiques: Seq[models.Historique],
+  limite: Int = 5)
+
+@import java.time.{LocalDate, LocalDateTime}
+@import java.time.format.DateTimeFormatter
+@import java.util.Locale
+
+@dateTexte(d: LocalDateTime) = @{
+  val heure = d.format(DateTimeFormatter.ofPattern("HH:mm"))
+  val jour  = d.toLocalDate
+  if (jour == LocalDate.now()) s"Aujourd'hui $heure"
+  else if (jour == LocalDate.now().minusDays(1)) s"Hier $heure"
+  else d.format(DateTimeFormatter.ofPattern("d MMM HH:mm", Locale.FRENCH))
+}
+
+@libelle(typeAction: String) = @{
+  typeAction match {
+    case "CONNEXION"      => "Connexion"
+    case "DECONNEXION"    => "Déconnexion"
+    case "APPEL_CREE"     => "Appel créé"
+    case "APPEL_AFFECTE"  => "Appel affecté"
+    case "EMBARQUEMENT"   => "Embarquement"
+    case "DEBARQUEMENT"   => "Débarquement"
+    case "PANNE_SIGNALEE" => "Panne signalée"
+    case "PANNE_RESOLUE"  => "Panne résolue"
+    case autre            => autre
+  }
+}
+
+@texte(h: models.Historique) = @{
+  h.description.filter(_.trim.nonEmpty).getOrElse(libelle(h.typeAction))
+}
+
+@* Ligne grisée si la description mentionne une annulation *@
+@grise(h: models.Historique) = @{
+  h.description.exists(_.toLowerCase.contains("annul"))
+}
+
+@liste = @{
+  historiques
+    .sortBy(_.dateAction)(Ordering[LocalDateTime].reverse)
+    .take(limite)
+}
+
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
+  <h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">Mon historique</h2>
+
+  @if(liste.isEmpty) {
+    <p class="font-body-md text-body-md text-on-surface-variant">Aucune activité pour le moment.</p>
+  } else {
+    <div class="flex flex-col">
+      @for((h, i) <- liste.zipWithIndex) {
+        @if(i > 0) {
+          <div class="h-[1px] w-full bg-surface-container-high my-0.5"></div>
+        }
+        <div class="flex items-center justify-between py-2.5 gap-4">
+          <span class="font-body-md text-body-md @if(grise(h)) { text-outline } else { text-on-surface }">
+            @texte(h)
+          </span>
+          <span class="font-body-sm text-body-sm whitespace-nowrap @if(grise(h)) { text-outline } else { text-on-surface-variant }">
+            @dateTexte(h.dateAction)
+          </span>
+        </div>
+      }
+    </div>
+  }
+</section>
