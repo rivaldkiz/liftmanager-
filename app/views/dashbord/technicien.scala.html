@@ -10,10 +10,10 @@
 )(implicit request: RequestHeader)
 
 
-
+<div class=" pt-16 ">
 @main("dashboard/technicien/@user.nom"){
 
-   <div class="max-w-[1100px] w-full mx-auto px-6 py-8">
+   <div class="max-w-[1100px] w-full mt-16 mx-auto px-6 py-8">
 
         
     
@@ -46,7 +46,7 @@
     pannes,
     ascenseurs,
     batiments,
-    id => routes.AuthController.to_login()
+    id => routes.InterventionController.prendreEnCharge(id: Long)
     )
 
 
@@ -57,7 +57,7 @@
     batiments,
     routes.InterventionController.save(),
     id => routes.InterventionController.update(id: Long),
-    id => routes.AuthController.to_login()
+    id => routes.PanneController.resoudre(id: Long)
     )
     </div>
 
@@ -71,6 +71,7 @@
     ))
 
 }
+</div>
 
 @*@components.dashbord.interventionForm(
   pannes,

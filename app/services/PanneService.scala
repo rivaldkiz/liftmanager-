@@ -292,82 +292,32 @@ class PanneService @Inject() (
 
     panneRepository.findActivesByAscenseur(idAscenseur).flatMap {
 
+      // Il reste au moins une panne active : l'ascenseur reste immobilisé
       case pannes if pannes.nonEmpty =>
         Future.successful(Right(()))
 
       case _ =>
-
         ascenseurService.rechercherParId(idAscenseur).flatMap {
 
           case None =>
-            Future.successful(
-              Left("Ascenseur introuvable")
-            )
+            Future.successful(Left("Ascenseur introuvable"))
 
           case Some(ascenseur) =>
-
-            // Ne pas modifier un ascenseur placé
-            // manuellement en maintenance.
-            if (ascenseur.etat == Enums.EtatAscenseur.Panne) {
-
-              ascenseurService.changerEtat(
-                idAscenseur,
-                Enums.EtatAscenseur.Arret
-              )
-
+            // Plus aucune panne active : remise en service
+            if (
+              ascenseur.etat == Enums.EtatAscenseur.Panne ||
+              ascenseur.etat == Enums.EtatAscenseur.Maintenance
+            ) {
+              ascenseurService
+                .changerEtat(idAscenseur, Enums.EtatAscenseur.Arret)
+                .map {
+                  case Right(_)     => Right(())
+                  case Left(erreur) => Left(erreur)
+                }
             } else {
               Future.successful(Right(()))
             }
         }
-    }
-  }
-
-  // =====================================================
-  // 10. SUPPRIMER UNE PANNE
-  // =====================================================
-
-  def supprimer(
-      idPanne: Long
-  ): Future[Either[String, Unit]] = {
-
-    if (idPanne <= 0) {
-      Future.successful(
-        Left("Identifiant de panne invalide")
-      )
-    } else {
-
-      panneRepository.findById(idPanne).flatMap {
-
-        case None =>
-          Future.successful(
-            Left("Panne introuvable")
-          )
-
-        case Some(panne) =>
-
-          if (
-            panne.statut == Enums.StatutPanne.EnCours ||
-            panne.statut == Enums.StatutPanne.Resolue
-          ) {
-
-            Future.successful(
-              Left(
-                "Impossible de supprimer une panne prise en charge ou résolue"
-              )
-            )
-
-          } else {
-
-            panneRepository.delete(idPanne).map {
-
-              case 0 =>
-                Left("La suppression de la panne a échoué")
-
-              case _ =>
-                Right(())
-            }
-          }
-      }
     }
   }
 }

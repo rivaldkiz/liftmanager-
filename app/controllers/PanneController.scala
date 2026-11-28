@@ -5,13 +5,15 @@ import javax.inject._
 import play.api.mvc._
 import scala.concurrent.{ExecutionContext, Future}
 
-import services.PanneService
+import services.{AuthService, PanneService, InterventionService}
 import models.{Panne, Enums}
 
 @Singleton
 class PanneController @Inject() (
     cc: ControllerComponents,
-    panneService: PanneService
+    panneService: PanneService,
+    interventionService: InterventionService,
+    authService: AuthService
 )(implicit ec: ExecutionContext)
     extends AbstractController(cc) {
 
@@ -86,166 +88,145 @@ class PanneController @Inject() (
     }
   }
 
-//   // =====================================================
-//   // 4. AFFICHER LES DETAILS D'UNE PANNE
-//   // =====================================================
+  def resoudre(id: Long): Action[AnyContent] = Action.async {
+    implicit request =>
+      val donnees =
+        request.body.asFormUrlEncoded.getOrElse(Map.empty)
 
-//   def details(id: Long): Action[AnyContent] = Action.async { implicit request =>
-//     utilisateurConnecte(request) match {
+      // Retour sur la page technicien, sur le même bâtiment
+      val idBat =
+        donnees.get("idBatiment").flatMap(_.headOption).getOrElse("").trim
+      val base = routes.UtilisateurController.technicien().url
+      val urlTechnicien =
+        if (idBat.isEmpty) base else s"$base?idBatiment=$idBat"
 
-//       case None =>
-//         Future.successful(
-//           Redirect("/connexion")
-//             .flashing("error" -> "Veuillez vous connecter")
-//         )
+      def retour(cle: String, message: String, ancre: String = ""): Result =
+        Redirect(urlTechnicien + ancre).flashing(cle -> message)
 
-//       case Some(user) =>
+      // Technicien connecté (jamais depuis le formulaire)
+      val idUser: Option[Long] =
+        request.session.get("userId").flatMap(_.toLongOption)
 
-//         panneService.rechercherParId(id).map {
+      idUser match {
 
-//           case None =>
-//             NotFound("Panne introuvable")
+        case None =>
+          Future.successful(
+            Redirect("/login").flashing("error" -> "Veuillez vous connecter")
+          )
 
-//           case Some(panne) =>
+        case Some(idTechnicien) =>
+          authService.findById(idTechnicien).flatMap {
 
-//             // Le déclarant peut consulter son signalement.
-//             // Les droits des techniciens et administrateurs
-//             // seront ajoutés avec le contrôle des rôles.
-//             if (panne.idUser != user) {
-//               Forbidden("Vous ne pouvez pas consulter cette panne")
-//             } else {
-//               Ok(views.html.pannes.details(panne))
-//             }
-//         }
-//     }
-//   }
+            case None =>
+              Future.successful(
+                Redirect("/login").withNewSession
+                  .flashing("error" -> "Utilisateur introuvable")
+              )
 
-//   // =====================================================
-//   // 5. AFFICHER LES PANNES D'UN UTILISATEUR
-//   // =====================================================
+            case Some(utilisateur) =>
+              authService.findRoleById(utilisateur.idRole).flatMap {
 
-//   def historique(idUser: Long): Action[AnyContent] = Action.async {
-//     implicit request =>
-//       utilisateurConnecte(request) match {
+                case Some("TECHNICIEN") =>
+                  val futurPanne = panneService.rechercherParId(id)
+                  val futurInterventions =
+                    interventionService.recupererParPanne(id)
 
-//         case None =>
-//           Future.successful(
-//             Redirect("/connexion")
-//               .flashing("error" -> "Veuillez vous connecter")
-//           )
+                  (for {
+                    panne <- futurPanne
+                    interventions <- futurInterventions
+                  } yield (panne, interventions))
+                    .flatMap {
 
-//         case Some(user) =>
+                      case (None, _) =>
+                        Future.successful(retour("error", "Panne introuvable"))
 
-//           if (user != idUser) {
+                      case (Some(p), _)
+                          if p.statut != Enums.StatutPanne.EnCours =>
+                        Future.successful(
+                          retour(
+                            "error",
+                            "Seule une panne en cours de traitement peut être résolue",
+                            "#form-intervention"
+                          )
+                        )
 
-//             Future.successful(
-//               Forbidden("Accès non autorisé")
-//             )
+                      // Le technicien doit intervenir sur cette panne
+                      case (Some(_), interventions)
+                          if !interventions.exists(
+                            _.idTechnicien == idTechnicien
+                          ) =>
+                        Future.successful(
+                          retour(
+                            "error",
+                            "Vous n'avez aucune intervention sur cette panne"
+                          )
+                        )
 
-//           } else {
+                      case (Some(_), interventions) =>
+                        // 1. Panne → RESOLUE (le service remet l'ascenseur en service)
+                        panneService
+                          .changerStatut(id, Enums.StatutPanne.Resolue)
+                          .flatMap {
 
-//             panneService.listerParUtilisateur(user).map { pannes =>
-//               Ok(views.html.pannes.historique(pannes))
-//             }
-//           }
-//       }
-//   }
+                            case Left(erreur) =>
+                              Future.successful(
+                                retour("error", erreur, "#form-intervention")
+                              )
 
-//   // =====================================================
-//   // 6. CHANGER LE STATUT D'UNE PANNE
-//   // =====================================================
+                            case Right(_) =>
+                              // 2. Clôture des interventions de la panne
+                              val clotures: Seq[Future[Int]] =
+                                interventions.flatMap { i =>
+                                  i.idIntervention.flatMap { idI =>
+                                    if (
+                                      i.statut == Enums.StatutIntervention.EnCours
+                                    )
+                                      Some(interventionService.terminer(idI))
+                                    else if (
+                                      i.statut == Enums.StatutIntervention.Planifiee
+                                    )
+                                      Some(
+                                        interventionService.modifierStatut(
+                                          idI,
+                                          Enums.StatutIntervention.Annulee
+                                        )
+                                      )
+                                    else
+                                      None
+                                  }
+                                }
 
-//   def changerStatut(id: Long): Action[AnyContent] = Action.async {
-//     implicit request =>
-//       utilisateurConnecte(request) match {
+                              Future
+                                .sequence(clotures)
+                                .map { _ =>
+                                  retour(
+                                    "success",
+                                    "Panne résolue, intervention terminée et ascenseur remis en service"
+                                  )
+                                }
+                                .recover { case e =>
+                                  retour(
+                                    "error",
+                                    s"Panne résolue, mais la clôture des interventions a échoué : ${e.getMessage}"
+                                  )
+                                }
+                          }
+                    }
+                    .recover { case e =>
+                      retour(
+                        "error",
+                        s"Erreur lors de la résolution : ${e.getMessage}"
+                      )
+                    }
 
-//         case None =>
-//           Future.successful(
-//             Redirect("/connexion")
-//               .flashing("error" -> "Veuillez vous connecter")
-//           )
+                case _ =>
+                  Future.successful(
+                    Redirect("/dashboard")
+                      .flashing("error" -> "Accès réservé aux techniciens")
+                  )
+              }
+          }
+      }
+  }
 
-//         case Some(_) =>
-
-//           val donnees =
-//             request.body.asFormUrlEncoded.getOrElse(Map.empty)
-
-//           val nouveauStatut =
-//             donnees
-//               .get("statut")
-//               .flatMap(_.headOption)
-//               .getOrElse("")
-//               .trim
-
-//           panneService
-//             .changerStatut(
-//               id,
-//               nouveauStatut
-//             )
-//             .map {
-
-//               case Right(_) =>
-//                 Redirect(routes.PanneController.details(id))
-//                   .flashing(
-//                     "success" -> "Statut de la panne modifié"
-//                   )
-
-//               case Left(erreur) =>
-//                 Redirect(routes.PanneController.details(id))
-//                   .flashing("error" -> erreur)
-//             }
-//       }
-//   }
-
-//   // =====================================================
-//   // 7. SUPPRIMER UN SIGNALEMENT
-//   // =====================================================
-
-//   def supprimer(id: Long): Action[AnyContent] = Action.async {
-//     implicit request =>
-//       utilisateurConnecte(request) match {
-
-//         case None =>
-//           Future.successful(
-//             Redirect("/connexion")
-//               .flashing("error" -> "Veuillez vous connecter")
-//           )
-
-//         case Some(user) =>
-
-//           panneService.rechercherParId(id).flatMap {
-
-//             case None =>
-//               Future.successful(
-//                 NotFound("Panne introuvable")
-//               )
-
-//             case Some(panne) =>
-
-//               if (panne.idUser != user) {
-
-//                 Future.successful(
-//                   Forbidden("Vous ne pouvez pas supprimer cette panne")
-//                 )
-
-//               } else {
-
-//                 panneService.supprimer(id).map {
-
-//                   case Right(_) =>
-//                     Redirect(
-//                       routes.PanneController.historique(user)
-//                     ).flashing(
-//                       "success" -> "Signalement supprimé"
-//                     )
-
-//                   case Left(erreur) =>
-//                     Redirect(
-//                       routes.PanneController.details(id)
-//                     ).flashing("error" -> erreur)
-//                 }
-//               }
-//           }
-//       }
-//   }
 }

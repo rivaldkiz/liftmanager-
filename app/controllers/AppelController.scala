@@ -52,8 +52,8 @@ class AppelController @Inject() (
     // Retour sur la page résident, sur le même bâtiment
     val idBat = valeur("idBatiment")
     val urlResident =
-      if (idBat.isEmpty) "/resident"
-      else s"/resident?idBatiment=$idBat"
+      if (idBat.isEmpty) "/dashbord/resident"
+      else s"/dashbord/resident?idBatiment=$idBat"
 
     def erreur(message: String): Future[Result] =
       Future.successful(Redirect(urlResident).flashing("error" -> message))

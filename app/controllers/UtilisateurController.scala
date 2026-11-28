@@ -276,7 +276,7 @@ class UtilisateurController @Inject() (
                             ascenseurs,
                             pannes,
                             interventions,
-                            historiques
+                            historiquesInterventions
                           ) =>
                         Ok(
                           views.html.dashbord.technicien(
@@ -287,7 +287,7 @@ class UtilisateurController @Inject() (
                             ascenseurs = ascenseurs,
                             pannes = pannes,
                             interventions = interventions,
-                            historiques = historiques
+                            historiques = historiquesInterventions
                           )
                         )
                     }
