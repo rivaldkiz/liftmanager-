@@ -17,34 +17,44 @@ POST /register  controllers.AuthController.register()
 POST /login     controllers.AuthController.login()
 
 
-#ROUTE DE DASHBORD
+#ROUTES DE DASHBORD
 GET /dashbord       controllers.UtilisateurController.dashbord()
 GET /dashbord/resident       controllers.UtilisateurController.resident()
 GET /dashbord/technicien       controllers.UtilisateurController.technicien()
 GET /dashbord/admin       controllers.UtilisateurController.admin()
 
 
-#ROUTE POUR LES BATIMENTS
+#ROUTES POUR LES BATIMENTS
 POST  /batiments          controllers.BatimentController.save
 POST  /batiments/:id      controllers.BatimentController.update(id: Long)
 
 
-#ROUTE POUR LES APPELS
+#ROUTES POUR LES APPELS
 POST  /appels                  controllers.AppelController.save
 POST  /appels/:id/embarquer    controllers.AppelController.embarquer(id: Long)
 POST  /appels/:id/annuler      controllers.AppelController.annuler(id: Long)
 
 
-#ROUTE POUR LES PANNES 
+#ROUTES POUR LES PANNES 
 POST /pannes        controllers.PanneController.save()
 POST  /pannes/:id/resoudre   controllers.PanneController.resoudre(id: Long)
 
 
-#ROUTE POUR LES INTERVENTIONS
+#ROUTES POUR LES INTERVENTIONS
 POST /interventions      controllers.InterventionController.save()
 POST  /interventions/:id   controllers.InterventionController.update(id: Long)
 POST  /interventions/:id/prendre-en-charge   controllers.InterventionController.prendreEnCharge(id: Long)
 
-#ROUTE NOTIFICATION
+#ROUTES POUR LES NOTIFICATIONS
 POST  /notifications/lues        controllers.NotificationController.toutLire
 POST  /notifications/:id/lue     controllers.NotificationController.lire(id: Long)
+
+#ROUTES POUR LES ASCENSEURS
+POST  /ascenseurs                controllers.AscenseurController.save
+POST  /ascenseurs/:id/basculer   controllers.AscenseurController.basculer(id: Long)
+POST  /ascenseurs/:id            controllers.AscenseurController.update(id: Long)
+
+
+#ROUTES POUR LES UTILISATEURS
+POST  /utilisateurs/:id/statut   controllers.UtilisateurController.changerStatut(id: Long)
+POST  /utilisateurs/:id          controllers.UtilisateurController.modifier(id: Long)

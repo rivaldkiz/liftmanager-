@@ -3,6 +3,7 @@
   idBatiment: Option[Long],
   etages: Seq[models.Etage],
   ascenseurs: Seq[models.Ascenseur],
+  desservis: Map[Long, Seq[Long]],
   appels: Seq[models.Appel],
   appelsBatiment: Seq[models.Appel],
   pannes: Seq[models.Panne],
@@ -10,8 +11,10 @@
   interventions: Seq[models.Intervention],
   historiques: Seq[models.Historique],
   notifications: Seq[models.Notification],
+  notifsNonLues: Long,
   utilisateurs: Seq[models.Utilisateur],
-  notifsNonLues : Long,
+  affectations: Map[Long, Long],
+  roles: Map[Long, String],
   simulations: Seq[models.Simulation])(implicit request: RequestHeader)
 
 
@@ -23,7 +26,7 @@
         
     
    
-    @components.dashbord.header(utilisateur = user, "Administrateur", notifsNonLues, "dashboard/admin")
+    @components.dashbord.layout.header(utilisateur = user, "Administrateur", notifsNonLues, "dashboard/admin")
 
    
 
@@ -42,6 +45,39 @@
 
     @components.dashbord.admin.syntheseAdmin(ascenseurs, appelsBatiment, interventions)
 
+
+    @components.dashbord.admin.ascenseursAdmin(
+    ascenseurs,
+    etages,
+    idBatiment,
+    batiments.find(_.idBatiment == idBatiment).map(_.nom).getOrElse(""),
+    desservis,
+    routes.AscenseurController.save,
+    id => routes.AscenseurController.update(id),
+    id => routes.AscenseurController.basculer(id)
+    )
+
+    @components.dashbord.admin.appelsHistoriqueAdmin(
+    appelsBatiment,
+    historiques,
+    etages,
+    ascenseurs,
+    utilisateurs,
+    affectations
+    )
+
+    @components.dashbord.admin.utilisateursAdmin(
+    utilisateurs,
+    roles,
+    user.idUser.get,
+    idBatiment,
+    id => routes.UtilisateurController.modifier(id),
+    id => routes.UtilisateurController.changerStatut(id)
+    )
+
+    @components.dashbord.admin.pannesAdmin(pannesBatiment, interventions, ascenseurs, utilisateurs)
+
+
     @components.dashbord.notifications(
         notifications,
         routes.NotificationController.toutLire,
@@ -52,7 +88,7 @@
 
 
 </div>
-    @components.dashbord.footer(Seq(
+    @components.dashbord.layout.footer(Seq(
     "Assistance technique" -> "/assistance",
     "Mentions légales"     -> "/mentions-legales"
     ))

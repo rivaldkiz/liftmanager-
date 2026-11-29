@@ -21,7 +21,7 @@
         
     
    
-    @components.dashbord.header(utilisateur = user, "Resident", notifsNonLues, "dashboard/resident")
+    @components.dashbord.layout.header(utilisateur = user, "Resident", notifsNonLues, "dashboard/resident")
 
    
 
@@ -39,11 +39,12 @@
     @if(batiments.isEmpty) {
         <p class="font-body-md text-body-md text-on-surface-variant">Aucun bâtiment disponible.</p>
     } else {
-        @components.dashbord.appelForm(etages, routes.AppelController.save)
+        @components.dashbord.resident.appelForm(etages, routes.AppelController.save)
         @*@components.dashbord.appelActif(appel, etages, ascenseur)*@
-        @components.dashbord.appelActif(appelActif, etages, ascenseurAffecte)
-        @components.dashbord.ascenseurTable(ascenseurs)
+        @components.dashbord.resident.appelActif(appelActif, etages, ascenseurAffecte)
+        @components.dashbord.resident.ascenseurTable(ascenseurs)
     }
+
 
     @components.dashbord.notifications(
         notifications,
@@ -55,7 +56,7 @@
 
     @components.dashbord.panneModal(ascenseurs, routes.PanneController.save())
 </div>
-    @components.dashbord.footer(Seq(
+    @components.dashbord.layout.footer(Seq(
     "Assistance technique" -> "/assistance",
     "Mentions légales"     -> "/mentions-legales"
     ))

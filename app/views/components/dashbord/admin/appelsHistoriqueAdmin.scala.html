@@ -1,0 +1,290 @@
+@*
+ * Carte « Appels et historique » (administrateur), fermée par défaut
+ * @param appels        appels du bâtiment actif
+ * @param historiques   tout l'historique
+ * @param etages        étages (numéros des trajets)
+ * @param ascenseurs    ascenseurs (noms)
+ * @param utilisateurs  utilisateurs (noms dans l'historique, origine virtuelle)
+ * @param affectations  ascenseur retenu par appel (idAppel -> idAscenseur)
+ * @param limite        nombre maximum de lignes par onglet
+ *@
+@(appels: Seq[models.Appel],
+  historiques: Seq[models.Historique],
+  etages: Seq[models.Etage],
+  ascenseurs: Seq[models.Ascenseur],
+  utilisateurs: Seq[models.Utilisateur],
+  affectations: Map[Long, Long],
+  limite: Int = 200)
+
+@import java.time.{LocalDate, LocalDateTime, ZoneId}
+@import java.time.format.DateTimeFormatter
+
+@* ---------- Utilitaires ---------- *@
+
+@horodatage(d: LocalDateTime) = @{ d.atZone(ZoneId.systemDefault()).toInstant.toEpochMilli }
+
+@dateCourte(d: LocalDateTime) = @{
+  val heure = d.format(DateTimeFormatter.ofPattern("HH:mm"))
+  if (d.toLocalDate == LocalDate.now()) s"Aujourd'hui $heure"
+  else if (d.toLocalDate == LocalDate.now().minusDays(1)) s"Hier $heure"
+  else d.format(DateTimeFormatter.ofPattern("dd/MM HH:mm"))
+}
+
+@numero(idEtage: Long) = @{
+  etages.find(_.idEtage.contains(idEtage)).map(_.numero.toString).getOrElse("?")
+}
+
+@nomAscenseur(idAppel: Option[Long]) = @{
+  idAppel.flatMap(affectations.get)
+    .flatMap(idA => ascenseurs.find(_.idAscenseur.contains(idA)))
+    .map(_.nom)
+}
+
+@nomUtilisateur(idUser: Long) = @{
+  utilisateurs.find(_.idUser.contains(idUser)).map(_.nom).getOrElse(s"Utilisateur n°$idUser")
+}
+
+@estVirtuel(idUser: Long) = @{
+  utilisateurs.find(_.idUser.contains(idUser)).exists(_.idSimulation.isDefined)
+}
+
+@statutAppel(s: String) = @{
+  s match {
+    case "EN_ATTENTE" => ("En attente", "bg-amber-100 text-amber-800")
+    case "AFFECTE"    => ("Affecté",    "bg-blue-100 text-blue-800")
+    case "EN_COURS"   => ("En cours",   "bg-sky-100 text-sky-800")
+    case "TERMINE"    => ("Terminé",    "bg-emerald-100 text-emerald-800")
+    case "ANNULE"     => ("Annulé",     "bg-slate-100 text-slate-700")
+    case "REFUSE"     => ("Refusé",     "bg-red-100 text-red-700")
+    case autre        => (autre,        "bg-slate-100 text-slate-700")
+  }
+}
+
+@* Catégorie utilisée par les filtres *@
+@categorieAppel(s: String) = @{
+  s match {
+    case "EN_ATTENTE" => "attente"
+    case "TERMINE"    => "traite"
+    case _            => "autre"
+  }
+}
+
+@couleurAction(t: String) = @{
+  if (t.startsWith("PANNE")) "text-red-600" else "text-slate-800"
+}
+
+@badgeOrigine(virtuel: Boolean) = {
+  @if(virtuel) {
+    <span class="px-2 py-0.5 rounded text-[11px] bg-blue-50 text-blue-700">Virtuel</span>
+  } else {
+    <span class="px-2 py-0.5 rounded text-[11px] bg-slate-100 text-slate-700">Réel</span>
+  }
+}
+
+@listeAppels = @{ appels.sortBy(_.dateAppel)(Ordering[LocalDateTime].reverse).take(limite) }
+@listeHisto  = @{ historiques.sortBy(_.dateAction)(Ordering[LocalDateTime].reverse).take(limite) }
+
+@* ---------- Carte ---------- *@
+
+<div class="w-full bg-white rounded-lg border border-slate-200/90 shadow-sm" data-accordion id="appels-histo-admin">
+  <button type="button" aria-expanded="false" aria-controls="appels-histo-body" data-accordion-trigger
+          class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50/50 transition-colors cursor-pointer select-none">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[#1e3a8a] text-[20px]">swap_vert</span>
+      <span class="font-bold text-[15px] text-on-surface">Appels et historique</span>
+    </div>
+    <span class="material-symbols-outlined text-outline text-[20px] transition-transform duration-200" data-accordion-icon>keyboard_arrow_down</span>
+  </button>
+
+  <div id="appels-histo-body" data-accordion-body class="px-5 pb-5 pt-3 border-t border-slate-100 flex flex-col gap-4 hidden">
+
+    <!-- Onglets + période -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-2">
+      <div class="flex items-center gap-1">
+        <button type="button" class="subtab-btn px-3 py-1.5 font-semibold text-xs rounded" data-onglet="appels">
+          Appels récents (@listeAppels.size)
+        </button>
+        <button type="button" class="subtab-btn px-3 py-1.5 font-semibold text-xs rounded" data-onglet="hist">
+          Historique général (@listeHisto.size)
+        </button>
+      </div>
+      <div class="flex items-center gap-1 text-xs flex-wrap">
+        <span class="text-slate-500 font-medium mr-1">Période :</span>
+        <button type="button" class="period-chip px-2.5 py-1 rounded text-xs" data-periode="jour">Aujourd'hui</button>
+        <button type="button" class="period-chip px-2.5 py-1 rounded text-xs" data-periode="7">7 jours</button>
+        <button type="button" class="period-chip px-2.5 py-1 rounded text-xs" data-periode="30">30 jours</button>
+        <button type="button" class="period-chip px-2.5 py-1 rounded text-xs" data-periode="tout">Tout</button>
+      </div>
+    </div>
+
+    <!-- Filtres -->
+    <div class="flex flex-wrap items-center gap-1.5">
+      <span class="text-xs text-slate-500 mr-1 font-medium">Filtrer par :</span>
+      <button type="button" class="filter-tag px-2.5 py-0.5 rounded-full text-xs" data-filtre="tous">Tous</button>
+      <button type="button" class="filter-tag px-2.5 py-0.5 rounded-full text-xs" data-filtre="attente" data-appels-seulement>En attente</button>
+      <button type="button" class="filter-tag px-2.5 py-0.5 rounded-full text-xs" data-filtre="traite" data-appels-seulement>Traités</button>
+      <button type="button" class="filter-tag px-2.5 py-0.5 rounded-full text-xs" data-filtre="reel">Réels</button>
+      <button type="button" class="filter-tag px-2.5 py-0.5 rounded-full text-xs" data-filtre="virtuel">Virtuels</button>
+    </div>
+
+    <!-- Vue 1 : Appels récents -->
+    <div data-vue="appels">
+      <div class="w-full overflow-x-auto border border-slate-200 rounded">
+        <table class="w-full text-left text-xs whitespace-nowrap">
+          <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+            <tr>
+              <th class="py-2.5 px-3">Date</th>
+              <th class="py-2.5 px-3">Trajet</th>
+              <th class="py-2.5 px-3">Statut</th>
+              <th class="py-2.5 px-3">Ascenseur</th>
+              <th class="py-2.5 px-3">Origine</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            @for(a <- listeAppels) {
+              <tr class="ligne hover:bg-slate-50/50"
+                  data-ts="@horodatage(a.dateAppel)"
+                  data-statut="@categorieAppel(a.statut)"
+                  data-origine="@if(a.idSimulation.isDefined){virtuel}else{reel}">
+                <td class="py-2 px-3 text-slate-600">@dateCourte(a.dateAppel)</td>
+                <td class="py-2 px-3 font-bold text-slate-900">@numero(a.depart) → @numero(a.destination)</td>
+                <td class="py-2 px-3">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold @statutAppel(a.statut)._2">@statutAppel(a.statut)._1</span>
+                </td>
+                <td class="py-2 px-3">
+                  @nomAscenseur(a.idAppel) match {
+                    case Some(nom) => { <span class="font-medium text-slate-800">@nom</span> }
+                    case None      => { <span class="text-slate-500">— (non attribué)</span> }
+                  }
+                </td>
+                <td class="py-2 px-3">@badgeOrigine(a.idSimulation.isDefined)</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="vide hidden text-xs text-slate-500 text-center py-4">Aucun appel pour ces critères.</p>
+    </div>
+
+    <!-- Vue 2 : Historique général -->
+    <div data-vue="hist" class="hidden">
+      <div class="w-full overflow-x-auto border border-slate-200 rounded">
+        <table class="w-full text-left text-xs whitespace-nowrap">
+          <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+            <tr>
+              <th class="py-2.5 px-3">Date</th>
+              <th class="py-2.5 px-3">Type d'action</th>
+              <th class="py-2.5 px-3">Description</th>
+              <th class="py-2.5 px-3">Utilisateur</th>
+              <th class="py-2.5 px-3">Origine</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            @for(h <- listeHisto) {
+              <tr class="ligne hover:bg-slate-50/50"
+                  data-ts="@horodatage(h.dateAction)"
+                  data-statut="autre"
+                  data-origine="@if(estVirtuel(h.idUser)){virtuel}else{reel}">
+                <td class="py-2 px-3 text-slate-600">@dateCourte(h.dateAction)</td>
+                <td class="py-2 px-3 font-mono font-medium @couleurAction(h.typeAction)">@h.typeAction</td>
+                <td class="py-2 px-3 text-slate-700 whitespace-normal min-w-[220px]">@h.description.getOrElse("—")</td>
+                <td class="py-2 px-3 text-slate-600">@nomUtilisateur(h.idUser)</td>
+                <td class="py-2 px-3">@badgeOrigine(estVirtuel(h.idUser))</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="vide hidden text-xs text-slate-500 text-center py-4">Aucune action pour ces critères.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const carte = document.getElementById("appels-histo-admin");
+
+    // ----- Accordéon (fermé par défaut) -----
+    const bouton = carte.querySelector("[data-accordion-trigger]");
+    const corps  = carte.querySelector("[data-accordion-body]");
+    const icone  = carte.querySelector("[data-accordion-icon]");
+    bouton.addEventListener("click", function () {
+      const ouvert = bouton.getAttribute("aria-expanded") === "true";
+      bouton.setAttribute("aria-expanded", String(!ouvert));
+      corps.classList.toggle("hidden", ouvert);
+      icone.style.transform = ouvert ? "" : "rotate(180deg)";
+    });
+
+    // ----- État des filtres -----
+    const etat = { onglet: "appels", periode: "jour", filtre: "tous" };
+
+    const actif   = ["bg-[#1e3a8a]", "text-white"];
+    const inactif = ["text-slate-600", "hover:bg-slate-100"];
+
+    function styler(boutons, valeur, attribut) {
+      boutons.forEach(function (b) {
+        const on = b.dataset[attribut] === valeur;
+        actif.forEach(c => b.classList.toggle(c, on));
+        inactif.forEach(c => b.classList.toggle(c, !on));
+      });
+    }
+
+    function dansPeriode(ts) {
+      if (etat.periode === "tout") return true;
+      const maintenant = new Date();
+      const d = new Date(ts);
+      if (etat.periode === "jour") return d.toDateString() === maintenant.toDateString();
+      const jours = parseInt(etat.periode, 10);
+      return maintenant.getTime() - ts <= jours * 24 * 60 * 60 * 1000;
+    }
+
+    function correspond(ligne) {
+      if (!dansPeriode(Number(ligne.dataset.ts))) return false;
+      switch (etat.filtre) {
+        case "attente": return ligne.dataset.statut === "attente";
+        case "traite":  return ligne.dataset.statut === "traite";
+        case "reel":    return ligne.dataset.origine === "reel";
+        case "virtuel": return ligne.dataset.origine === "virtuel";
+        default:        return true;
+      }
+    }
+
+    function appliquer() {
+      // Onglet visible
+      carte.querySelectorAll("[data-vue]").forEach(function (v) {
+        v.classList.toggle("hidden", v.dataset.vue !== etat.onglet);
+      });
+
+      // « En attente » / « Traités » n'ont de sens que pour les appels
+      carte.querySelectorAll("[data-appels-seulement]").forEach(function (b) {
+        b.classList.toggle("hidden", etat.onglet !== "appels");
+      });
+      if (etat.onglet !== "appels" && (etat.filtre === "attente" || etat.filtre === "traite")) {
+        etat.filtre = "tous";
+      }
+
+      // Lignes de la vue active
+      const vue = carte.querySelector('[data-vue="' + etat.onglet + '"]');
+      let visibles = 0;
+      vue.querySelectorAll("tr.ligne").forEach(function (l) {
+        const ok = correspond(l);
+        l.classList.toggle("hidden", !ok);
+        if (ok) visibles++;
+      });
+      vue.querySelector(".vide").classList.toggle("hidden", visibles > 0);
+
+      styler(carte.querySelectorAll(".subtab-btn"), etat.onglet, "onglet");
+      styler(carte.querySelectorAll(".period-chip"), etat.periode, "periode");
+      styler(carte.querySelectorAll(".filter-tag"), etat.filtre, "filtre");
+    }
+
+    carte.querySelectorAll(".subtab-btn").forEach(b =>
+      b.addEventListener("click", () => { etat.onglet = b.dataset.onglet; appliquer(); }));
+    carte.querySelectorAll(".period-chip").forEach(b =>
+      b.addEventListener("click", () => { etat.periode = b.dataset.periode; appliquer(); }));
+    carte.querySelectorAll(".filter-tag").forEach(b =>
+      b.addEventListener("click", () => { etat.filtre = b.dataset.filtre; appliquer(); }));
+
+    appliquer();
+  })();
+</script>

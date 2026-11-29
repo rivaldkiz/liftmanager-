@@ -10,7 +10,8 @@ import repositories.{
   EtageRepository,
   AscenseurRepository,
   PanneRepository,
-  UtilisateurRepository
+  UtilisateurRepository,
+  AscenseurEtageRepository
 }
 
 import services.{
@@ -32,6 +33,7 @@ class UtilisateurController @Inject() (
     batimentRepository: BatimentRepository,
     etageRepository: EtageRepository,
     ascenseurRepository: AscenseurRepository,
+    ascenseurEtageRepository: AscenseurEtageRepository,
     panneservice: PanneService,
     historiqueservice: HistoriqueService,
     notificationservice: NotificationService,
@@ -378,7 +380,6 @@ class UtilisateurController @Inject() (
 
   // Tableau de bord administrateur (/dashbord/admin?idBatiment=…)
 // Vérifie que l'utilisateur connecté est ADMIN, détermine le bâtiment actif
-
   def admin: Action[AnyContent] = Action.async { implicit request =>
     request.session.get("userId") match {
 
@@ -399,7 +400,6 @@ class UtilisateurController @Inject() (
 
                   case Some("ADMIN") =>
 
-                    // Bâtiment demandé dans l'URL : /dashbord/admin?idBatiment=22
                     val idDemande: Option[Long] =
                       request
                         .getQueryString("idBatiment")
@@ -409,6 +409,8 @@ class UtilisateurController @Inject() (
                       batiments <- batimentRepository.findAll()
                       etages <- etageRepository.findAll()
                       ascenseurs <- ascenseurRepository.findAll()
+                      liaisons <- ascenseurEtageRepository
+                        .findAll() // ← nouveau
                       appels <- appelservice.listerTous()
                       pannes <- panneservice.listerToutes()
                       interventions <- interventionservice.recupererToutes()
@@ -418,19 +420,31 @@ class UtilisateurController @Inject() (
                       notifsNonLues <- notificationservice.compterNonLues(
                         idUser
                       )
+                      retenues <- evaluationRepartitionService
+                        .recupererRetenues()
+
                       utilisateurs <- utilisateurRepository.findAll()
                       simulations <- simulationService.listerToutes()
+                      roles <- Future
+                        .sequence(
+                          utilisateurs.map(_.idRole).distinct.map { idRole =>
+                            authService
+                              .findRoleById(idRole)
+                              .map(_.map(nom => idRole -> nom))
+                          }
+                        )
+                        .map(_.flatten.toMap)
                     } yield {
 
-                      // Bâtiment de l'URL s'il existe, sinon le premier
                       val idBatiment: Option[Long] =
                         idDemande
                           .filter(id =>
                             batiments.exists(_.idBatiment.contains(id))
                           )
                           .orElse(batiments.headOption.flatMap(_.idBatiment))
+                      val affectations: Map[Long, Long] =
+                        retenues.map(e => e.idAppel -> e.idAscenseur).toMap
 
-                      // Étages et ascenseurs du bâtiment actif
                       val etagesBat =
                         etages.filter(e => idBatiment.contains(e.idBatiment))
                       val ascenseursBat = ascenseurs
@@ -441,25 +455,27 @@ class UtilisateurController @Inject() (
                       val idsAscenseurs: Set[Long] =
                         ascenseursBat.flatMap(_.idAscenseur).toSet
 
-                      // Appels du bâtiment actif (étage de départ dans le bâtiment)
                       val appelsBat =
                         appels.filter(a => idsEtages.contains(a.depart))
-
-                      // Pannes des ascenseurs du bâtiment actif
                       val pannesBat = pannes
                         .filter(p => idsAscenseurs.contains(p.idAscenseur))
 
-                      // Interventions liées aux pannes du bâtiment actif
                       val idsPannes: Set[Long] =
                         pannesBat.flatMap(_.idPanne).toSet
                       val interventionsBat =
                         interventions.filter(i => idsPannes.contains(i.idPanne))
+
+                      // ← nouveau : (idAscenseur, idEtage) regroupés par ascenseur
+                      //   ex. Map(1 -> Seq(10, 11, 12), 2 -> Seq(10, 15))
+                      val desservis: Map[Long, Seq[Long]] =
+                        liaisons.groupMap(_._1)(_._2)
 
                       (
                         batiments,
                         idBatiment,
                         etagesBat,
                         ascenseursBat,
+                        desservis,
                         appels,
                         appelsBat,
                         pannes,
@@ -469,7 +485,9 @@ class UtilisateurController @Inject() (
                         notifications,
                         notifsNonLues,
                         utilisateurs,
-                        simulations
+                        simulations,
+                        affectations,
+                        roles
                       )
                     }
 
@@ -479,6 +497,7 @@ class UtilisateurController @Inject() (
                             idBatiment,
                             etages,
                             ascenseurs,
+                            desservis,
                             appels,
                             appelsBatiment,
                             pannes,
@@ -488,7 +507,9 @@ class UtilisateurController @Inject() (
                             notifications,
                             notifsNonLues,
                             utilisateurs,
-                            simulations
+                            simulations,
+                            affectations,
+                            roles
                           ) =>
                         Ok(
                           views.html.dashbord.admin(
@@ -497,6 +518,7 @@ class UtilisateurController @Inject() (
                             idBatiment = idBatiment,
                             etages = etages,
                             ascenseurs = ascenseurs,
+                            desservis = desservis, // ← nouveau
                             appels = appels,
                             appelsBatiment = appelsBatiment,
                             pannes = pannes,
@@ -506,17 +528,18 @@ class UtilisateurController @Inject() (
                             notifications = notifications,
                             notifsNonLues = notifsNonLues,
                             utilisateurs = utilisateurs,
-                            simulations = simulations
+                            simulations = simulations,
+                            affectations = affectations,
+                            roles = roles
                           )
                         )
                     }
 
                   case _ =>
                     Future.successful(
-                      Redirect("/dashboard")
-                        .flashing(
-                          "error" -> "Accès réservé aux administrateurs"
-                        )
+                      Redirect("/dashboard").flashing(
+                        "error" -> "Accès réservé aux administrateurs"
+                      )
                     )
                 }
 
@@ -528,5 +551,232 @@ class UtilisateurController @Inject() (
             }
         }
     }
+  }
+
+  // =====================================================
+  // UTILITAIRES ADMIN
+  // =====================================================
+
+  private def urlAdmin(idBatiment: Option[Long]): String = {
+    val base = routes.UtilisateurController.admin.url
+    idBatiment.fold(base)(id => s"$base?idBatiment=$id")
+  }
+
+  private def tracer(
+      idUser: Long,
+      typeAction: String,
+      description: String
+  ): Unit =
+    historiqueservice
+      .enregistrer(idUser, typeAction, Some(description))
+      .recover { case e =>
+        println(s"[historique] échec : ${e.getMessage}"); 0L
+      }
+
+  private def notifier(idUser: Long, titre: String, message: String): Unit =
+    notificationservice
+      .notifier(idUser, titre, Some(message), Enums.TypeNotification.Systeme)
+      .recover { case e =>
+        println(s"[notification] échec : ${e.getMessage}"); 0L
+      }
+
+  /** Vérifie que l'utilisateur connecté est ADMIN, puis exécute l'action */
+  private def siAdmin(
+      request: Request[AnyContent]
+  )(action: Long => Future[Result]): Future[Result] =
+    request.session.get("userId").flatMap(_.toLongOption) match {
+      case None =>
+        Future.successful(
+          Redirect("/login").flashing("error" -> "Veuillez vous connecter")
+        )
+      case Some(idUser) =>
+        authService.findById(idUser).flatMap {
+          case None =>
+            Future.successful(
+              Redirect("/login").withNewSession
+                .flashing("error" -> "Utilisateur introuvable")
+            )
+          case Some(u) =>
+            authService.findRoleById(u.idRole).flatMap {
+              case Some("ADMIN") => action(idUser)
+              case _             =>
+                Future.successful(
+                  Redirect("/dashboard")
+                    .flashing("error" -> "Accès réservé aux administrateurs")
+                )
+            }
+        }
+    }
+
+  // =====================================================
+  // MODIFIER UN UTILISATEUR (nom, email, téléphone, rôle)
+  // =====================================================
+
+  def modifier(id: Long): Action[AnyContent] = Action.async {
+    implicit request =>
+      val donnees = request.body.asFormUrlEncoded.getOrElse(Map.empty)
+      def valeur(champ: String): String =
+        donnees.get(champ).flatMap(_.headOption).getOrElse("").trim
+
+      val idActif = valeur("idBatimentActif").toLongOption
+      val nom = valeur("nom")
+      val email = valeur("email").toLowerCase
+      val telephone = Some(valeur("telephone")).filter(_.nonEmpty)
+      val idRole = valeur("idRole").toLongOption
+
+      def erreur(message: String): Future[Result] =
+        Future.successful(
+          Redirect(urlAdmin(idActif)).flashing("error" -> message)
+        )
+
+      siAdmin(request) { idAdmin =>
+        if (nom.isEmpty) erreur("Le nom est obligatoire")
+        else if (!email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"))
+          erreur("Adresse email invalide")
+        else {
+          for {
+            existant <- utilisateurRepository.findById(id)
+            roles <- utilisateurRepository.findAllRoles()
+            emailPris <-
+              existant match {
+                case Some(u) if u.email.equalsIgnoreCase(email) =>
+                  Future.successful(false)
+                case _ => utilisateurRepository.emailExiste(email)
+              }
+            resultat <- existant match {
+
+              case None =>
+                erreur("Utilisateur introuvable")
+
+              case Some(u) if u.idSimulation.isDefined =>
+                erreur("Un utilisateur virtuel est géré par la simulation")
+
+              case Some(_) if emailPris =>
+                erreur("Cet email est déjà utilisé par un autre compte")
+
+              case Some(u) =>
+                // Son propre rôle ne change pas (évite de perdre l'accès admin)
+                val roleFinal =
+                  if (id == idAdmin) u.idRole
+                  else idRole.filter(roles.contains).getOrElse(u.idRole)
+
+                utilisateurRepository
+                  .updateInfos(id, nom, email, telephone, roleFinal)
+                  .map {
+                    case 0 =>
+                      Redirect(urlAdmin(idActif)).flashing(
+                        "error" -> "La modification a échoué"
+                      )
+                    case _ =>
+                      val changementRole =
+                        if (roleFinal != u.idRole)
+                          s", rôle : ${roles.getOrElse(u.idRole, "?")} → ${roles.getOrElse(roleFinal, "?")}"
+                        else ""
+
+                      tracer(
+                        idAdmin,
+                        Enums.TypeAction.UtilisateurModifie,
+                        s"Modification du compte de $nom (n°$id)$changementRole"
+                      )
+
+                      if (id != idAdmin)
+                        notifier(
+                          id,
+                          "Compte mis à jour",
+                          "Les informations de votre compte ont été modifiées par un administrateur."
+                        )
+
+                      Redirect(urlAdmin(idActif)).flashing(
+                        "success" -> s"Compte de $nom modifié"
+                      )
+                  }
+            }
+          } yield resultat
+        }
+      }.recover { case e =>
+        Redirect(urlAdmin(idActif)).flashing(
+          "error" -> s"Erreur lors de la modification : ${e.getMessage}"
+        )
+      }
+  }
+
+  // =====================================================
+  // CHANGER LE STATUT D'UN UTILISATEUR (activer / désactiver / débloquer)
+  // =====================================================
+
+  def changerStatut(id: Long): Action[AnyContent] = Action.async {
+    implicit request =>
+      val donnees = request.body.asFormUrlEncoded.getOrElse(Map.empty)
+      def valeur(champ: String): String =
+        donnees.get(champ).flatMap(_.headOption).getOrElse("").trim
+
+      val idActif = valeur("idBatimentActif").toLongOption
+      val nouveauStatut = valeur("statut")
+
+      def retour(cle: String, message: String): Result =
+        Redirect(urlAdmin(idActif)).flashing(cle -> message)
+
+      siAdmin(request) { idAdmin =>
+        if (id == idAdmin) {
+          Future.successful(
+            retour(
+              "error",
+              "Vous ne pouvez pas modifier le statut de votre propre compte"
+            )
+          )
+        } else if (!Enums.StatutUtilisateur.values.contains(nouveauStatut)) {
+          Future.successful(retour("error", "Statut invalide"))
+        } else {
+          utilisateurRepository.findById(id).flatMap {
+
+            case None =>
+              Future.successful(retour("error", "Utilisateur introuvable"))
+
+            case Some(u) if u.idSimulation.isDefined =>
+              Future.successful(
+                retour(
+                  "error",
+                  "Un utilisateur virtuel est géré par la simulation"
+                )
+              )
+
+            case Some(u) if u.statut == nouveauStatut =>
+              Future.successful(retour("success", "Aucune modification"))
+
+            case Some(u) =>
+              utilisateurRepository.updateStatut(id, nouveauStatut).map {
+                case 0 => retour("error", "La modification du statut a échoué")
+                case _ =>
+                  val reactivation =
+                    nouveauStatut == Enums.StatutUtilisateur.Actif
+
+                  tracer(
+                    idAdmin,
+                    if (reactivation) Enums.TypeAction.UtilisateurModifie
+                    else Enums.TypeAction.UtilisateurBloque,
+                    s"Statut du compte de ${u.nom} (n°$id) : ${u.statut} → $nouveauStatut"
+                  )
+
+                  // Notification visible à la prochaine connexion
+                  if (reactivation)
+                    notifier(
+                      id,
+                      "Compte réactivé",
+                      "Votre compte a été réactivé par un administrateur."
+                    )
+
+                  retour(
+                    "success",
+                    if (reactivation) s"Compte de ${u.nom} activé"
+                    else s"Compte de ${u.nom} désactivé"
+                  )
+              }
+          }
+        }
+      }.recover { case e =>
+        Redirect(urlAdmin(idActif)).flashing(
+          "error" -> s"Erreur : ${e.getMessage}"
+        )
+      }
   }
 }

@@ -1,0 +1,294 @@
+@*
+ * Carte « Ascenseurs » du bâtiment actif (administrateur)
+ * @param ascenseurs   ascenseurs du bâtiment actif
+ * @param etages       étages du bâtiment actif
+ * @param idBatiment   bâtiment actif
+ * @param nomBatiment  nom du bâtiment actif (sous-titre)
+ * @param desservis    étages desservis par ascenseur (idAscenseur -> idEtage) ; vide = tous
+ * @param creer        route POST de création
+ * @param modifier     route POST de modification (idAscenseur)
+ * @param basculer     route POST mise hors service / remise en service (idAscenseur)
+ *@
+@(ascenseurs: Seq[models.Ascenseur],
+  etages: Seq[models.Etage],
+  idBatiment: Option[Long],
+  nomBatiment: String,
+  desservis: Map[Long, Seq[Long]],
+  creer: Call,
+  modifier: Long => Call,
+  basculer: Long => Call)(implicit request: RequestHeader)
+
+@import helper._
+
+@etagesTries = @{ etages.sortBy(_.numero) }
+
+@libelleEtage(numero: Int) = @{
+  etages.find(_.numero == numero).flatMap(_.nom).filter(_.trim.nonEmpty) match {
+    case Some(nom)          => s"$nom ($numero)"
+    case None if numero == 0 => "RDC (0)"
+    case None               => s"Étage $numero"
+  }
+}
+
+@* Étages desservis affichés sous forme « 0 à 9 » ou liste *@
+@plageDesservie(a: models.Ascenseur) = @{
+  val ids = a.idAscenseur.flatMap(desservis.get).getOrElse(Seq.empty)
+  val numeros =
+    if (ids.isEmpty) etagesTries.map(_.numero)
+    else etagesTries.filter(e => e.idEtage.exists(ids.contains)).map(_.numero)
+  if (numeros.isEmpty) "—"
+  else if (numeros == (numeros.min to numeros.max)) s"${numeros.min} à ${numeros.max}"
+  else numeros.mkString(", ")
+}
+
+@chargeTexte(a: models.Ascenseur) = @{
+  a.chargeMax.bigDecimal.stripTrailingZeros.toPlainString
+}
+
+@etat(e: String) = @{
+  e match {
+    case "ARRET"       => ("Disponible",       "bg-green-50 text-green-700 border-green-200")
+    case "PANNE"       => ("En panne",         "bg-red-100 text-red-700 border-red-200")
+    case "MAINTENANCE" => ("En maintenance",   "bg-amber-50 text-amber-800 border-amber-200")
+    case _             => ("En service",       "bg-emerald-100 text-emerald-800 border-emerald-200")
+  }
+}
+
+<div class="w-full bg-white rounded-lg border border-slate-200/90 shadow-sm" data-accordion id="ascenseurs-admin">
+  <button type="button" aria-expanded="true" aria-controls="ascenseurs-admin-body" data-accordion-trigger
+          class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50/50 transition-colors cursor-pointer select-none">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[#1e3a8a] text-[20px]">format_list_bulleted</span>
+      <span class="font-bold text-[15px] text-on-surface">Ascenseurs (@ascenseurs.size)</span>
+    </div>
+    <span class="material-symbols-outlined text-outline text-[20px] transition-transform duration-200" data-accordion-icon>keyboard_arrow_up</span>
+  </button>
+
+  <div id="ascenseurs-admin-body" data-accordion-body class="px-5 pb-5 pt-1 border-t border-slate-100 flex flex-col gap-3.5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+      <span class="text-xs text-slate-500">Parc des cabines associées à @nomBatiment</span>
+      @if(idBatiment.isDefined) {
+        <button type="button" id="btn-ascenseur-ajouter"
+                class="h-8 px-3 rounded bg-[#1e3a8a] hover:bg-blue-900 text-white font-semibold text-xs transition-colors flex items-center gap-1 shadow-sm self-start sm:self-auto">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span>Ajouter un ascenseur</span>
+        </button>
+      }
+    </div>
+
+    @if(ascenseurs.isEmpty) {
+      <p class="text-sm text-slate-500 py-4 text-center border border-dashed border-slate-200 rounded">
+        Aucun ascenseur dans ce bâtiment.
+      </p>
+    } else {
+      <div class="w-full overflow-x-auto border border-slate-200 rounded">
+        <table class="w-full text-left text-xs whitespace-nowrap">
+          <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+            <tr>
+              <th class="py-2.5 px-3">Nom</th>
+              <th class="py-2.5 px-3">Étage</th>
+              <th class="py-2.5 px-3">État</th>
+              <th class="py-2.5 px-3">Capacité</th>
+              <th class="py-2.5 px-3">Étages desservis</th>
+              <th class="py-2.5 px-3">Type</th>
+              <th class="py-2.5 px-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            @for(a <- ascenseurs; id <- a.idAscenseur) {
+              <tr class="hover:bg-slate-50/50">
+                <td class="py-2.5 px-3 font-semibold text-slate-900">@a.nom</td>
+                <td class="py-2.5 px-3 text-slate-700">@libelleEtage(a.position)</td>
+                <td class="py-2.5 px-3">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold border @etat(a.etat)._2">@etat(a.etat)._1</span>
+                </td>
+                <td class="py-2.5 px-3 text-slate-600">@a.capacitePersonnes pers. · @chargeTexte(a) kg</td>
+                <td class="py-2.5 px-3 text-slate-600">@plageDesservie(a)</td>
+                <td class="py-2.5 px-3">
+                  @if(a.isVirtual) {
+                    <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200">Virtuel</span>
+                  } else {
+                    <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200">Réel</span>
+                  }
+                </td>
+                <td class="py-2.5 px-3 text-right">
+                  <div class="inline-flex items-center gap-1.5">
+                    <button type="button" class="btn-ascenseur-modifier px-2.5 py-1 rounded border border-slate-200 hover:bg-slate-50 font-medium text-slate-700"
+                            data-url="@modifier(id)"
+                            data-nom="@a.nom"
+                            data-capacite="@a.capacitePersonnes"
+                            data-charge="@chargeTexte(a)"
+                            data-desservis="@desservis.getOrElse(id, Seq.empty).mkString(",")">
+                      Modifier
+                    </button>
+
+                    @* Pas de mise hors service pendant une panne : c'est l'intervention qui la gère *@
+                    @if(a.etat != "PANNE") {
+                      <form method="POST" action="@basculer(id)" class="inline"
+                            onsubmit="return confirm('@if(a.etat == "MAINTENANCE"){Remettre @a.nom en service ?}else{Mettre @a.nom hors service ?}');">
+                        @CSRF.formField
+                        <input type="hidden" name="idBatimentActif" value="@idBatiment.getOrElse("")">
+                        @if(a.etat == "MAINTENANCE") {
+                          <button type="submit" class="px-2.5 py-1 rounded border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 font-medium text-slate-700">Remettre en service</button>
+                        } else {
+                          <button type="submit" class="px-2.5 py-1 rounded border border-slate-200 hover:bg-red-50 hover:text-red-700 font-medium text-slate-700">Désactiver</button>
+                        }
+                      </form>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>
+
+@* ---------- Modal ajout / modification ---------- *@
+<div class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" id="modal-ascenseur"
+     role="dialog" aria-modal="true" aria-labelledby="modal-ascenseur-titre">
+  <div class="fixed inset-0 bg-on-surface/40 backdrop-blur-xs" data-close-modal></div>
+
+  <div class="relative bg-white rounded-lg shadow-xl max-w-md w-full p-6 z-10 max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-bold text-[16px] text-on-surface" id="modal-ascenseur-titre">Ajouter un ascenseur</h3>
+      <button type="button" data-close-modal aria-label="Fermer" class="text-slate-500 hover:text-on-surface rounded p-1">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <form method="POST" action="@creer" id="form-ascenseur" class="flex flex-col gap-4">
+      @CSRF.formField
+      <input type="hidden" name="idBatiment" value="@idBatiment.getOrElse("")">
+      <input type="hidden" name="idBatimentActif" value="@idBatiment.getOrElse("")">
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-on-surface" for="ascenseur-nom">Nom</label>
+        <input id="ascenseur-nom" name="nom" type="text" required maxlength="100"
+               class="h-9 px-3 rounded border border-slate-200 text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-on-surface" for="ascenseur-capacite">Capacité (pers.)</label>
+          <input id="ascenseur-capacite" name="capacitePersonnes" type="number" min="1" max="50" required value="8"
+                 class="h-9 px-3 rounded border border-slate-200 text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-on-surface" for="ascenseur-charge">Charge max (kg)</label>
+          <input id="ascenseur-charge" name="chargeMax" type="number" min="1" step="1" required value="630"
+                 class="h-9 px-3 rounded border border-slate-200 text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+        </div>
+      </div>
+
+      @* Étage de départ : uniquement à la création *@
+      <div class="flex flex-col gap-1.5" id="bloc-ascenseur-position">
+        <label class="text-sm font-semibold text-on-surface" for="ascenseur-position">Étage initial</label>
+        <select id="ascenseur-position" name="position"
+                class="h-9 px-3 rounded border border-slate-200 bg-white text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+          @for(e <- etagesTries) {
+            <option value="@e.numero">@libelleEtage(e.numero)</option>
+          }
+        </select>
+      </div>
+
+      <fieldset class="flex flex-col gap-1.5">
+        <legend class="text-sm font-semibold text-on-surface mb-1.5">Étages desservis</legend>
+        <div class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 max-h-40 overflow-y-auto p-2 border border-slate-200 rounded">
+          @for(e <- etagesTries; idE <- e.idEtage) {
+            <label class="flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer">
+              <input type="checkbox" name="etages[]" value="@idE" class="etage-desservi w-3.5 h-3.5" checked>
+              @libelleEtage(e.numero)
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" data-close-modal
+                class="h-9 px-4 rounded border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          Annuler
+        </button>
+        <button type="submit" id="ascenseur-submit"
+                class="h-9 px-4 rounded bg-[#1e3a8a] text-white text-sm font-semibold hover:opacity-90">
+          Créer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // ----- Accordéon -----
+    const carte  = document.getElementById("ascenseurs-admin");
+    const bouton = carte.querySelector("[data-accordion-trigger]");
+    const corps  = carte.querySelector("[data-accordion-body]");
+    const icone  = carte.querySelector("[data-accordion-icon]");
+    bouton.addEventListener("click", function () {
+      const ouvert = bouton.getAttribute("aria-expanded") === "true";
+      bouton.setAttribute("aria-expanded", String(!ouvert));
+      corps.classList.toggle("hidden", ouvert);
+      icone.style.transform = ouvert ? "rotate(180deg)" : "";
+    });
+
+    // ----- Modal -----
+    const modal    = document.getElementById("modal-ascenseur");
+    const form     = document.getElementById("form-ascenseur");
+    const titre    = document.getElementById("modal-ascenseur-titre");
+    const submit   = document.getElementById("ascenseur-submit");
+    const blocPos  = document.getElementById("bloc-ascenseur-position");
+    const nom      = document.getElementById("ascenseur-nom");
+    const capacite = document.getElementById("ascenseur-capacite");
+    const charge   = document.getElementById("ascenseur-charge");
+    const cases    = form.querySelectorAll(".etage-desservi");
+    const urlCreer = form.getAttribute("action");
+
+    function ouvrir() { modal.classList.remove("hidden"); nom.focus(); }
+    function fermer() { modal.classList.add("hidden"); }
+
+    // Ajout : formulaire vierge, tous les étages cochés
+    const btnAjouter = document.getElementById("btn-ascenseur-ajouter");
+    if (btnAjouter) {
+      btnAjouter.addEventListener("click", function () {
+        form.reset();
+        form.action = urlCreer;
+        titre.textContent = "Ajouter un ascenseur";
+        submit.textContent = "Créer";
+        blocPos.classList.remove("hidden");
+        cases.forEach(c => c.checked = true);
+        ouvrir();
+      });
+    }
+
+    // Modification : formulaire prérempli depuis la ligne
+    document.querySelectorAll(".btn-ascenseur-modifier").forEach(function (b) {
+      b.addEventListener("click", function () {
+        form.action = b.dataset.url;
+        titre.textContent = "Modifier « " + b.dataset.nom + " »";
+        submit.textContent = "Enregistrer";
+        nom.value = b.dataset.nom;
+        capacite.value = b.dataset.capacite;
+        charge.value = b.dataset.charge;
+        blocPos.classList.add("hidden"); // la position est gérée par la simulation
+
+        const ids = b.dataset.desservis ? b.dataset.desservis.split(",") : [];
+        cases.forEach(c => c.checked = ids.length === 0 || ids.includes(c.value));
+        ouvrir();
+      });
+    });
+
+    // Au moins un étage desservi
+    form.addEventListener("submit", function (e) {
+      if (![...cases].some(c => c.checked)) {
+        e.preventDefault();
+        alert("Sélectionnez au moins un étage desservi.");
+      }
+    });
+
+    modal.querySelectorAll("[data-close-modal]").forEach(el => el.addEventListener("click", fermer));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") fermer(); });
+  })();
+</script>

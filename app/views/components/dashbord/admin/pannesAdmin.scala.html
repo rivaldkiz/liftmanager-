@@ -1,0 +1,185 @@
+@*
+ * Carte « Pannes et interventions » (administrateur), lecture seule, fermée par défaut
+ * @param pannes        pannes du bâtiment actif
+ * @param interventions interventions liées à ces pannes
+ * @param ascenseurs    ascenseurs (noms)
+ * @param utilisateurs  utilisateurs (noms des techniciens)
+ *@
+@(pannes: Seq[models.Panne],
+  interventions: Seq[models.Intervention],
+  ascenseurs: Seq[models.Ascenseur],
+  utilisateurs: Seq[models.Utilisateur])
+
+@import java.time.{LocalDate, LocalDateTime}
+@import java.time.format.DateTimeFormatter
+
+@* ---------- Utilitaires ---------- *@
+
+@dateCourte(d: LocalDateTime) = @{
+  val heure = d.format(DateTimeFormatter.ofPattern("HH:mm"))
+  if (d.toLocalDate == LocalDate.now()) s"Aujourd'hui $heure"
+  else if (d.toLocalDate == LocalDate.now().minusDays(1)) s"Hier $heure"
+  else d.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))
+}
+
+@dateMini(d: LocalDateTime) = @{
+  if (d.toLocalDate == LocalDate.now()) d.format(DateTimeFormatter.ofPattern("HH:mm"))
+  else d.format(DateTimeFormatter.ofPattern("dd/MM HH:mm"))
+}
+
+@nomAscenseur(id: Long) = @{
+  ascenseurs.find(_.idAscenseur.contains(id)).map(_.nom).getOrElse(s"Ascenseur n°$id")
+}
+
+@nomTechnicien(id: Long) = @{
+  utilisateurs.find(_.idUser.contains(id)).map(_.nom).getOrElse(s"Technicien n°$id")
+}
+
+@categorie(c: String) = @{
+  c match {
+    case "ELECTRIQUE"   => "Électrique"
+    case "MECANIQUE"    => "Mécanique"
+    case "ELECTRONIQUE" => "Électronique"
+    case _              => "Autre"
+  }
+}
+
+@statutPanne(s: String) = @{
+  s match {
+    case "SIGNALEE" => ("Signalée", "bg-red-100 text-red-700")
+    case "EN_COURS" => ("En cours", "bg-amber-100 text-amber-800")
+    case "RESOLUE"  => ("Résolue",  "bg-emerald-100 text-emerald-800")
+    case "ANNULEE"  => ("Annulée",  "bg-slate-100 text-slate-700")
+    case autre      => (autre,      "bg-slate-100 text-slate-700")
+  }
+}
+
+@statutIntervention(s: String) = @{
+  s match {
+    case "PLANIFIEE" => ("Planifiée", "bg-slate-100 text-slate-700")
+    case "EN_COURS"  => ("Sur site",  "bg-blue-100 text-[#1e3a8a]")
+    case "TERMINEE"  => ("Clôturée",  "bg-emerald-100 text-emerald-800")
+    case "ANNULEE"   => ("Annulée",   "bg-slate-100 text-slate-500")
+    case autre       => (autre,       "bg-slate-100 text-slate-700")
+  }
+}
+
+@* Intervention la plus récente d'une panne *@
+@derniere(p: models.Panne) = @{
+  interventions
+    .filter(i => p.idPanne.contains(i.idPanne))
+    .sortBy(_.dateDebut)(Ordering[LocalDateTime].reverse)
+    .headOption
+}
+
+@estActive(p: models.Panne) = @{ p.statut == "SIGNALEE" || p.statut == "EN_COURS" }
+
+@* Pannes actives d'abord, puis de la plus récente à la plus ancienne *@
+@liste = @{
+  pannes
+    .sortBy(_.datePanne)(Ordering[LocalDateTime].reverse)
+    .sortBy(p => !estActive(p))
+}
+
+@nbActives = @{ pannes.count(p => estActive(p)) }
+
+@* ---------- Carte ---------- *@
+
+<div class="w-full bg-white rounded-lg border border-slate-200/90 shadow-sm" data-accordion id="pannes-admin">
+  <button type="button" aria-expanded="false" aria-controls="pannes-admin-body" data-accordion-trigger
+          class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50/50 transition-colors cursor-pointer select-none">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[#1e3a8a] text-[20px]">warning</span>
+      <span class="font-bold text-[15px] text-on-surface">Pannes et interventions</span>
+      @if(nbActives > 0) {
+        <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-red-100 text-red-700 ml-1">
+          @nbActives @if(nbActives > 1) { actives } else { active }
+        </span>
+      }
+    </div>
+    <span class="material-symbols-outlined text-outline text-[20px] transition-transform duration-200" data-accordion-icon>keyboard_arrow_down</span>
+  </button>
+
+  <div id="pannes-admin-body" data-accordion-body class="px-5 pb-5 pt-3 border-t border-slate-100 flex flex-col gap-3 hidden">
+    <div class="text-xs text-slate-500 italic">
+      Registre technique en lecture seule. Les créations et clôtures d'interventions sont gérées exclusivement par les techniciens accrédités.
+    </div>
+
+    @if(liste.isEmpty) {
+      <p class="text-sm text-slate-500 py-4 text-center border border-dashed border-slate-200 rounded">
+        Aucune panne enregistrée pour ce bâtiment.
+      </p>
+    } else {
+      <div class="w-full overflow-x-auto border border-slate-200 rounded">
+        <table class="w-full text-left text-xs whitespace-nowrap">
+          <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+            <tr>
+              <th class="py-2.5 px-3">Ascenseur</th>
+              <th class="py-2.5 px-3">Catégorie</th>
+              <th class="py-2.5 px-3">Statut de la panne</th>
+              <th class="py-2.5 px-3">Intervention</th>
+              <th class="py-2.5 px-3">Date</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            @for(p <- liste) {
+              <tr class="hover:bg-slate-50/50">
+                <td class="py-2.5 px-3 font-semibold text-slate-900">@nomAscenseur(p.idAscenseur)</td>
+
+                <td class="py-2.5 px-3 text-slate-700">
+                  <div class="flex flex-col">
+                    <span>@categorie(p.categorie)</span>
+                    @p.description.filter(_.trim.nonEmpty).map { d =>
+                      <span class="text-[11px] text-slate-500 truncate max-w-[220px]" title="@d">@d</span>
+                    }
+                  </div>
+                </td>
+
+                <td class="py-2.5 px-3">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold @statutPanne(p.statut)._2">@statutPanne(p.statut)._1</span>
+                </td>
+
+                <td class="py-2.5 px-3">
+                  @derniere(p) match {
+                    case Some(i) => {
+                      <div class="flex flex-col">
+                        <div class="flex items-center gap-1.5">
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold @statutIntervention(i.statut)._2">@statutIntervention(i.statut)._1</span>
+                          <span class="font-medium text-slate-900">@nomTechnicien(i.idTechnicien)</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500 mt-0.5">
+                          Début : @dateMini(i.dateDebut)@i.dateFin.map(f => s" · Fin : ${dateMini(f)}").getOrElse("")
+                        </span>
+                      </div>
+                    }
+                    case None => {
+                      <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-500">Aucune</span>
+                    }
+                  }
+                </td>
+
+                <td class="py-2.5 px-3 text-slate-600">@dateCourte(p.datePanne)</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>
+
+<script>
+  (function () {
+    // Accordéon (fermé par défaut)
+    const carte  = document.getElementById("pannes-admin");
+    const bouton = carte.querySelector("[data-accordion-trigger]");
+    const corps  = carte.querySelector("[data-accordion-body]");
+    const icone  = carte.querySelector("[data-accordion-icon]");
+    bouton.addEventListener("click", function () {
+      const ouvert = bouton.getAttribute("aria-expanded") === "true";
+      bouton.setAttribute("aria-expanded", String(!ouvert));
+      corps.classList.toggle("hidden", ouvert);
+      icone.style.transform = ouvert ? "" : "rotate(180deg)";
+    });
+  })();
+</script>

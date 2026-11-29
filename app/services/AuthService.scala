@@ -203,23 +203,4 @@ class AuthService @Inject() (
     utilisateurRepository.findRoleById(idRole)
   }
 
-  // def verifierRole(idUser: Long, roleAttendu: String): Future[Boolean] = {
-
-  //   findById(idUser).flatMap {
-
-  //     case Some(utilisateur) =>
-  //       findRoleById(utilisateur.idRole).map {
-
-  //         case Some(role) =>
-  //           role == roleAttendu
-
-  //         case None =>
-  //           false
-  //       }
-
-  //     case None =>
-  //       Future.successful(false)
-  //   }
-  // }
-
 }

@@ -263,4 +263,60 @@ class UtilisateurRepository @Inject() (
       """.as[Utilisateur]
     )
   }
+
+  // =====================================================
+  // 9. LISTER TOUS LES ROLES (idRole -> NOM_ROLE)
+  // =====================================================
+
+  def findAllRoles(): Future[Map[Long, String]] = {
+
+    db.run(
+      sql"""
+        SELECT ID_ROLE, NOM_ROLE
+        FROM ROLE
+        ORDER BY NOM_ROLE
+      """.as[(Long, String)]
+    ).map(_.toMap)
+  }
+
+  // =====================================================
+  // 10. MODIFIER LES INFORMATIONS D'UN UTILISATEUR
+  //     (sans toucher au mot de passe ni au statut)
+  // =====================================================
+
+  def updateInfos(
+      idUser: Long,
+      nom: String,
+      email: String,
+      telephone: Option[String],
+      idRole: Long
+  ): Future[Int] = {
+
+    db.run(
+      sqlu"""
+        UPDATE UTILISATEUR
+        SET NOM = $nom,
+            EMAIL = $email,
+            TELEPHONE = $telephone,
+            ID_ROLE = $idRole
+        WHERE ID_USER = $idUser
+      """
+    )
+  }
+
+  // =====================================================
+  // 11. MODIFIER LE STATUT D'UN UTILISATEUR
+  // =====================================================
+
+  def updateStatut(idUser: Long, statut: String): Future[Int] = {
+
+    db.run(
+      sqlu"""
+        UPDATE UTILISATEUR
+        SET STATUT = $statut
+        WHERE ID_USER = $idUser
+      """
+    )
+  }
+
 }

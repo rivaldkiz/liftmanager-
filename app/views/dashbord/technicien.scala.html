@@ -20,7 +20,7 @@
         
     
    
-    @components.dashbord.header(utilisateur = user, "Technicien", notifsNonLues, "dashboard/technicien" )
+    @components.dashbord.layout.header(utilisateur = user, "Technicien", notifsNonLues, "dashboard/technicien" )
 
    
 
@@ -36,14 +36,14 @@
         urlPage     = routes.UtilisateurController.technicien(),   
         )
 
-    @components.dashbord.kpiTechnicien(pannes, interventions)
+    @components.dashbord.technicien.kpiTechnicien(pannes, interventions)
 
 
-    @components.dashbord.ascenseurTechnicien(ascenseurs, batiments, pannes, interventions)
+    @components.dashbord.technicien.ascenseurTechnicien(ascenseurs, batiments, pannes, interventions)
 
-    @components.dashbord.panneTechnicien(pannes, ascenseurs, batiments, interventions)
+    @components.dashbord.technicien.panneTechnicien(pannes, ascenseurs, batiments, interventions)
 
-    @components.dashbord.mesInterventions(
+    @components.dashbord.technicien.mesInterventions(
     interventions,
     pannes,
     ascenseurs,
@@ -52,7 +52,7 @@
     )
 
 
-    @components.dashbord.interventionForm(
+    @components.dashbord.technicien.interventionForm(
     pannes,
     interventions,
     ascenseurs,
@@ -62,6 +62,7 @@
     id => routes.PanneController.resoudre(id: Long)
     )
 
+    
     @components.dashbord.notifications(
     notifications,
     routes.NotificationController.toutLire,
@@ -76,7 +77,7 @@
 
     @components.dashbord.panneModal(ascenseurs, routes.PanneController.save())
 </div>
-    @components.dashbord.footer(Seq(
+    @components.dashbord.layout.footer(Seq(
     "Assistance technique" -> "/assistance",
     "Mentions légales"     -> "/mentions-legales"
     ))

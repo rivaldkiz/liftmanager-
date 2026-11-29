@@ -94,7 +94,9 @@ object Enums {
     val InterventionTerminee = "INTERVENTION_TERMINEE";
     val InterventionModifiee = "INTERVENTION_MODIFIEE";
     val BatimentCree = "BATIMENT_CREE";
-    val BatimentModifie = "BATIMENT_MODIFIE"
+    val BatimentModifie = "BATIMENT_MODIFIE";
+    val AscenseurCree = "ASCENSEUR_CREE";
+    val AscenseurModifie = "ASCENSEUR_MODIFIE"
     val values = Seq(
       Connexion,
       Deconnexion,
@@ -117,6 +119,8 @@ object Enums {
       InterventionModifiee,
       AppelAnnule,
       BatimentCree,
+      AscenseurModifie,
+      AscenseurCree,
       BatimentModifie
     )
   }
