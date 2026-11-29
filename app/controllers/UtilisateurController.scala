@@ -16,7 +16,8 @@ import services.{
   AppelService,
   PanneService,
   InterventionService,
-  EvaluationRepartitionService
+  EvaluationRepartitionService,
+  NotificationService
 }
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -30,13 +31,12 @@ class UtilisateurController @Inject() (
     ascenseurRepository: AscenseurRepository,
     panneservice: PanneService,
     historiqueservice: HistoriqueService,
+    notificationservice: NotificationService,
     appelservice: AppelService,
     interventionservice: InterventionService,
     evaluationRepartitionService: EvaluationRepartitionService
 )(implicit ec: ExecutionContext)
     extends AbstractController(cc) {
-
-  // Tes autres fonctions
 
   def dashbord: Action[AnyContent] = Action.async { implicit request =>
     request.session.get("userId") match {
@@ -130,9 +130,8 @@ class UtilisateurController @Inject() (
                       ascenseurs <- ascenseurRepository.findAll()
                       pannes <- panneservice.listerParUtilisateur(idUser)
                       appels <- appelservice.listerParUtilisateur(idUser)
-                      historiques <- historiqueservice.recupererParUtilisateur(
-                        idUser
-                      )
+                      notifications <- notificationservice
+                        .recupererParUtilisateur(idUser)
 
                       // Appel actif de l'utilisateur (le plus récent)
                       appelActif = appels
@@ -177,7 +176,7 @@ class UtilisateurController @Inject() (
                           .filter(a => idBatiment.contains(a.idBatiment)),
                         pannes,
                         appels,
-                        historiques,
+                        notifications,
                         appelActif,
                         ascenseurAffecte
                       )
@@ -191,7 +190,7 @@ class UtilisateurController @Inject() (
                             ascenseurs,
                             pannes,
                             appels,
-                            historiques,
+                            notifications,
                             appelActif,
                             ascenseurAffecte
                           ) =>
@@ -204,7 +203,7 @@ class UtilisateurController @Inject() (
                             ascenseurs = ascenseurs,
                             pannes = pannes,
                             appels = appels,
-                            historiques = historiques,
+                            notifications = notifications,
                             appelActif = appelActif,
                             ascenseurAffecte = ascenseurAffecte
                           )
@@ -256,6 +255,10 @@ class UtilisateurController @Inject() (
 
                     // Types d'historique liés aux interventions
                     val typesIntervention = Set(
+                      Enums.TypeAction.InterventionCreee,
+                      Enums.TypeAction.InterventionModifiee,
+                      Enums.TypeAction.InterventionTerminee,
+                      Enums.TypeAction.PanneResolue,
                       Enums.TypeAction.MaintenanceCreee,
                       Enums.TypeAction.MaintenanceTerminee
                     )
@@ -269,6 +272,8 @@ class UtilisateurController @Inject() (
                       historiques <- historiqueservice.recupererParUtilisateur(
                         idUser
                       )
+                      notifications <- notificationservice
+                        .recupererParUtilisateur(idUser)
                     } yield {
 
                       // Bâtiment de l'URL s'il existe, sinon le premier
@@ -307,7 +312,8 @@ class UtilisateurController @Inject() (
                         ascenseursBat,
                         pannesBat,
                         mesInterventions,
-                        historiquesInterventions
+                        historiquesInterventions,
+                        notifications
                       )
                     }
 
@@ -319,7 +325,8 @@ class UtilisateurController @Inject() (
                             ascenseurs,
                             pannes,
                             interventions,
-                            historiquesInterventions
+                            historiques,
+                            notifications
                           ) =>
                         Ok(
                           views.html.dashbord.technicien(
@@ -330,7 +337,8 @@ class UtilisateurController @Inject() (
                             ascenseurs = ascenseurs,
                             pannes = pannes,
                             interventions = interventions,
-                            historiques = historiquesInterventions
+                            historiques = historiques,
+                            notifications = notifications
                           )
                         )
                     }

@@ -5,7 +5,14 @@ import javax.inject._
 import play.api.mvc._
 import scala.concurrent.{ExecutionContext, Future}
 
-import services.{AuthService, PanneService, InterventionService}
+import services.{
+  AuthService,
+  PanneService,
+  InterventionService,
+  HistoriqueService,
+  NotificationService,
+  AscenseurService
+}
 import models.{Panne, Enums}
 
 @Singleton
@@ -13,9 +20,44 @@ class PanneController @Inject() (
     cc: ControllerComponents,
     panneService: PanneService,
     interventionService: InterventionService,
-    authService: AuthService
+    authService: AuthService,
+    historiqueService: HistoriqueService,
+    notificationService: NotificationService,
+    ascenseurService: AscenseurService
 )(implicit ec: ExecutionContext)
     extends AbstractController(cc) {
+
+  // Historique sans jamais bloquer ni faire échouer l'action
+  private def tracer(
+      idUser: Long,
+      typeAction: String,
+      description: String
+  ): Unit =
+    historiqueService
+      .enregistrer(idUser, typeAction, Some(description))
+      .recover { case e =>
+        println(s"[historique] échec : ${e.getMessage}"); 0L
+      }
+
+// Notification sans jamais bloquer ni faire échouer l'action
+  private def notifier(
+      idUser: Long,
+      titre: String,
+      message: String,
+      typeNotif: String
+  ): Unit =
+    notificationService
+      .notifier(idUser, titre, Some(message), typeNotif)
+      .recover { case e =>
+        println(s"[notification] échec : ${e.getMessage}"); 0L
+      }
+
+  private def libelleCategorie(c: String): String = c match {
+    case "ELECTRIQUE"   => "électrique"
+    case "MECANIQUE"    => "mécanique"
+    case "ELECTRONIQUE" => "électronique"
+    case _              => "autre"
+  }
 
   // =====================================================
   // RECUPERER L'UTILISATEUR CONNECTE
@@ -69,15 +111,33 @@ class PanneController @Inject() (
           statut = Enums.StatutPanne.Signalee
         )
 
-        panneService.signaler(panne).map {
+        panneService.signaler(panne).flatMap {
 
           case Right(_) =>
-            Redirect(routes.UtilisateurController.dashbord())
-              .flashing("success" -> "Votre signalement a été enregistré")
+            ascenseurService.rechercherParId(ascenseur).map { asc =>
+              val nomAsc = asc.map(_.nom).getOrElse("l'ascenseur")
+
+              tracer(
+                user,
+                Enums.TypeAction.PanneSignalee,
+                s"Panne ${libelleCategorie(categorie)} signalée sur $nomAsc"
+              )
+              notifier(
+                user,
+                "Signalement enregistré",
+                s"Votre signalement de panne sur $nomAsc a été transmis au service technique.",
+                Enums.TypeNotification.Panne
+              )
+
+              Redirect(routes.UtilisateurController.dashbord())
+                .flashing("success" -> "Votre signalement a été enregistré")
+            }
 
           case Left(erreur) =>
-            Redirect(routes.UtilisateurController.dashbord())
-              .flashing("error" -> erreur)
+            Future.successful(
+              Redirect(routes.UtilisateurController.dashbord())
+                .flashing("error" -> erreur)
+            )
         }
 
       case _ =>
@@ -162,7 +222,7 @@ class PanneController @Inject() (
                           )
                         )
 
-                      case (Some(_), interventions) =>
+                      case (Some(p), interventions) =>
                         // 1. Panne → RESOLUE (le service remet l'ascenseur en service)
                         panneService
                           .changerStatut(id, Enums.StatutPanne.Resolue)
@@ -196,20 +256,46 @@ class PanneController @Inject() (
                                   }
                                 }
 
-                              Future
-                                .sequence(clotures)
-                                .map { _ =>
-                                  retour(
-                                    "success",
-                                    "Panne résolue, intervention terminée et ascenseur remis en service"
-                                  )
-                                }
-                                .recover { case e =>
-                                  retour(
-                                    "error",
-                                    s"Panne résolue, mais la clôture des interventions a échoué : ${e.getMessage}"
-                                  )
-                                }
+                              // 3. Historique et notification
+                              val suivi: Future[Unit] =
+                                ascenseurService
+                                  .rechercherParId(p.idAscenseur)
+                                  .map { asc =>
+                                    val nomAsc =
+                                      asc.map(_.nom).getOrElse("l'ascenseur")
+
+                                    tracer(
+                                      idTechnicien,
+                                      Enums.TypeAction.PanneResolue,
+                                      s"Panne ${libelleCategorie(p.categorie)} résolue sur $nomAsc"
+                                    )
+                                    tracer(
+                                      idTechnicien,
+                                      Enums.TypeAction.InterventionTerminee,
+                                      s"Intervention terminée sur $nomAsc"
+                                    )
+
+                                    // Le déclarant de la panne est informé
+                                    notifier(
+                                      p.idUser,
+                                      "Panne résolue",
+                                      s"La panne que vous avez signalée sur $nomAsc est résolue. L'ascenseur est de nouveau opérationnel.",
+                                      Enums.TypeNotification.Maintenance
+                                    )
+                                  }
+
+                              (for {
+                                _ <- Future.sequence(clotures)
+                                _ <- suivi
+                              } yield retour(
+                                "success",
+                                "Panne résolue, intervention terminée et ascenseur remis en service"
+                              )).recover { case e =>
+                                retour(
+                                  "error",
+                                  s"Panne résolue, mais la clôture des interventions a échoué : ${e.getMessage}"
+                                )
+                              }
                           }
                     }
                     .recover { case e =>
@@ -228,5 +314,4 @@ class PanneController @Inject() (
           }
       }
   }
-
 }

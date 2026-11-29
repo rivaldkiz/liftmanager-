@@ -9,7 +9,8 @@ import services.{
   InterventionService,
   PanneService,
   AscenseurService,
-  HistoriqueService
+  HistoriqueService,
+  NotificationService
 }
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -20,10 +21,70 @@ class InterventionController @Inject() (
     interventionService: InterventionService,
     authService: AuthService,
     historiqueService: HistoriqueService,
+    notificationService: NotificationService,
     panneService: PanneService,
     ascenseurService: AscenseurService
 )(implicit ec: ExecutionContext)
     extends AbstractController(cc) {
+
+  // =====================================================
+  // UTILITAIRES : HISTORIQUE ET NOTIFICATIONS
+  // =====================================================
+
+  /** Historique sans jamais bloquer ni faire échouer l'action */
+  private def tracer(
+      idUser: Long,
+      typeAction: String,
+      description: String
+  ): Unit =
+    historiqueService
+      .enregistrer(idUser, typeAction, Some(description))
+      .recover { case e =>
+        println(s"[historique] échec : ${e.getMessage}"); 0L
+      }
+
+  /** Notification sans jamais bloquer ni faire échouer l'action */
+  private def notifier(
+      idUser: Long,
+      titre: String,
+      message: String,
+      typeNotif: String
+  ): Unit =
+    notificationService
+      .notifier(idUser, titre, Some(message), typeNotif)
+      .recover { case e =>
+        println(s"[notification] échec : ${e.getMessage}"); 0L
+      }
+
+  /** Notifie le résident qui a signalé la panne (le message reçoit le nom de
+    * l'ascenseur)
+    */
+  private def notifierDeclarant(
+      idPanne: Long,
+      titre: String,
+      message: String => String,
+      typeNotif: String
+  ): Unit =
+    panneService
+      .rechercherParId(idPanne)
+      .flatMap {
+        case Some(p) =>
+          ascenseurService.rechercherParId(p.idAscenseur).map { asc =>
+            notifier(
+              p.idUser,
+              titre,
+              message(asc.map(_.nom).getOrElse("l'ascenseur")),
+              typeNotif
+            )
+          }
+        case None =>
+          Future.successful(())
+      }
+      .recover { case e => println(s"[notification] échec : ${e.getMessage}") }
+
+  // =====================================================
+  // 1. CRÉER UNE INTERVENTION
+  // =====================================================
 
   def save: Action[AnyContent] = Action.async { implicit request =>
     val donnees =
@@ -96,34 +157,30 @@ class InterventionController @Inject() (
                   case (Some(panne), t) =>
                     interventionService
                       .creer(panne, idTechnicien, description, t)
-                      .flatMap { idIntervention =>
-                        // Enregistrement de l'historique
-                        historiqueService
-                          .enregistrer(
-                            idTechnicien,
-                            Enums.TypeAction.InterventionCreee,
-                            Some(
-                              s"Création de l'intervention n°$idIntervention " +
-                                s"pour la panne n°$panne. Type : $t. " +
-                                s"Description : ${description.getOrElse("")}"
-                            )
-                          )
-                          .map { _ =>
-                            Redirect(
-                              s"$urlTechnicien#intervention-$idIntervention"
-                            ).flashing("success" -> "Intervention créée")
-                          }
-                          .recover { case _ =>
-                            Redirect(
-                              s"$urlTechnicien#intervention-$idIntervention"
-                            ).flashing("success" -> "Intervention créée")
-                          }
+                      .map { idIntervention =>
+                        tracer(
+                          idTechnicien,
+                          Enums.TypeAction.InterventionCreee,
+                          s"Création de l'intervention n°$idIntervention " +
+                            s"pour la panne n°$panne. Type : $t. " +
+                            s"Description : ${description.getOrElse("")}"
+                        )
+
+                        notifierDeclarant(
+                          panne,
+                          "Intervention programmée",
+                          nom =>
+                            s"Une intervention a été programmée sur $nom suite à votre signalement.",
+                          Enums.TypeNotification.Maintenance
+                        )
+
+                        Redirect(s"$urlTechnicien#intervention-$idIntervention")
+                          .flashing("success" -> "Intervention créée")
                       }
                       .recover { case e =>
                         Redirect(urlTechnicien + "#form-intervention")
                           .flashing(
-                            "error" ->
-                              s"Erreur lors de la création : ${e.getMessage}"
+                            "error" -> s"Erreur lors de la création : ${e.getMessage}"
                           )
                       }
                 }
@@ -137,6 +194,10 @@ class InterventionController @Inject() (
         }
     }
   }
+
+  // =====================================================
+  // 2. MODIFIER LE STATUT D'UNE INTERVENTION
+  // =====================================================
 
   def update(id: Long): Action[AnyContent] = Action.async { implicit request =>
     val donnees =
@@ -179,29 +240,39 @@ class InterventionController @Inject() (
       Enums.StatutIntervention.Annulee -> Set.empty
     )
 
-    // Enregistrement de l'historique après modification réussie
-    def enregistrerHistorique(
+    // Historique + notification après une modification réussie
+    def apresModification(
         idTechnicien: Long,
+        idPanne: Long,
         ancienStatut: String,
         typeAction: String,
         message: String
-    ): Future[Result] = {
+    ): Result = {
 
-      historiqueService
-        .enregistrer(
-          idTechnicien,
-          typeAction,
-          Some(
-            s"Modification de l'intervention n°$id : " +
-              s"ancien statut : $ancienStatut, nouveau statut : $nouveauStatut."
-          )
+      tracer(
+        idTechnicien,
+        typeAction,
+        s"Modification de l'intervention n°$id : " +
+          s"ancien statut : $ancienStatut, nouveau statut : $nouveauStatut."
+      )
+
+      if (nouveauStatut == Enums.StatutIntervention.Terminee) {
+        notifierDeclarant(
+          idPanne,
+          "Intervention terminée",
+          nom => s"L'intervention sur $nom est terminée.",
+          Enums.TypeNotification.Maintenance
         )
-        .map { _ =>
-          retour("success", message)
-        }
-        .recover { case _ =>
-          retour("success", message)
-        }
+      } else if (nouveauStatut == Enums.StatutIntervention.Annulee) {
+        notifierDeclarant(
+          idPanne,
+          "Intervention annulée",
+          nom => s"L'intervention prévue sur $nom a été annulée.",
+          Enums.TypeNotification.Maintenance
+        )
+      }
+
+      retour("success", message)
     }
 
     idUser match {
@@ -269,17 +340,12 @@ class InterventionController @Inject() (
                     // Intervention terminée
                     case Some(i)
                         if nouveauStatut == Enums.StatutIntervention.Terminee =>
-
-                      interventionService.terminer(id).flatMap {
-
-                        case 0 =>
-                          Future.successful(
-                            retour("error", "La mise à jour a échoué")
-                          )
-
+                      interventionService.terminer(id).map {
+                        case 0 => retour("error", "La mise à jour a échoué")
                         case _ =>
-                          enregistrerHistorique(
+                          apresModification(
                             idTechnicien,
+                            i.idPanne,
                             i.statut,
                             Enums.TypeAction.InterventionTerminee,
                             "Intervention terminée"
@@ -290,16 +356,12 @@ class InterventionController @Inject() (
                     case Some(i) =>
                       interventionService
                         .modifierStatut(id, nouveauStatut)
-                        .flatMap {
-
-                          case 0 =>
-                            Future.successful(
-                              retour("error", "La mise à jour a échoué")
-                            )
-
+                        .map {
+                          case 0 => retour("error", "La mise à jour a échoué")
                           case _ =>
-                            enregistrerHistorique(
+                            apresModification(
                               idTechnicien,
+                              i.idPanne,
                               i.statut,
                               Enums.TypeAction.InterventionModifiee,
                               "Statut de l'intervention mis à jour"
@@ -322,6 +384,10 @@ class InterventionController @Inject() (
         }
     }
   }
+
+  // =====================================================
+  // 3. PRENDRE EN CHARGE UNE INTERVENTION
+  // =====================================================
 
   def prendreEnCharge(id: Long): Action[AnyContent] = Action.async {
     implicit request =>
@@ -415,6 +481,27 @@ class InterventionController @Inject() (
                                 case Some(ascenseur) =>
                                   val etatInitial = ascenseur.etat
 
+                                  // Historique + notification une fois tout réussi
+                                  def succes(): Result = {
+                                    tracer(
+                                      idTechnicien,
+                                      Enums.TypeAction.InterventionModifiee,
+                                      s"Prise en charge de l'intervention n°$id sur ${ascenseur.nom} : " +
+                                        "ancien statut : PLANIFIEE, nouveau statut : EN_COURS."
+                                    )
+                                    notifier(
+                                      panne.idUser,
+                                      "Intervention en cours",
+                                      s"Un technicien intervient sur ${ascenseur.nom}. " +
+                                        "L'ascenseur est en maintenance jusqu'à la fin des travaux.",
+                                      Enums.TypeNotification.Maintenance
+                                    )
+                                    retour(
+                                      "success",
+                                      "Intervention prise en charge, ascenseur en maintenance"
+                                    )
+                                  }
+
                                   // 1. Intervention → EN_COURS
                                   interventionService
                                     .modifierStatut(
@@ -457,12 +544,7 @@ class InterventionController @Inject() (
                                             if (
                                               panne.statut != Enums.StatutPanne.Signalee
                                             ) {
-                                              Future.successful(
-                                                retour(
-                                                  "success",
-                                                  "Intervention prise en charge, ascenseur en maintenance"
-                                                )
-                                              )
+                                              Future.successful(succes())
                                             } else {
                                               panneService
                                                 .changerStatut(
@@ -472,12 +554,7 @@ class InterventionController @Inject() (
                                                 .flatMap {
 
                                                   case Right(_) =>
-                                                    Future.successful(
-                                                      retour(
-                                                        "success",
-                                                        "Intervention prise en charge, ascenseur en maintenance"
-                                                      )
-                                                    )
+                                                    Future.successful(succes())
 
                                                   case Left(erreur) =>
                                                     // Compensation : ascenseur puis intervention
@@ -485,7 +562,8 @@ class InterventionController @Inject() (
                                                         : Future[Any] =
                                                       if (
                                                         etatInitial == Enums.EtatAscenseur.Maintenance
-                                                      ) Future.successful(())
+                                                      )
+                                                        Future.successful(())
                                                       else
                                                         ascenseurService
                                                           .changerEtat(
@@ -521,5 +599,4 @@ class InterventionController @Inject() (
           }
       }
   }
-
 }

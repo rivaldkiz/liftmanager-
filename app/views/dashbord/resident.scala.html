@@ -6,7 +6,7 @@
     pannes: Seq[models.Panne],
     appels: Seq[models.Appel],
     idBatiment: Option[Long],
-    historiques: Seq[models.Historique],
+    notifications: Seq[models.Notification],
     appelActif: Option[models.Appel],
     ascenseurAffecte: Option[models.Ascenseur]
 )(implicit request: RequestHeader)
@@ -44,7 +44,7 @@
         @components.dashbord.ascenseurTable(ascenseurs)
     }
 
-    @components.dashbord.historique(historiques)
+
     </div>
 
     @components.dashbord.panneModal(ascenseurs, routes.PanneController.save())
