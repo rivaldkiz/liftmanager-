@@ -1,0 +1,129 @@
+@*
+ * Carte « Dernières notifications »
+ * @param notifications notifications de l'utilisateur
+ * @param toutLire      route POST qui marque toutes les notifications comme lues
+ * @param lire          route POST qui marque une notification comme lue (idNotification)
+ * @param limite        nombre de lignes affichées
+ *@
+@(notifications: Seq[models.Notification],
+  toutLire: Call,
+  lire: Long => Call,
+  limite: Int = 3)(implicit request: RequestHeader)
+
+@import helper._
+@import java.time.{Duration, LocalDate, LocalDateTime}
+@import java.time.format.DateTimeFormatter
+@import java.util.Locale
+
+@dateTexte(d: LocalDateTime) = @{
+  val minutes = Duration.between(d, LocalDateTime.now()).toMinutes
+  val jour    = d.toLocalDate
+  if (minutes < 1) "À l'instant"
+  else if (minutes < 60) s"Il y a $minutes min"
+  else if (jour == LocalDate.now()) d.format(DateTimeFormatter.ofPattern("HH:mm"))
+  else if (jour == LocalDate.now().minusDays(1)) "Hier"
+  else d.format(DateTimeFormatter.ofPattern("d MMM", Locale.FRENCH))
+}
+
+@* Texte affiché : le message s'il existe, sinon le titre *@
+@texte(n: models.Notification) = @{
+  n.message.filter(_.trim.nonEmpty).getOrElse(n.titre)
+}
+
+@* Icône selon le type *@
+@icone(t: String) = @{
+  t match {
+    case "APPEL"       => "call"
+    case "ASCENSEUR"   => "elevator"
+    case "PANNE"       => "warning"
+    case "MAINTENANCE" => "build"
+    case _             => "info"
+  }
+}
+
+@couleurIcone(t: String) = @{
+  t match {
+    case "PANNE"       => "text-error"
+    case "MAINTENANCE" => "text-tertiary"
+    case "ASCENSEUR"   => "text-secondary"
+    case "APPEL"       => "text-primary"
+    case _             => "text-outline"
+  }
+}
+
+@* Non lues d'abord, puis les plus récentes dans chaque groupe *@
+@liste = @{
+  notifications
+    .sortBy(_.dateCreation)(Ordering[LocalDateTime].reverse)
+    .sortBy(_.lu)
+    .take(limite)
+}
+
+@nbNonLues = @{ notifications.count(n => !n.lu) }
+
+@* Page à retrouver après l'action (avec son bâtiment) *@
+@retour = @{ request.uri }
+
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-sm" id="notif">
+  <div class="flex items-center justify-between mb-4 gap-2">
+    <h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+      Dernières notifications
+      @if(nbNonLues > 0) {
+        <span class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-error text-on-error font-label-sm text-label-sm">
+          @nbNonLues
+        </span>
+      }
+    </h2>
+
+    @if(nbNonLues > 0) {
+      <form method="POST" action="@toutLire">
+        @CSRF.formField
+        <input type="hidden" name="retour" value="@retour">
+        <button type="submit"
+          class="font-body-sm text-body-sm text-secondary hover:text-primary underline whitespace-nowrap">
+          Tout marquer comme lu
+        </button>
+      </form>
+    }
+  </div>
+
+  @if(liste.isEmpty) {
+    <p class="font-body-md text-body-md text-on-surface-variant">Aucune notification.</p>
+  } else {
+    <div class="flex flex-col">
+      @for((n, i) <- liste.zipWithIndex) {
+        @if(i > 0) {
+          <div class="h-[1px] w-full bg-surface-container-high my-0.5"></div>
+        }
+
+        @if(n.lu || n.idNotification.isEmpty) {
+          <!-- Notification lue : simple ligne -->
+          <div class="flex items-center justify-between py-2.5 gap-2">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-outline shrink-0">@icone(n.`type`)</span>
+              <span title="@n.titre" class="font-body-md text-body-md text-on-surface-variant truncate">@texte(n)</span>
+            </span>
+            <span class="font-body-sm text-body-sm text-outline whitespace-nowrap">@dateTexte(n.dateCreation)</span>
+          </div>
+        } else {
+          <!-- Notification non lue : un clic la marque comme lue -->
+          <form method="POST" action="@lire(n.idNotification.get)">
+            @CSRF.formField
+            <input type="hidden" name="retour" value="@retour">
+            <button type="submit" title="@n.titre — cliquer pour marquer comme lue"
+              class="w-full flex items-center justify-between py-2.5 gap-2 text-left rounded-md hover:bg-surface-container-low transition-colors">
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="material-symbols-outlined text-[18px] @couleurIcone(n.`type`) shrink-0">@icone(n.`type`)</span>
+                <span class="font-label-md text-label-md text-on-surface truncate">@texte(n)</span>
+              </span>
+              <span class="flex items-center gap-1.5 whitespace-nowrap">
+                <span class="font-body-sm text-body-sm text-on-surface-variant">@dateTexte(n.dateCreation)</span>
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+              </span>
+            </button>
+          </form>
+        }
+      }
+    </div>
+  }
+</section>

@@ -11,14 +11,14 @@
     @components.header(utilisateur, roleNom, nbNonLues, "notifications")
 *@
 
-@(utilisateur: models.Utilisateur, roleNom: String="", notificationsNonLues: Int = 4, pageActive: String = "")
+@(utilisateur: models.Utilisateur, roleNom: String ="", notificationsNonLues: Long, pageActive: String = "")
 
 @* Seul endroit à adapter si vos URL changent *@
 @defining(roleNom match {
-  case "ADMIN"       => "/admin/dashboard"
-  case "TECHNICIEN"  => "/technicien/dashboard"
-  case "SUPERVISEUR" => "/superviseur/dashboard"
-  case _             => "/resident/dashboard"
+  case "ADMIN"       => "dashboard/admin"
+  case "TECHNICIEN"  => "dashboard/technicien"
+  case "SUPERVISEUR" => "dashboard/superviseur"
+  case _             => "dashboard/resident"
 }) { dashboardUrl =>
 @defining(pageActive == "notifications") { notifActive =>
 
@@ -36,7 +36,7 @@
     <div class="flex items-center gap-space-lg">
 
       @* Notifications : lien vers la page, état actif si on s'y trouve *@
-      <a href="/notifications"
+      <a href="#notif"
          @if(notifActive){aria-current="page"}
          aria-label="Notifications@if(notificationsNonLues > 0){ (@notificationsNonLues non lues)}"
          class="relative flex items-center justify-center w-10 h-10 rounded-full transition-colors @if(notifActive){bg-surface-container-low text-primary}else{text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface}">
@@ -52,6 +52,8 @@
           <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
         </div>
         <span class="font-label-md text-label-md text-on-surface select-none">@utilisateur.nom</span>
+         <span
+              class="px-2 py-0.5 text-[11px] font-semibold rounded bg-blue-50 text-[#1e3a8a] border border-blue-100">@roleNom</span>
       </div>
 
       <a class="font-label-md text-label-md text-on-surface-variant hover:text-error transition-colors px-space-sm py-space-xs rounded-DEFAULT"

@@ -51,3 +51,7 @@ POST  /pannes/:id/resoudre   controllers.PanneController.resoudre(id: Long)
 POST /interventions      controllers.InterventionController.save()
 POST  /interventions/:id   controllers.InterventionController.update(id: Long)
 POST  /interventions/:id/prendre-en-charge   controllers.InterventionController.prendreEnCharge(id: Long)
+
+#ROUTE NOTIFICATION
+POST  /notifications/lues        controllers.NotificationController.toutLire
+POST  /notifications/:id/lue     controllers.NotificationController.lire(id: Long)

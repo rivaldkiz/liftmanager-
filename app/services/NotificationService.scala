@@ -72,6 +72,7 @@ class NotificationService @Inject() (
 
     notificationRepository.countNonLues(idUser)
   }
+
 }
 
 // notificationService.notifier(

@@ -4,7 +4,13 @@ import javax.inject._
 import play.api.mvc._
 import scala.concurrent.{ExecutionContext, Future}
 
-import services.{AppelService, EtageService, MouvementService}
+import services.{
+  AppelService,
+  EtageService,
+  MouvementService,
+  HistoriqueService,
+  NotificationService
+}
 import models.{Appel, Enums}
 
 @Singleton
@@ -12,6 +18,8 @@ class AppelController @Inject() (
     cc: ControllerComponents,
     appelService: AppelService,
     etageService: EtageService,
+    historiqueService: HistoriqueService,
+    notificationService: NotificationService,
     mouvementService: MouvementService
 )(implicit ec: ExecutionContext)
     extends AbstractController(cc) {
@@ -99,11 +107,37 @@ class AppelController @Inject() (
                     erreur(message)
 
                   case Right(idAppel) =>
+                    idUser.foreach { uid =>
+                      historiqueService.enregistrer(
+                        uid,
+                        Enums.TypeAction.AppelCree,
+                        Some("Appel crée")
+                      )
+                      notificationService.notifier(
+                        uid,
+                        "votre appel a été crée",
+                        Some("il est en attente."),
+                        Enums.TypeNotification.Appel
+                      )
+                    }
                     // L'appel est confié à l'algorithme de répartition
                     mouvementService
                       .repartir(appel.copy(idAppel = Some(idAppel)))
                       .map {
                         case Some(_) =>
+                          idUser.foreach { uid =>
+                            historiqueService.enregistrer(
+                              uid,
+                              Enums.TypeAction.AppelAffecte,
+                              Some("Appel affectée ")
+                            )
+                            notificationService.notifier(
+                              uid,
+                              "votre appel a été affectée à un ascenseur",
+                              Some("Préparez vous à embarquer."),
+                              Enums.TypeNotification.Ascenseur
+                            )
+                          }
                           Redirect(urlResident).flashing(
                             "success" -> "Un ascenseur arrive à votre étage"
                           )
@@ -127,18 +161,23 @@ class AppelController @Inject() (
   // =====================================================
   //  ANNULER UN APPEL
   // =====================================================
+
   def annuler(id: Long): Action[AnyContent] = Action.async { request =>
     val urlResident = urlRetour(request)
     utilisateurConnecte(request) match {
-      case None       => Future.successful(Redirect("/login"))
-      case Some(user) =>
-        mouvementService.annuler(id, user).map {
+      case None         => Future.successful(Redirect("/login"))
+      case Some(idUser) =>
+        mouvementService.annuler(id, idUser).map {
           case Right(_) =>
+            historiqueService.enregistrer(
+              idUser,
+              Enums.TypeAction.AppelAnnule,
+              Some("Appel annulé")
+            )
             Redirect(urlResident).flashing("success" -> "Appel annulé")
           case Left(err) => Redirect(urlResident).flashing("error" -> err)
         }
     }
-
   }
 
   // =====================================================
@@ -147,10 +186,15 @@ class AppelController @Inject() (
   def embarquer(id: Long): Action[AnyContent] = Action.async { request =>
     val urlResident = urlRetour(request)
     utilisateurConnecte(request) match {
-      case None       => Future.successful(Redirect("/login"))
-      case Some(user) =>
-        mouvementService.embarquer(id, user).map {
+      case None         => Future.successful(Redirect("/login"))
+      case Some(idUser) =>
+        mouvementService.embarquer(id, idUser).map {
           case Right(_) =>
+            historiqueService.enregistrer(
+              idUser,
+              Enums.TypeAction.Embarquement,
+              Some("L'utilisateur a embarqué.")
+            )
             Redirect(urlResident).flashing(
               "success" -> "Bon voyage ! Les portes se ferment"
             )

@@ -132,6 +132,9 @@ class UtilisateurController @Inject() (
                       appels <- appelservice.listerParUtilisateur(idUser)
                       notifications <- notificationservice
                         .recupererParUtilisateur(idUser)
+                      notifsNonLues <- notificationservice.compterNonLues(
+                        idUser
+                      )
 
                       // Appel actif de l'utilisateur (le plus récent)
                       appelActif = appels
@@ -178,7 +181,8 @@ class UtilisateurController @Inject() (
                         appels,
                         notifications,
                         appelActif,
-                        ascenseurAffecte
+                        ascenseurAffecte,
+                        notifsNonLues
                       )
                     }
 
@@ -192,7 +196,8 @@ class UtilisateurController @Inject() (
                             appels,
                             notifications,
                             appelActif,
-                            ascenseurAffecte
+                            ascenseurAffecte,
+                            notifsNonLues
                           ) =>
                         Ok(
                           views.html.dashbord.resident(
@@ -205,7 +210,8 @@ class UtilisateurController @Inject() (
                             appels = appels,
                             notifications = notifications,
                             appelActif = appelActif,
-                            ascenseurAffecte = ascenseurAffecte
+                            ascenseurAffecte = ascenseurAffecte,
+                            notifsNonLues = notifsNonLues
                           )
                         )
                     }
@@ -274,6 +280,9 @@ class UtilisateurController @Inject() (
                       )
                       notifications <- notificationservice
                         .recupererParUtilisateur(idUser)
+                      notifsNonLues <- notificationservice.compterNonLues(
+                        idUser
+                      )
                     } yield {
 
                       // Bâtiment de l'URL s'il existe, sinon le premier
@@ -313,7 +322,8 @@ class UtilisateurController @Inject() (
                         pannesBat,
                         mesInterventions,
                         historiquesInterventions,
-                        notifications
+                        notifications,
+                        notifsNonLues
                       )
                     }
 
@@ -326,7 +336,8 @@ class UtilisateurController @Inject() (
                             pannes,
                             interventions,
                             historiques,
-                            notifications
+                            notifications,
+                            notifsNonLues
                           ) =>
                         Ok(
                           views.html.dashbord.technicien(
@@ -338,7 +349,8 @@ class UtilisateurController @Inject() (
                             pannes = pannes,
                             interventions = interventions,
                             historiques = historiques,
-                            notifications = notifications
+                            notifications = notifications,
+                            notifsNonLues = notifsNonLues
                           )
                         )
                     }
