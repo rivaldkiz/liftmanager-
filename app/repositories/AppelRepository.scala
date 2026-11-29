@@ -242,4 +242,45 @@ class AppelRepository @Inject() (
       """.as[Long]
     ).map(_.headOption.getOrElse(0L) > 0)
   }
+
+  // 12. Récupérer les appels ayant l'un des statuts donnés
+  def findByStatuts(statuts: Seq[String]): Future[Seq[Appel]] = {
+
+    // On ne garde que des statuts connus : la liste peut alors être
+    // insérée telle quelle dans la requête sans risque d'injection SQL
+    val valides = statuts.filter(Enums.StatutAppel.values.contains)
+
+    if (valides.isEmpty) {
+      Future.successful(Seq.empty)
+    } else {
+      val liste = valides.map(s => s"'$s'").mkString(", ")
+
+      db.run(
+        sql"""
+          SELECT #$colonnes
+          FROM APPEL
+          WHERE STATUT IN (#$liste)
+          ORDER BY DATE_APPEL ASC
+        """.as[Appel]
+      )
+    }
+  }
+
+  // 13. Changer le statut seulement si l'appel est encore dans l'ancien statut
+  //     (évite qu'un appel soit affecté ou embarqué deux fois)
+  def changerStatutSi(
+      idAppel: Long,
+      ancienStatut: String,
+      nouveauStatut: String
+  ): Future[Int] = {
+
+    db.run(
+      sqlu"""
+        UPDATE APPEL
+        SET STATUT = $nouveauStatut
+        WHERE ID_APPEL = $idAppel
+        AND STATUT = $ancienStatut
+      """
+    )
+  }
 }

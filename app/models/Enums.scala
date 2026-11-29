@@ -18,8 +18,8 @@ object Enums {
     val values = Seq(Actif, Inactif)
   }
   object DirectionAscenseur {
-    val Monte = "MONTEE"; val Descend = "DESCENTE"; val Arret = "ARRET"
-    val values = Seq(Monte, Descend, Arret)
+    val Montee = "MONTEE"; val Descend = "DESCENTE"; val Arret = "ARRET"
+    val values = Seq(Montee, Descend, Arret)
   }
   object EtatAscenseur {
     val Arret = "ARRET"; val Montee = "MONTEE"; val Descente = "DESCENTE";
@@ -78,7 +78,8 @@ object Enums {
   object TypeAction {
     val Connexion = "CONNEXION"; val Deconnexion = "DECONNEXION";
     val Inscription = "INSCRIPTION";
-    val AppelCree = "APPEL_CREE"
+    val AppelCree = "APPEL_CREE";
+    val AppelAnnule = "APPEL_ANNULE";
     val AppelAffecte = "APPEL_AFFECTE"; val Embarquement = "EMBARQUEMENT";
     val Debarquement = "DEBARQUEMENT"
     val AscenseurDeplace = "ASCENSEUR_DEPLACE";
@@ -111,7 +112,8 @@ object Enums {
       UtilisateurModifie,
       InterventionCreee,
       InterventionTerminee,
-      InterventionModifiee
+      InterventionModifiee,
+      AppelAnnule
     )
   }
 }

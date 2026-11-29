@@ -4,14 +4,15 @@ import javax.inject._
 import play.api.mvc._
 import scala.concurrent.{ExecutionContext, Future}
 
-import services.{AppelService, EtageService}
+import services.{AppelService, EtageService, MouvementService}
 import models.{Appel, Enums}
 
 @Singleton
 class AppelController @Inject() (
     cc: ControllerComponents,
     appelService: AppelService,
-    etageservice: EtageService
+    etageService: EtageService,
+    mouvementService: MouvementService
 )(implicit ec: ExecutionContext)
     extends AbstractController(cc) {
 
@@ -25,31 +26,17 @@ class AppelController @Inject() (
   // =====================================================
   //  ENREGISTRER UN NOUVEL APPEL
   // =====================================================
-
   def save: Action[AnyContent] = Action.async { request =>
-    val donnees =
-      request.body.asFormUrlEncoded.getOrElse(Map.empty)
+    val donnees = request.body.asFormUrlEncoded.getOrElse(Map.empty)
 
     def valeur(champ: String): String =
-      donnees
-        .get(champ)
-        .flatMap(_.headOption)
-        .getOrElse("")
-        .trim
+      donnees.get(champ).flatMap(_.headOption).getOrElse("").trim
 
-    val idUser =
-      utilisateurConnecte(request)
+    val idUser = utilisateurConnecte(request)
+    val depart = valeur("depart").toLongOption
+    val destination = valeur("destination").toLongOption
+    val avecBagages = valeur("avecBagages") == "true"
 
-    val depart =
-      scala.util.Try(valeur("depart").toLong).toOption
-
-    val destination =
-      scala.util.Try(valeur("destination").toLong).toOption
-
-    val avecBagages =
-      valeur("avecBagages") == "true"
-
-    // Retour sur la page résident, sur le même bâtiment
     val idBat = valeur("idBatiment")
     val urlResident =
       if (idBat.isEmpty) "/dashbord/resident"
@@ -57,6 +44,13 @@ class AppelController @Inject() (
 
     def erreur(message: String): Future[Result] =
       Future.successful(Redirect(urlResident).flashing("error" -> message))
+
+    val statutsActifs =
+      Set(
+        Enums.StatutAppel.EnAttente,
+        Enums.StatutAppel.Affecte,
+        Enums.StatutAppel.EnCours
+      )
 
     (idUser, depart, destination) match {
 
@@ -69,112 +63,112 @@ class AppelController @Inject() (
         erreur("Le départ et la destination doivent être différents")
 
       case (Some(user), Some(dep), Some(dest)) =>
+        appelService.listerParUtilisateur(user).flatMap { appels =>
+          // Un seul appel actif par utilisateur
+          if (appels.exists(a => statutsActifs.contains(a.statut))) {
+            erreur("Vous avez déjà un appel en cours")
+          } else {
+            val futurDep = etageService.rechercherParId(dep)
+            val futurDest = etageService.rechercherParId(dest)
 
-        // Les deux recherches sont lancées en parallèle
-        val futurDepart = etageservice.rechercherParId(dep)
-        val futurDestination = etageservice.rechercherParId(dest)
+            (for { d <- futurDep; t <- futurDest } yield (d, t)).flatMap {
 
-        (for {
-          etageDepart <- futurDepart
-          etageDestination <- futurDestination
-        } yield (etageDepart, etageDestination)).flatMap {
+              case (Some(eDep), Some(eDest))
+                  if eDep.idBatiment != eDest.idBatiment =>
+                erreur("Les deux étages doivent appartenir au même bâtiment")
 
-          case (Some(eDep), Some(eDest))
-              if eDep.idBatiment != eDest.idBatiment =>
-            erreur("Les deux étages doivent appartenir au même bâtiment")
+              case (Some(eDep), Some(eDest)) if eDep.numero == eDest.numero =>
+                erreur("Le départ et la destination doivent être différents")
 
-          case (Some(eDep), Some(eDest)) if eDep.numero == eDest.numero =>
-            erreur("Le départ et la destination doivent être différents")
+              case (Some(eDep), Some(eDest)) =>
+                val appel = Appel(
+                  idAppel = None,
+                  idUser = user,
+                  depart = dep,
+                  destination = dest,
+                  idSimulation = None,
+                  direction =
+                    if (eDest.numero > eDep.numero) Enums.DirectionAppel.Montee
+                    else Enums.DirectionAppel.Descente,
+                  statut = Enums.StatutAppel.EnAttente,
+                  avecBagages = avecBagages
+                )
 
-          case (Some(eDep), Some(eDest)) =>
+                appelService.creer(appel).flatMap {
+                  case Left(message) =>
+                    erreur(message)
 
-            // Direction déduite des numéros d'étage
-            val direction =
-              if (eDest.numero > eDep.numero) Enums.DirectionAppel.Montee
-              else Enums.DirectionAppel.Descente
+                  case Right(idAppel) =>
+                    // L'appel est confié à l'algorithme de répartition
+                    mouvementService
+                      .repartir(appel.copy(idAppel = Some(idAppel)))
+                      .map {
+                        case Some(_) =>
+                          Redirect(urlResident).flashing(
+                            "success" -> "Un ascenseur arrive à votre étage"
+                          )
+                        case None =>
+                          Redirect(urlResident).flashing(
+                            "success" -> "Appel enregistré, en attente d'un ascenseur libre"
+                          )
+                      }
+                }
 
-            val appel = Appel(
-              idAppel = None,
-              idUser = user,
-              depart = dep,
-              destination = dest,
-              idSimulation = None,
-              direction = direction,
-              avecBagages = avecBagages,
-              statut = Enums.StatutAppel.EnAttente
-            )
-
-            appelService.creer(appel).map {
-              case Right(_) =>
-                Redirect(urlResident)
-                  .flashing("success" -> "Votre appel a été enregistré")
-
-              case Left(message) =>
-                Redirect(urlResident)
-                  .flashing("error" -> message)
+              case _ =>
+                erreur("Étage de départ ou de destination introuvable")
             }
-
-          case _ =>
-            erreur("Étage de départ ou de destination introuvable")
+          }
         }
 
       case _ =>
         erreur("Veuillez renseigner correctement les étages")
     }
   }
+  // =====================================================
+  //  ANNULER UN APPEL
+  // =====================================================
+  def annuler(id: Long): Action[AnyContent] = Action.async { request =>
+    val urlResident = urlRetour(request)
+    utilisateurConnecte(request) match {
+      case None       => Future.successful(Redirect("/login"))
+      case Some(user) =>
+        mouvementService.annuler(id, user).map {
+          case Right(_) =>
+            Redirect(urlResident).flashing("success" -> "Appel annulé")
+          case Left(err) => Redirect(urlResident).flashing("error" -> err)
+        }
+    }
+
+  }
 
   // =====================================================
-  // 6. ANNULER UN APPEL
+  //  EMBARQUER
   // =====================================================
+  def embarquer(id: Long): Action[AnyContent] = Action.async { request =>
+    val urlResident = urlRetour(request)
+    utilisateurConnecte(request) match {
+      case None       => Future.successful(Redirect("/login"))
+      case Some(user) =>
+        mouvementService.embarquer(id, user).map {
+          case Right(_) =>
+            Redirect(urlResident).flashing(
+              "success" -> "Bon voyage ! Les portes se ferment"
+            )
+          case Left(err) => Redirect(urlResident).flashing("error" -> err)
+        }
+    }
+  }
 
-//   def annuler(id: Long): Action[AnyContent] = Action.async { implicit request =>
-//     utilisateurConnecte(request) match {
-
-//       case None =>
-//         Future.successful(
-//           Redirect("/connexion")
-//             .flashing("error" -> "Veuillez vous connecter")
-//         )
-
-//       case Some(user) =>
-
-//         appelService.rechercherParId(id).flatMap {
-
-//           case None =>
-//             Future.successful(
-//               NotFound("Appel introuvable")
-//             )
-
-//           case Some(appel) =>
-
-//             // Vérifier que l'appel appartient au résident.
-//             if (appel.idUser != user) {
-
-//               Future.successful(
-//                 Forbidden("Vous ne pouvez pas annuler cet appel")
-//               )
-
-//             } else {
-
-//               appelService
-//                 .changerStatut(
-//                   id,
-//                   Enums.StatutAppel.Annule
-//                 )
-//                 .map {
-
-//                   case Right(_) =>
-//                     Redirect(routes.AppelController.historique(user))
-//                       .flashing(
-//                         "success" -> "Votre appel a été annulé"
-//                       )
-
-//                   case Left(erreur) =>
-//                     Redirect(routes.AppelController.details(id))
-//                       .flashing("error" -> erreur)
-//                 }
-//             }
-//         }
-//     }
-//   }
+  // =====================================================
+  //  RETOUR AU DASHBORD RESIDENT
+  // =====================================================
+  private def urlRetour(request: Request[AnyContent]): String = {
+    val idBat = request.body.asFormUrlEncoded
+      .flatMap(_.get("idBatiment"))
+      .flatMap(_.headOption)
+      .getOrElse("")
+      .trim
+    if (idBat.isEmpty) "/dashbord/resident"
+    else s"/dashbord/resident?idBatiment=$idBat"
+  }
 }

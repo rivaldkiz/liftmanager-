@@ -37,11 +37,13 @@ GET /dashbord/technicien       controllers.UtilisateurController.technicien()
 #GET /filter
 
 #ROUTE POUR LES APPELS
-POST /appel        controllers.AppelController.save()
+POST  /appels                  controllers.AppelController.save
+POST  /appels/:id/embarquer    controllers.AppelController.embarquer(id: Long)
+POST  /appels/:id/annuler      controllers.AppelController.annuler(id: Long)
 
 
 #ROUTE POUR LES PANNES 
-POST /panne        controllers.PanneController.save()
+POST /pannes        controllers.PanneController.save()
 POST  /pannes/:id/resoudre   controllers.PanneController.resoudre(id: Long)
 
 

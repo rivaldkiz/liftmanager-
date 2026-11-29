@@ -6,7 +6,9 @@
     pannes: Seq[models.Panne],
     appels: Seq[models.Appel],
     idBatiment: Option[Long],
-    historiques: Seq[models.Historique]
+    historiques: Seq[models.Historique],
+    appelActif: Option[models.Appel],
+    ascenseurAffecte: Option[models.Ascenseur]
 )(implicit request: RequestHeader)
 
 
@@ -36,8 +38,9 @@
     @if(batiments.isEmpty) {
         <p class="font-body-md text-body-md text-on-surface-variant">Aucun bâtiment disponible.</p>
     } else {
-        @components.dashbord.appelForm(etages, routes.AppelController.save())
+        @components.dashbord.appelForm(etages, routes.AppelController.save)
         @*@components.dashbord.appelActif(appel, etages, ascenseur)*@
+        @components.dashbord.appelActif(appelActif, etages, ascenseurAffecte)
         @components.dashbord.ascenseurTable(ascenseurs)
     }
 

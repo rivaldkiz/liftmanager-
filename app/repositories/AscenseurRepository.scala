@@ -388,4 +388,27 @@ class AscenseurRepository @Inject() (
       """.as[Long].head
     ).map(_.toInt)
   }
+
+  // =====================================================
+  // 14. DEPLACER : POSITION, DIRECTION ET ETAT EN UNE FOIS
+  // =====================================================
+
+  def deplacer(
+      id: Long,
+      position: Int,
+      direction: String,
+      etat: String
+  ): Future[Boolean] = {
+
+    db.run(
+      sqlu"""
+        UPDATE ASCENSEUR
+        SET
+          POSITION = $position,
+          DIRECTION = $direction,
+          ETAT = $etat
+        WHERE ID_ASCENSEUR = $id
+      """
+    ).map(_ > 0)
+  }
 }

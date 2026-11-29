@@ -12,7 +12,12 @@ import repositories.{
   PanneRepository
 }
 
-import services.{AppelService, PanneService, InterventionService}
+import services.{
+  AppelService,
+  PanneService,
+  InterventionService,
+  EvaluationRepartitionService
+}
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -26,7 +31,8 @@ class UtilisateurController @Inject() (
     panneservice: PanneService,
     historiqueservice: HistoriqueService,
     appelservice: AppelService,
-    interventionservice: InterventionService
+    interventionservice: InterventionService,
+    evaluationRepartitionService: EvaluationRepartitionService
 )(implicit ec: ExecutionContext)
     extends AbstractController(cc) {
 
@@ -106,11 +112,17 @@ class UtilisateurController @Inject() (
 
                   case Some("RESIDENT") =>
 
-                    // Bâtiment demandé dans l'URL : /resident?idBatiment=22
                     val idDemande: Option[Long] =
                       request
                         .getQueryString("idBatiment")
                         .flatMap(_.toLongOption)
+
+                    val statutsActifs =
+                      Set(
+                        Enums.StatutAppel.EnAttente,
+                        Enums.StatutAppel.Affecte,
+                        Enums.StatutAppel.EnCours
+                      )
 
                     val futurs = for {
                       batiments <- batimentRepository.findAll()
@@ -121,15 +133,41 @@ class UtilisateurController @Inject() (
                       historiques <- historiqueservice.recupererParUtilisateur(
                         idUser
                       )
+
+                      // Appel actif de l'utilisateur (le plus récent)
+                      appelActif = appels
+                        .filter(a => statutsActifs.contains(a.statut))
+                        .sortBy(_.dateAppel)
+                        .lastOption
+
+                      // Ascenseur retenu par l'algorithme pour cet appel
+                      idAscAffecte <- appelActif
+                        .flatMap(_.idAppel)
+                        .fold(Future.successful(Option.empty[Long]))(
+                          evaluationRepartitionService.ascenseurAffecte
+                        )
                     } yield {
 
-                      // Bâtiment de l'URL s'il existe, sinon le premier
+                      // Bâtiment de l'appel actif
+                      val batimentAppel: Option[Long] =
+                        appelActif
+                          .flatMap(a =>
+                            etages.find(_.idEtage.contains(a.depart))
+                          )
+                          .map(_.idBatiment)
+
+                      // URL, sinon bâtiment de l'appel actif, sinon le premier
                       val idBatiment: Option[Long] =
                         idDemande
                           .filter(id =>
                             batiments.exists(_.idBatiment.contains(id))
                           )
+                          .orElse(batimentAppel)
                           .orElse(batiments.headOption.flatMap(_.idBatiment))
+
+                      val ascenseurAffecte = idAscAffecte.flatMap(id =>
+                        ascenseurs.find(_.idAscenseur.contains(id))
+                      )
 
                       (
                         batiments,
@@ -139,7 +177,9 @@ class UtilisateurController @Inject() (
                           .filter(a => idBatiment.contains(a.idBatiment)),
                         pannes,
                         appels,
-                        historiques
+                        historiques,
+                        appelActif,
+                        ascenseurAffecte
                       )
                     }
 
@@ -151,20 +191,23 @@ class UtilisateurController @Inject() (
                             ascenseurs,
                             pannes,
                             appels,
-                            historiques
+                            historiques,
+                            appelActif,
+                            ascenseurAffecte
                           ) =>
                         Ok(
-                          views.html.dashbord
-                            .resident(
-                              user = utilisateur,
-                              batiments = batiments,
-                              idBatiment = idBatiment,
-                              etages = etages,
-                              ascenseurs = ascenseurs,
-                              pannes = pannes,
-                              appels = appels,
-                              historiques = historiques
-                            )
+                          views.html.dashbord.resident(
+                            user = utilisateur,
+                            batiments = batiments,
+                            idBatiment = idBatiment,
+                            etages = etages,
+                            ascenseurs = ascenseurs,
+                            pannes = pannes,
+                            appels = appels,
+                            historiques = historiques,
+                            appelActif = appelActif,
+                            ascenseurAffecte = ascenseurAffecte
+                          )
                         )
                     }
 
