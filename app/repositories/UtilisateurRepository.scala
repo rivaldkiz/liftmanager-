@@ -3,6 +3,7 @@ package repositories
 import javax.inject._
 import database.DatabaseConfig
 import models.Utilisateur
+import slick.jdbc.GetResult
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -224,4 +225,42 @@ class UtilisateurRepository @Inject() (
     ).map(_.headOption.getOrElse(0L) > 0)
   }
 
+  // Récupérer tous les utilisateurs (par nom)
+  // Récupérer tous les utilisateurs (sans le mot de passe)
+  def findAll(): Future[Seq[Utilisateur]] = {
+
+    // Lecture d'une ligne : l'ordre doit être exactement celui du SELECT
+    implicit val utilisateurSansMotDePasse: GetResult[Utilisateur] =
+      GetResult(r => {
+
+        val idUser = r.nextLong()
+        val idRole = r.nextLong()
+        val idSimulation = r.nextLongOption()
+        val nom = r.nextString()
+        val email = r.nextString()
+        val telephone = r.nextStringOption()
+        val statut = r.nextString()
+        val dateCreation = r.nextTimestamp().toLocalDateTime
+
+        Utilisateur(
+          idUser = Some(idUser),
+          idRole = idRole,
+          idSimulation = idSimulation,
+          nom = nom,
+          email = email,
+          motDePasse = "", // volontairement non chargé
+          telephone = telephone,
+          statut = statut,
+          dateCreation = dateCreation
+        )
+      })
+
+    db.run(
+      sql"""
+        SELECT ID_USER, ID_ROLE, ID_SIMULATION, NOM, EMAIL, TELEPHONE, STATUT, DATE_CREATION
+        FROM UTILISATEUR
+        ORDER BY NOM
+      """.as[Utilisateur]
+    )
+  }
 }

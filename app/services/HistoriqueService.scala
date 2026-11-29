@@ -36,6 +36,12 @@ class HistoriqueService @Inject() (
 
     historiqueRepository.findByUser(idUser)
   }
+
+  // 3. Récupérer tout l'historique
+  def recupererTous(): Future[Seq[Historique]] = {
+
+    historiqueRepository.findAll()
+  }
 }
 
 // historiqueService.enregistrer(

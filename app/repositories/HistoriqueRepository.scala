@@ -93,4 +93,16 @@ class HistoriqueRepository @Inject() (
       """.as[Historique]
     )
   }
+
+  // 3. Récupérer tout l'historique (du plus récent au plus ancien)
+  def findAll(): Future[Seq[Historique]] = {
+
+    db.run(
+      sql"""
+        SELECT #$colonnes
+        FROM HISTORIQUE
+        ORDER BY DATE_ACTION DESC
+      """.as[Historique]
+    )
+  }
 }

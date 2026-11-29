@@ -9,7 +9,8 @@ import repositories.{
   BatimentRepository,
   EtageRepository,
   AscenseurRepository,
-  PanneRepository
+  PanneRepository,
+  UtilisateurRepository
 }
 
 import services.{
@@ -17,7 +18,8 @@ import services.{
   PanneService,
   InterventionService,
   EvaluationRepartitionService,
-  NotificationService
+  NotificationService,
+  SimulationService
 }
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -26,6 +28,7 @@ import scala.concurrent.{ExecutionContext, Future}
 class UtilisateurController @Inject() (
     cc: ControllerComponents,
     authService: AuthService,
+    utilisateurRepository: UtilisateurRepository,
     batimentRepository: BatimentRepository,
     etageRepository: EtageRepository,
     ascenseurRepository: AscenseurRepository,
@@ -33,6 +36,7 @@ class UtilisateurController @Inject() (
     historiqueservice: HistoriqueService,
     notificationservice: NotificationService,
     appelservice: AppelService,
+    simulationService: SimulationService,
     interventionservice: InterventionService,
     evaluationRepartitionService: EvaluationRepartitionService
 )(implicit ec: ExecutionContext)
@@ -359,6 +363,160 @@ class UtilisateurController @Inject() (
                     Future.successful(
                       Redirect("/dashboard")
                         .flashing("error" -> "Accès réservé aux techniciens")
+                    )
+                }
+
+              case None =>
+                Future.successful(
+                  Redirect("/login").withNewSession
+                    .flashing("error" -> "Utilisateur introuvable")
+                )
+            }
+        }
+    }
+  }
+
+  // Tableau de bord administrateur (/dashbord/admin?idBatiment=…)
+// Vérifie que l'utilisateur connecté est ADMIN, détermine le bâtiment actif
+
+  def admin: Action[AnyContent] = Action.async { implicit request =>
+    request.session.get("userId") match {
+
+      case None =>
+        Future.successful(Redirect("/login"))
+
+      case Some(id) =>
+        id.toLongOption match {
+
+          case None =>
+            Future.successful(Redirect("/login").withNewSession)
+
+          case Some(idUser) =>
+            authService.findById(idUser).flatMap {
+
+              case Some(utilisateur) =>
+                authService.findRoleById(utilisateur.idRole).flatMap {
+
+                  case Some("ADMIN") =>
+
+                    // Bâtiment demandé dans l'URL : /dashbord/admin?idBatiment=22
+                    val idDemande: Option[Long] =
+                      request
+                        .getQueryString("idBatiment")
+                        .flatMap(_.toLongOption)
+
+                    val futurs = for {
+                      batiments <- batimentRepository.findAll()
+                      etages <- etageRepository.findAll()
+                      ascenseurs <- ascenseurRepository.findAll()
+                      appels <- appelservice.listerTous()
+                      pannes <- panneservice.listerToutes()
+                      interventions <- interventionservice.recupererToutes()
+                      historiques <- historiqueservice.recupererTous()
+                      notifications <- notificationservice
+                        .recupererParUtilisateur(idUser)
+                      notifsNonLues <- notificationservice.compterNonLues(
+                        idUser
+                      )
+                      utilisateurs <- utilisateurRepository.findAll()
+                      simulations <- simulationService.listerToutes()
+                    } yield {
+
+                      // Bâtiment de l'URL s'il existe, sinon le premier
+                      val idBatiment: Option[Long] =
+                        idDemande
+                          .filter(id =>
+                            batiments.exists(_.idBatiment.contains(id))
+                          )
+                          .orElse(batiments.headOption.flatMap(_.idBatiment))
+
+                      // Étages et ascenseurs du bâtiment actif
+                      val etagesBat =
+                        etages.filter(e => idBatiment.contains(e.idBatiment))
+                      val ascenseursBat = ascenseurs
+                        .filter(a => idBatiment.contains(a.idBatiment))
+
+                      val idsEtages: Set[Long] =
+                        etagesBat.flatMap(_.idEtage).toSet
+                      val idsAscenseurs: Set[Long] =
+                        ascenseursBat.flatMap(_.idAscenseur).toSet
+
+                      // Appels du bâtiment actif (étage de départ dans le bâtiment)
+                      val appelsBat =
+                        appels.filter(a => idsEtages.contains(a.depart))
+
+                      // Pannes des ascenseurs du bâtiment actif
+                      val pannesBat = pannes
+                        .filter(p => idsAscenseurs.contains(p.idAscenseur))
+
+                      // Interventions liées aux pannes du bâtiment actif
+                      val idsPannes: Set[Long] =
+                        pannesBat.flatMap(_.idPanne).toSet
+                      val interventionsBat =
+                        interventions.filter(i => idsPannes.contains(i.idPanne))
+
+                      (
+                        batiments,
+                        idBatiment,
+                        etagesBat,
+                        ascenseursBat,
+                        appels,
+                        appelsBat,
+                        pannes,
+                        pannesBat,
+                        interventionsBat,
+                        historiques,
+                        notifications,
+                        notifsNonLues,
+                        utilisateurs,
+                        simulations
+                      )
+                    }
+
+                    futurs.map {
+                      case (
+                            batiments,
+                            idBatiment,
+                            etages,
+                            ascenseurs,
+                            appels,
+                            appelsBatiment,
+                            pannes,
+                            pannesBatiment,
+                            interventions,
+                            historiques,
+                            notifications,
+                            notifsNonLues,
+                            utilisateurs,
+                            simulations
+                          ) =>
+                        Ok(
+                          views.html.dashbord.admin(
+                            user = utilisateur,
+                            batiments = batiments,
+                            idBatiment = idBatiment,
+                            etages = etages,
+                            ascenseurs = ascenseurs,
+                            appels = appels,
+                            appelsBatiment = appelsBatiment,
+                            pannes = pannes,
+                            pannesBatiment = pannesBatiment,
+                            interventions = interventions,
+                            historiques = historiques,
+                            notifications = notifications,
+                            notifsNonLues = notifsNonLues,
+                            utilisateurs = utilisateurs,
+                            simulations = simulations
+                          )
+                        )
+                    }
+
+                  case _ =>
+                    Future.successful(
+                      Redirect("/dashboard")
+                        .flashing(
+                          "error" -> "Accès réservé aux administrateurs"
+                        )
                     )
                 }
 
