@@ -219,4 +219,70 @@ class BatimentController @Inject() (
         }
     }
   }
+
+  // =====================================================
+  // 3. ACTIVER / DÉSACTIVER UN BÂTIMENT
+  // =====================================================
+
+  def basculer(id: Long): Action[AnyContent] = Action.async {
+    implicit request =>
+      val valeur = valeurs(request)
+      val idActif = valeur("idBatimentActif").toLongOption
+
+      siAdmin(request) { idAdmin =>
+        batimentService
+          .rechercherParId(id)
+          .flatMap {
+
+            case None =>
+              Future.successful(
+                Redirect(urlAdmin(idActif))
+                  .flashing("error" -> "Bâtiment introuvable")
+              )
+
+            case Some(b) =>
+              // Inverse le statut actuel
+              val nouveau =
+                if (b.statut == Enums.StatutBatiment.Actif)
+                  Enums.StatutBatiment.Inactif
+                else Enums.StatutBatiment.Actif
+
+              val texte =
+                if (nouveau == Enums.StatutBatiment.Actif) "activé"
+                else "désactivé"
+
+              batimentService.changerStatut(id, nouveau).map {
+
+                case Left(erreur) =>
+                  Redirect(urlAdmin(idActif)).flashing("error" -> erreur)
+
+                case Right(false) =>
+                  Redirect(urlAdmin(idActif)).flashing(
+                    "error" -> "Le changement de statut a échoué"
+                  )
+
+                case Right(true) =>
+                  tracer(
+                    idAdmin,
+                    Enums.TypeAction.BatimentModifie,
+                    s"Bâtiment « ${b.nom} » (n°$id) $texte : ${b.statut} → $nouveau"
+                  )
+                  notifier(
+                    idAdmin,
+                    s"Bâtiment $texte",
+                    s"Le bâtiment « ${b.nom} » a été $texte."
+                  )
+
+                  Redirect(urlAdmin(idActif)).flashing(
+                    "success" -> s"Bâtiment « ${b.nom} » $texte"
+                  )
+              }
+          }
+          .recover { case e =>
+            Redirect(urlAdmin(idActif)).flashing(
+              "error" -> s"Erreur : ${e.getMessage}"
+            )
+          }
+      }
+  }
 }

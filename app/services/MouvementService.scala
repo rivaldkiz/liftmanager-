@@ -87,17 +87,24 @@ class MouvementService @Inject() (
                     Action.AppelAffecte,
                     s"$trajet · Affecté à l'ascenseur $nomAsc"
                   )
-
                   depart.foreach { e =>
                     deplacerVers(choix.idAscenseur, e.numero) {
                       ouvrirPortes(choix.idAscenseur) {
-                        // L'ascenseur est là, portes ouvertes : « Embarquer » est disponible
-                        notifier(
-                          appel.idUser,
-                          "Votre ascenseur est arrivé",
-                          s"L'ascenseur $nomAsc est à ${nomEtage(e)}. Vous pouvez embarquer.",
-                          Notif.Ascenseur
-                        )
+                        if (appel.idSimulation.isDefined) {
+                          // Utilisateur virtuel : embarque seul, une seconde après l'ouverture (9.2)
+                          planifier(choix.idAscenseur, dureePortes) {
+                            embarquer(idAppel, appel.idUser)
+                            ()
+                          }
+                        } else {
+                          // Vrai résident : il est prévenu et clique sur « Embarquer »
+                          notifier(
+                            appel.idUser,
+                            "Votre ascenseur est arrivé",
+                            s"L'ascenseur $nomAsc est à ${nomEtage(e)}. Vous pouvez embarquer.",
+                            Notif.Ascenseur
+                          )
+                        }
                       }
                     }
                   }
@@ -115,6 +122,10 @@ class MouvementService @Inject() (
         acc.flatMap(_ => repartir(a).map(_ => ()))
       }
     }
+
+  /** Arrête les mouvements planifiés de ces ascenseurs (arrêt du Boost) */
+  def stopper(idsAscenseurs: Seq[Long]): Unit =
+    idsAscenseurs.foreach(id => mouvements.remove(id).foreach(_.cancel()))
 
   // =====================================================
   // 2. EMBARQUER

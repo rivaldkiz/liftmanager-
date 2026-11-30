@@ -474,6 +474,7 @@ class UtilisateurController @Inject() (
                         batiments,
                         idBatiment,
                         etagesBat,
+                        etages,
                         ascenseursBat,
                         desservis,
                         appels,
@@ -495,7 +496,8 @@ class UtilisateurController @Inject() (
                       case (
                             batiments,
                             idBatiment,
-                            etages,
+                            etages, // étages du bâtiment actif (etagesBat)
+                            tousEtages, // ← ajouté : tous les étages
                             ascenseurs,
                             desservis,
                             appels,
@@ -517,8 +519,9 @@ class UtilisateurController @Inject() (
                             batiments = batiments,
                             idBatiment = idBatiment,
                             etages = etages,
+                            tousEtages = tousEtages, // ← ajouté
                             ascenseurs = ascenseurs,
-                            desservis = desservis, // ← nouveau
+                            desservis = desservis,
                             appels = appels,
                             appelsBatiment = appelsBatiment,
                             pannes = pannes,

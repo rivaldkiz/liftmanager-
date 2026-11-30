@@ -12395,3 +12395,1480 @@ WARNING: Unmatched cancel notification for request id 3785
 2026.11.29 22:55:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AuthService.scala. Using presentation compiler with project's scala-library version: 3.3.8[0m
 2026.11.29 22:55:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AuthService.scala. Using presentation compiler with project's scala-library version: 3.3.8[0m
 2026.11.29 22:56:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\AuthService.scala. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:41 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:41 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:43 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:43 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:43 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:44 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:44 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:44 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:45 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:02:47 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:03:28 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:08:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:08:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:08:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:08:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:08:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:08:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:08:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:08:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:08:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:08:25 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:08:25 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:08:27 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:11:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:13:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:13:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:13:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:13:48 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:13:48 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:13:48 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:13:48 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:13:49 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:14:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:14:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:14:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:14:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:14:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:14:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:14:11 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:18:15 INFO  Shutting down server[0m
+2026.11.29 23:18:15 INFO  Memory monitor stopped[0m
+2026.11.29 23:18:15 INFO  shutting down Metals[0m
+2026.11.29 23:18:15 INFO  Exiting server[0m
+2026.11.29 23:18:54 INFO  Started: Metals version 1.6.9 in folders 'C:\Users\franc\Desktop\elevatormanager' for client Visual Studio Code 1.148.0.[0m
+2026.11.29 23:18:57 INFO  Memory monitor started[0m
+2026.11.29 23:18:59 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.[0m
+2026.11.29 23:18:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:19:00 INFO  Attempting to connect to the build server...[0m
+Nov 29, 2026 11:19:01 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 2
+2026.11.29 23:19:01 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:19:01 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:19:01 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:19:06 INFO  running C:\Program Files\Java\jdk-21\bin\java.exe -Djline.terminal=jline.UnsupportedTerminal -Dsbt.log.noformat=true -Dfile.encoding=UTF-8 -jar C:\Users\franc\Desktop\elevatormanager\sbt-launch.jar --client shutdown[0m
+2026.11.29 23:19:08 INFO  [info] no sbt server is running. ciao[0m
+2026.11.29 23:19:08 INFO  time: ran 'Shutting down sbt server' in 2.05s[0m
+2026.11.29 23:19:08 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:19:08 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.$anonfun$connect$14(BspConnector.scala:161)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.$anonfun$connect$14(BspConnector.scala:161)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:19:08 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:20:08 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:20:08 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:20:08 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:20:08 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:20:08 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:21:08 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:21:08 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:21:08 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:21:08 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:21:08 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:22:08 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:22:08 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:22:08 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:22:08 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:22:08 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:23:08 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:23:08 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:23:08 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:23:08 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:23:08 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:24:08 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:24:08 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:24:08 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:24:08 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:24:08 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:25:08 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:25:08 ERROR Failed to connect with build server, no functionality will work.
+java.util.concurrent.TimeoutException
+	at java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1960)
+	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2095)
+	at scala.meta.internal.metals.BuildServerConnection$.initialize(BuildServerConnection.scala:806)
+	at scala.meta.internal.metals.BuildServerConnection$.$anonfun$fromSockets$1(BuildServerConnection.scala:658)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:25:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:25:12 INFO  time: code lens generation in 4.43s[0m
+2026.11.29 23:25:12 INFO  time: code lens generation in 4.43s[0m
+2026.11.29 23:25:12 INFO  time: code lens generation in 4.43s[0m
+2026.11.29 23:25:12 INFO  time: code lens generation in 4.43s[0m
+2026.11.29 23:25:12 INFO  time: code lens generation in 4.43s[0m
+2026.11.29 23:27:29 INFO  Started: Metals version 1.6.9 in folders 'C:\Users\franc\Desktop\elevatormanager' for client Visual Studio Code 1.148.0.[0m
+2026.11.29 23:27:29 INFO  Memory monitor started[0m
+2026.11.29 23:27:35 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.[0m
+2026.11.29 23:27:36 INFO  Attempting to connect to the build server...[0m
+2026.11.29 23:27:52 ERROR Timeout while sending showMessageRequest
+java.util.concurrent.TimeoutException: Future timed out after [15 seconds]
+	at scala.concurrent.Future$.timeoutError(Future.scala:581)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:258)
+	at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:271)
+	at scala.concurrent.Await$.$anonfun$result$1(package.scala:208)
+	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+	at scala.concurrent.Await$.result(package.scala:125)
+	at scala.meta.internal.metals.MetalsEnrichments$XtensionScalaFuture.$anonfun$withTimeout$1(MetalsEnrichments.scala:297)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:691)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:27:52 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:27:52 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.$anonfun$connect$14(BspConnector.scala:161)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.$anonfun$connect$14(BspConnector.scala:161)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:27:52 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:28:52 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:28:52 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:28:52 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:28:52 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:28:52 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:29:52 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:29:52 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:29:52 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:29:52 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:29:52 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:30:52 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:30:52 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:30:52 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:30:52 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:30:52 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:31:52 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:31:52 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:31:52 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:31:52 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:31:52 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:32:53 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:32:53 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:32:53 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:32:53 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:32:53 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:33:53 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:33:53 ERROR Failed to connect with build server, no functionality will work.
+java.util.concurrent.TimeoutException
+	at java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1960)
+	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2095)
+	at scala.meta.internal.metals.BuildServerConnection$.initialize(BuildServerConnection.scala:806)
+	at scala.meta.internal.metals.BuildServerConnection$.$anonfun$fromSockets$1(BuildServerConnection.scala:658)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:33:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:37:43 INFO  Started: Metals version 1.6.9 in folders 'C:\Users\franc\Desktop\elevatormanager' for client Visual Studio Code 1.148.0.[0m
+2026.11.29 23:37:43 INFO  Memory monitor started[0m
+2026.11.29 23:37:48 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.[0m
+2026.11.29 23:37:50 INFO  Attempting to connect to the build server...[0m
+2026.11.29 23:38:06 ERROR Timeout while sending showMessageRequest
+java.util.concurrent.TimeoutException: Future timed out after [15 seconds]
+	at scala.concurrent.Future$.timeoutError(Future.scala:581)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:258)
+	at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:271)
+	at scala.concurrent.Await$.$anonfun$result$1(package.scala:208)
+	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+	at scala.concurrent.Await$.result(package.scala:125)
+	at scala.meta.internal.metals.MetalsEnrichments$XtensionScalaFuture.$anonfun$withTimeout$1(MetalsEnrichments.scala:297)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:691)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:38:06 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:38:06 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.$anonfun$connect$14(BspConnector.scala:161)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.$anonfun$connect$14(BspConnector.scala:161)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:38:06 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:39:06 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:39:06 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:39:06 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:39:06 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:39:06 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:40:07 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:40:07 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:40:07 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:40:07 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:40:07 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:41:07 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:41:07 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:41:07 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:41:07 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:41:07 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:42:07 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:42:07 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:42:07 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:42:07 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:42:07 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:43:07 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:43:07 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:43:07 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:43:07 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:43:07 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:44:07 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:44:07 ERROR Failed to connect with build server, no functionality will work.
+java.util.concurrent.TimeoutException
+	at java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1960)
+	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2095)
+	at scala.meta.internal.metals.BuildServerConnection$.initialize(BuildServerConnection.scala:806)
+	at scala.meta.internal.metals.BuildServerConnection$.$anonfun$fromSockets$1(BuildServerConnection.scala:658)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:44:07 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:44:36 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+Nov 29, 2026 11:44:36 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1
+2026.11.29 23:44:36 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+Nov 29, 2026 11:44:36 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 4
+2026.11.29 23:44:36 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:44:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:44:41 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:44:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:44:41 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:44:41 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:44:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:44:43 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:44:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:44:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:44:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:44:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:44:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:44:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:02 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:02 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:02 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:02 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:11 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:45:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:14 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:45:45 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:45 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:45 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:45:45 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:47:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:47:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:47:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:47:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:47:22 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:47:22 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:47:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:47:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:47:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:47:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:47:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:47:28 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:47:38 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:48:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\build.sbt. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:48:51 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\build.sbt[0m
+2026.11.29 23:48:51 WARN  No build session currently active to reload. Attempting to reconnect.[0m
+2026.11.29 23:48:51 INFO  Attempting to connect to the build server...[0m
+2026.11.29 23:49:06 ERROR Timeout while sending showMessageRequest
+java.util.concurrent.TimeoutException: Future timed out after [15 seconds]
+	at scala.concurrent.Future$.timeoutError(Future.scala:581)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:258)
+	at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:271)
+	at scala.concurrent.Await$.$anonfun$result$1(package.scala:208)
+	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+	at scala.concurrent.Await$.result(package.scala:125)
+	at scala.meta.internal.metals.MetalsEnrichments$XtensionScalaFuture.$anonfun$withTimeout$1(MetalsEnrichments.scala:297)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:691)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:49:06 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:49:06 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.$anonfun$connect$14(BspConnector.scala:161)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.$anonfun$connect$14(BspConnector.scala:161)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:49:06 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:49:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:50:06 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:50:06 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:50:06 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:50:06 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:50:06 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:51:06 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:51:06 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:51:06 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:51:06 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:51:06 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:52:06 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:52:06 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:52:06 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:52:06 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:52:06 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:52:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:52:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:52:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:52:22 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:52:24 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:52:24 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:52:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:52:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:52:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:52:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:52:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:52:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:52:28 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:53:06 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:53:06 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:53:06 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:53:06 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:53:06 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:53:45 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:45 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:47 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:48 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:48 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:48 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:53:54 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:54:06 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:54:06 WARN  Retrying connection to the build server sbt[0m
+2026.11.29 23:54:06 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)[0m
+2026.11.29 23:54:06 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:54:06 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json[0m
+2026.11.29 23:55:06 ERROR Timeout waiting for 'build/initialize' response[0m
+2026.11.29 23:55:06 ERROR Failed to connect with build server, no functionality will work.
+java.util.concurrent.TimeoutException
+	at java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1960)
+	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2095)
+	at scala.meta.internal.metals.BuildServerConnection$.initialize(BuildServerConnection.scala:806)
+	at scala.meta.internal.metals.BuildServerConnection$.$anonfun$fromSockets$1(BuildServerConnection.scala:658)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+[0m
+2026.11.29 23:57:54 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:57:58 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:57:58 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:57:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:57:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:58:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:58:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:58:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:58:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:58:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:58:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:58:20 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:58:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:58:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:59:05 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:59:05 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:59:05 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:59:06 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:59:07 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:59:09 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:59:13 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:59:13 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:59:19 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.29 23:59:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:59:22 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:59:55 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:59:55 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:59:57 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:59:57 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:59:57 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.29 23:59:58 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.30 00:00:32 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.30 00:00:32 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.30 00:00:33 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.30 00:00:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.30 00:00:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.30 00:00:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.30 00:00:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.30 00:00:38 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.30 00:00:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.30 00:00:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.30 00:00:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.30 00:00:47 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.30 00:00:46 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8[0m
+2026.11.30 00:00:48 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.30 00:00:57 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)[0m
+2026.11.30 00:01:34 INFO  Shutting down server[0m
+2026.11.30 00:01:34 INFO  Memory monitor stopped[0m
+2026.11.30 00:01:34 INFO  shutting down Metals[0m
+2026.11.30 00:01:34 INFO  Exiting server[0m
+2026.11.30 09:37:04 INFO  Started: Metals version 1.6.9 in folders 'C:\Users\franc\Desktop\elevatormanager' for client Visual Studio Code 1.148.0.
+2026.11.30 09:37:07 INFO  Memory monitor started
+2026.11.30 09:37:08 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.11.30 09:37:09 INFO  Attempting to connect to the build server...
+2026.11.30 09:37:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+Nov 30, 2026 9:37:14 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 3
+2026.11.30 09:37:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:20 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:22 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:25 ERROR Timeout while sending showMessageRequest
+java.util.concurrent.TimeoutException: Future timed out after [15 seconds]
+	at scala.concurrent.Future$.timeoutError(Future.scala:581)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:258)
+	at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:271)
+	at scala.concurrent.Await$.$anonfun$result$1(package.scala:208)
+	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+	at scala.concurrent.Await$.result(package.scala:125)
+	at scala.meta.internal.metals.MetalsEnrichments$XtensionScalaFuture.$anonfun$withTimeout$1(MetalsEnrichments.scala:297)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:691)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.11.30 09:37:25 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)
+2026.11.30 09:37:25 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.$anonfun$connect$14(BspConnector.scala:161)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.$anonfun$connect$14(BspConnector.scala:161)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.11.30 09:37:25 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.11.30 09:37:32 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:37:36 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)
+2026.11.30 09:37:36 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:38:25 ERROR Timeout waiting for 'build/initialize' response
+2026.11.30 09:38:25 WARN  Retrying connection to the build server sbt
+2026.11.30 09:38:25 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)
+2026.11.30 09:38:25 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.11.30 09:38:25 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.11.30 09:39:25 ERROR Timeout waiting for 'build/initialize' response
+2026.11.30 09:39:25 WARN  Retrying connection to the build server sbt
+2026.11.30 09:39:25 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)
+2026.11.30 09:39:25 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.11.30 09:39:25 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.11.30 09:40:25 ERROR Timeout waiting for 'build/initialize' response
+2026.11.30 09:40:25 WARN  Retrying connection to the build server sbt
+2026.11.30 09:40:25 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)
+2026.11.30 09:40:25 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.11.30 09:40:25 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.11.30 09:41:25 ERROR Timeout waiting for 'build/initialize' response
+2026.11.30 09:41:25 WARN  Retrying connection to the build server sbt
+2026.11.30 09:41:25 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)
+2026.11.30 09:41:25 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.11.30 09:41:25 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.11.30 09:42:25 ERROR Timeout waiting for 'build/initialize' response
+2026.11.30 09:42:25 WARN  Retrying connection to the build server sbt
+2026.11.30 09:42:25 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)
+2026.11.30 09:42:25 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.11.30 09:42:25 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.11.30 09:43:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+Nov 30, 2026 9:43:07 AM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2026.11.30 09:43:07 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:43:25 ERROR Timeout waiting for 'build/initialize' response
+2026.11.30 09:43:25 ERROR Failed to connect with build server, no functionality will work.
+java.util.concurrent.TimeoutException
+	at java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1960)
+	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2095)
+	at scala.meta.internal.metals.BuildServerConnection$.initialize(BuildServerConnection.scala:806)
+	at scala.meta.internal.metals.BuildServerConnection$.$anonfun$fromSockets$1(BuildServerConnection.scala:658)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.11.30 09:50:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+Nov 30, 2026 9:50:42 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 52
+2026.11.30 09:50:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:50:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:50:43 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\main.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.11.30 09:59:00 INFO  Shutting down server
+2026.11.30 09:59:00 INFO  Memory monitor stopped
+2026.11.30 09:59:00 INFO  shutting down Metals
+2026.11.30 09:59:00 INFO  Exiting server
+2026.11.30 21:07:56 INFO  Started: Metals version 1.6.9 in folders 'C:\Users\franc\Desktop\elevatormanager' for client Visual Studio Code 1.148.0.
+2026.11.30 21:08:01 INFO  Memory monitor started
+2026.11.30 21:08:03 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.

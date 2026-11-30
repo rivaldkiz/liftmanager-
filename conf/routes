@@ -10,6 +10,7 @@
 GET     /assets/*file               controllers.Assets.versioned(path="/public", file: Asset)
 
 #ROUTES D'AUTHENTIFICATION
+GET /           controllers.AuthController.to_login()
 GET /register   controllers.AuthController.to_register()
 GET /login      controllers.AuthController.to_login()
 GET /logout      controllers.AuthController.logout()
@@ -27,6 +28,11 @@ GET /dashbord/admin       controllers.UtilisateurController.admin()
 #ROUTES POUR LES BATIMENTS
 POST  /batiments          controllers.BatimentController.save
 POST  /batiments/:id      controllers.BatimentController.update(id: Long)
+POST  /batiments/:id/basculer   controllers.BatimentController.basculer(id: Long)
+
+#ROUTES POUR LES ETAGES
+POST  /etages                   controllers.EtageController.save
+POST  /etages/:id               controllers.EtageController.update(id: Long)
 
 
 #ROUTES POUR LES APPELS
@@ -58,3 +64,7 @@ POST  /ascenseurs/:id            controllers.AscenseurController.update(id: Long
 #ROUTES POUR LES UTILISATEURS
 POST  /utilisateurs/:id/statut   controllers.UtilisateurController.changerStatut(id: Long)
 POST  /utilisateurs/:id          controllers.UtilisateurController.modifier(id: Long)
+
+#ROUTES POUR LES SIMULATIONS
+POST  /boost/activer           controllers.BoostController.activer
+POST  /boost/:id/desactiver    controllers.BoostController.desactiver(id: Long)

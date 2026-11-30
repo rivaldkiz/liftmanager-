@@ -115,8 +115,9 @@ class EvaluationRepartitionService @Inject() (
         ascenseurs
           .filter(_.idBatiment == etage.idBatiment) // même bâtiment
           .filter(
-            _.etat == Enums.EtatAscenseur.Arret
-          ) // libre (exclut PANNE / MAINTENANCE)
+            _.idSimulation == appel.idSimulation
+          ) // réel ↔ réel, virtuel ↔ sa simulation
+          .filter(_.etat == Enums.EtatAscenseur.Arret)
           .filter(_.idAscenseur.exists(id => !occupes.contains(id)))
           .map(a => scorer(appel, a, etage.numero))
     }

@@ -2,6 +2,7 @@
   batiments: Seq[models.Batiment],
   idBatiment: Option[Long],
   etages: Seq[models.Etage],
+  tousEtages: Seq[models.Etage],
   ascenseurs: Seq[models.Ascenseur],
   desservis: Map[Long, Seq[Long]],
   appels: Seq[models.Appel],
@@ -13,9 +14,9 @@
   notifications: Seq[models.Notification],
   notifsNonLues: Long,
   utilisateurs: Seq[models.Utilisateur],
+  simulations: Seq[models.Simulation],
   affectations: Map[Long, Long],
-  roles: Map[Long, String],
-  simulations: Seq[models.Simulation])(implicit request: RequestHeader)
+  roles: Map[Long, String])(implicit request: RequestHeader)
 
 
 <div class=" pt-16 ">
@@ -46,6 +47,16 @@
     @components.dashbord.admin.syntheseAdmin(ascenseurs, appelsBatiment, interventions)
 
 
+    @components.dashbord.admin.boostAdmin(
+    simulations,
+    appels,
+    ascenseurs,
+    affectations,
+    idBatiment,
+    routes.BoostController.activer,
+    id => routes.BoostController.desactiver(id)
+    )
+
     @components.dashbord.admin.ascenseursAdmin(
     ascenseurs,
     etages,
@@ -75,6 +86,16 @@
     id => routes.UtilisateurController.changerStatut(id)
     )
 
+    @components.dashbord.admin.batimentsEtagesAdmin(
+    batiments,
+    tousEtages,
+    idBatiment,
+    id => routes.BatimentController.update(id),
+    id => routes.BatimentController.basculer(id),
+    routes.EtageController.save,
+    id => routes.EtageController.update(id)
+    )
+
     @components.dashbord.admin.pannesAdmin(pannesBatiment, interventions, ascenseurs, utilisateurs)
 
 
@@ -83,6 +104,8 @@
         routes.NotificationController.toutLire,
         id => routes.NotificationController.lire(id)
         )
+    
+    
 
     </div>
 

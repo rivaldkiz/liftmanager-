@@ -18,7 +18,7 @@
   <form class="flex flex-col gap-5" id="call-form" method="POST" action="@action">
     @CSRF.formField
 
-    <div class="grid grid-cols-2 gap-4">
+    <div class=" lg:grid lg:grid-cols-2 gap-4 ">
       @components.dashbord.etageSelect(etages, "floor-depart", "depart", "Départ", departId)
       @components.dashbord.etageSelect(etages, "floor-destination", "destination", "Destination", destinationId)
     </div>
