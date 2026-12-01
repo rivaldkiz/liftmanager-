@@ -16,6 +16,7 @@
   utilisateurs: Seq[models.Utilisateur],
   simulations: Seq[models.Simulation],
   affectations: Map[Long, Long],
+  evaluations: Seq[models.EvaluationRepartition],
   roles: Map[Long, String])(implicit request: RequestHeader)
 
 
@@ -66,6 +67,14 @@
     routes.AscenseurController.save,
     id => routes.AscenseurController.update(id),
     id => routes.AscenseurController.basculer(id)
+    )
+
+    @components.dashbord.admin.statistiquesAdmin(
+    appelsBatiment,
+    ascenseurs,
+    pannesBatiment,
+    evaluations,
+    etages
     )
 
     @components.dashbord.admin.appelsHistoriqueAdmin(

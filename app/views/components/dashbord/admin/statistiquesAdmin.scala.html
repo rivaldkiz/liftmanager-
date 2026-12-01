@@ -1,0 +1,311 @@
+@*
+ * Carte « Statistiques et performances » (administrateur), fermée par défaut
+ * @param appels      appels du bâtiment actif
+ * @param ascenseurs  ascenseurs du bâtiment actif
+ * @param pannes      pannes du bâtiment actif
+ * @param evaluations évaluations retenues (décisions de l'algorithme)
+ * @param etages      étages du bâtiment actif (numéros des trajets)
+ *@
+@(appels: Seq[models.Appel],
+  ascenseurs: Seq[models.Ascenseur],
+  pannes: Seq[models.Panne],
+  evaluations: Seq[models.EvaluationRepartition],
+  etages: Seq[models.Etage])
+
+@import play.api.libs.json._
+@import java.time.{LocalDateTime, ZoneId}
+
+@* Données transmises au JS (valeurs typées avant Json.obj, cf. Scala 3) *@
+@donnees = @{
+  def ms(d: LocalDateTime): Long = d.atZone(ZoneId.systemDefault()).toInstant.toEpochMilli
+  def numero(id: Long): String = etages.find(_.idEtage.contains(id)).map(_.numero.toString).getOrElse("?")
+
+  val retenuParAppel: Map[Long, models.EvaluationRepartition] =
+    evaluations.filter(_.retenu).map(e => e.idAppel -> e).toMap
+
+  val jsonAppels: Seq[JsValue] = appels.flatMap { a =>
+    a.idAppel.map { id =>
+      val ts: Long                    = ms(a.dateAppel)
+      val statut: String              = a.statut
+      val asc: Option[Long]           = retenuParAppel.get(id).map(_.idAscenseur)
+      val score: Option[Double]       = retenuParAppel.get(id).map(_.scoreTotal.toDouble)
+      Json.obj("ts" -> ts, "statut" -> statut, "asc" -> asc, "score" -> score): JsValue
+    }
+  }
+
+  val jsonAscenseurs: Seq[JsValue] = ascenseurs.flatMap { a =>
+    a.idAscenseur.map { id =>
+      val nom: String = a.nom
+      Json.obj("id" -> id, "nom" -> nom): JsValue
+    }
+  }
+
+  val jsonPannes: Seq[JsValue] = pannes.map { p =>
+    val ts: Long       = ms(p.datePanne)
+    val asc: Long      = p.idAscenseur
+    val active: Boolean = p.statut == "SIGNALEE" || p.statut == "EN_COURS"
+    Json.obj("ts" -> ts, "asc" -> asc, "active" -> active): JsValue
+  }
+
+  val jsonDecisions: Seq[JsValue] = appels.flatMap { a =>
+    for {
+      id <- a.idAppel
+      e  <- retenuParAppel.get(id)
+    } yield {
+      val ts: Long           = ms(a.dateAppel)
+      val trajet: String     = s"${numero(a.depart)} → ${numero(a.destination)}"
+      val asc: Long          = e.idAscenseur
+      val total: Double      = e.scoreTotal.toDouble
+      val distance: Double   = e.scoreDistance.toDouble
+      val direction: Double  = e.penaliteDirection.toDouble
+      val charge: Double     = e.penaliteCharge.toDouble
+      val arrets: Double     = e.penaliteArrets.toDouble
+      Json.obj("ts" -> ts, "trajet" -> trajet, "asc" -> asc, "total" -> total,
+               "distance" -> distance, "direction" -> direction,
+               "charge" -> charge, "arrets" -> arrets): JsValue
+    }
+  }
+
+  val racine: JsValue = Json.obj(
+    "appels"     -> JsArray(jsonAppels),
+    "ascenseurs" -> JsArray(jsonAscenseurs),
+    "pannes"     -> JsArray(jsonPannes),
+    "decisions"  -> JsArray(jsonDecisions)
+  )
+  Json.stringify(racine).replace("<", "\\u003c")
+}
+
+<div class="w-full bg-white rounded-lg border border-slate-200/90 shadow-sm" data-accordion id="stats-admin">
+  <button type="button" aria-expanded="false" aria-controls="stats-admin-body" data-accordion-trigger
+          class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50/50 transition-colors cursor-pointer select-none">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[#1e3a8a] text-[20px]">analytics</span>
+      <span class="font-bold text-[15px] text-on-surface">Statistiques et performances</span>
+    </div>
+    <span class="material-symbols-outlined text-outline text-[20px] transition-transform duration-200" data-accordion-icon>keyboard_arrow_down</span>
+  </button>
+
+  <div id="stats-admin-body" data-accordion-body class="px-5 pb-5 pt-3 border-t border-slate-100 flex flex-col gap-4 hidden">
+
+    <!-- Période -->
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <span class="text-xs text-slate-500 font-medium">Indicateurs clés du bâtiment</span>
+      <div class="flex items-center gap-1">
+        <button type="button" class="stats-periode px-2.5 py-1 rounded text-xs" data-periode="jour">Aujourd'hui</button>
+        <button type="button" class="stats-periode px-2.5 py-1 rounded text-xs" data-periode="7">7 jours</button>
+        <button type="button" class="stats-periode px-2.5 py-1 rounded text-xs" data-periode="30">30 jours</button>
+      </div>
+    </div>
+
+    <!-- 4 chiffres clés -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="p-3 rounded border border-slate-200 bg-slate-50/40">
+        <div class="text-[11px] font-medium text-slate-500 uppercase">Appels traités</div>
+        <div class="text-xl font-bold text-slate-900 mt-1" id="kpi-traites">0</div>
+        <div class="text-[11px] text-slate-500" id="kpi-total">sur 0 appel</div>
+      </div>
+      <div class="p-3 rounded border border-slate-200 bg-slate-50/40">
+        <div class="text-[11px] font-medium text-slate-500 uppercase">Taux de traitement</div>
+        <div class="text-xl font-bold text-[#1e3a8a] mt-1" id="kpi-taux">—</div>
+      </div>
+      <div class="p-3 rounded border border-slate-200 bg-slate-50/40">
+        <div class="text-[11px] font-medium text-slate-500 uppercase">Pannes sur la période</div>
+        <div class="text-xl font-bold text-slate-900 mt-1" id="kpi-pannes">0</div>
+      </div>
+      <div class="p-3 rounded border border-slate-200 bg-slate-50/40">
+        <div class="text-[11px] font-medium text-slate-500 uppercase">Score moyen d'affectation</div>
+        <div class="text-xl font-bold text-emerald-700 mt-1" id="kpi-score">—</div>
+        <div class="text-[11px] text-slate-500">plus bas = meilleur</div>
+      </div>
+    </div>
+
+    <!-- Graphique -->
+    <div class="p-4 border border-slate-200 rounded bg-white">
+      <div class="text-xs font-semibold text-slate-800 mb-2" id="graph-titre">Appels par tranche horaire</div>
+      <svg id="graph-appels" class="w-full h-36" viewBox="0 0 600 140" preserveAspectRatio="none" role="img"
+           aria-label="Nombre d'appels sur la période"></svg>
+    </div>
+
+    <!-- Performances par ascenseur -->
+    <div>
+      <div class="text-xs font-semibold text-slate-800 mb-2">Performances par ascenseur</div>
+      <div class="w-full overflow-x-auto border border-slate-200 rounded">
+        <table class="w-full text-left text-xs whitespace-nowrap">
+          <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+            <tr>
+              <th class="py-2.5 px-3">Ascenseur</th>
+              <th class="py-2.5 px-3">Appels traités</th>
+              <th class="py-2.5 px-3">Part des appels</th>
+              <th class="py-2.5 px-3">Score moyen</th>
+              <th class="py-2.5 px-3">Pannes</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100" id="table-perf"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Décisions de l'algorithme -->
+    <div>
+      <div class="text-xs font-semibold text-slate-800 mb-2">Décisions de répartition (10 plus récentes)</div>
+      <div class="w-full overflow-x-auto border border-slate-200 rounded">
+        <table class="w-full text-left text-xs whitespace-nowrap">
+          <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+            <tr>
+              <th class="py-2.5 px-3">Appel</th>
+              <th class="py-2.5 px-3">Ascenseur retenu</th>
+              <th class="py-2.5 px-3">Score total</th>
+              <th class="py-2.5 px-3">Distance</th>
+              <th class="py-2.5 px-3">Pénalité direction</th>
+              <th class="py-2.5 px-3">Pénalité charge</th>
+              <th class="py-2.5 px-3">Pénalité arrêts</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100" id="table-decisions"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="stats-data">@Html(donnees)</script>
+
+<script>
+  (function () {
+    const data  = JSON.parse(document.getElementById("stats-data").textContent);
+    const carte = document.getElementById("stats-admin");
+
+    // ----- Accordéon (fermé par défaut) -----
+    const bouton = carte.querySelector("[data-accordion-trigger]");
+    const corps  = carte.querySelector("[data-accordion-body]");
+    const icone  = carte.querySelector("[data-accordion-icon]");
+    bouton.addEventListener("click", function () {
+      const ouvert = bouton.getAttribute("aria-expanded") === "true";
+      bouton.setAttribute("aria-expanded", String(!ouvert));
+      corps.classList.toggle("hidden", ouvert);
+      icone.style.transform = ouvert ? "" : "rotate(180deg)";
+    });
+
+    // ----- Utilitaires -----
+    const JOUR = 24 * 60 * 60 * 1000;
+    const nb   = v => v.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
+    const plus = v => v > 0 ? "+" + nb(v) : "0";
+    const nomAsc = id => (data.ascenseurs.find(a => a.id === id) || {}).nom || ("Ascenseur n°" + id);
+    const moyenne = t => t.length ? t.reduce((s, v) => s + v, 0) / t.length : null;
+    const echapper = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    function dansPeriode(ts, periode) {
+      const maintenant = new Date();
+      if (periode === "jour") return new Date(ts).toDateString() === maintenant.toDateString();
+      return maintenant.getTime() - ts <= Number(periode) * JOUR;
+    }
+
+    // ----- Graphique en barres (SVG) -----
+    function graphique(appels, periode) {
+      const svg = document.getElementById("graph-appels");
+      let etiquettes = [], valeurs = [];
+
+      if (periode === "jour") {
+        // Tranches de 2 h, de 6 h à 22 h
+        for (let h = 6; h < 22; h += 2) {
+          etiquettes.push(h + "h");
+          valeurs.push(appels.filter(a => { const x = new Date(a.ts).getHours(); return x >= h && x < h + 2; }).length);
+        }
+        document.getElementById("graph-titre").textContent = "Appels par tranche horaire (aujourd'hui)";
+      } else {
+        const n = Number(periode);
+        for (let i = n - 1; i >= 0; i--) {
+          const jour = new Date(Date.now() - i * JOUR);
+          etiquettes.push(n <= 7 || i % 5 === 0 ? (jour.getDate() + "/" + (jour.getMonth() + 1)) : "");
+          valeurs.push(appels.filter(a => new Date(a.ts).toDateString() === jour.toDateString()).length);
+        }
+        document.getElementById("graph-titre").textContent = "Appels par jour (" + n + " derniers jours)";
+      }
+
+      const max = Math.max(1, ...valeurs);
+      const pic = valeurs.indexOf(Math.max(...valeurs));
+      const largeur = 560 / valeurs.length;
+      let html =
+        '<line x1="30" x2="590" y1="20" y2="20" stroke="#f1f5f9"/>' +
+        '<line x1="30" x2="590" y1="60" y2="60" stroke="#f1f5f9"/>' +
+        '<line x1="30" x2="590" y1="100" y2="100" stroke="#e2e8f0"/>';
+
+      valeurs.forEach(function (v, i) {
+        const h = (v / max) * 80;
+        const x = 30 + i * largeur + largeur * 0.2;
+        const couleur = (i === pic && v > 0) ? "#dc2626" : "#1e3a8a";
+        html += '<rect x="' + x + '" y="' + (100 - h) + '" width="' + (largeur * 0.6) + '" height="' + h + '" rx="2" fill="' + couleur + '"><title>' + v + ' appel(s)</title></rect>';
+        if (v > 0) html += '<text x="' + (x + largeur * 0.3) + '" y="' + (95 - h) + '" font-size="9" fill="#475569" text-anchor="middle">' + v + '</text>';
+        html += '<text x="' + (x + largeur * 0.3) + '" y="118" font-size="9" fill="#94a3b8" text-anchor="middle">' + etiquettes[i] + '</text>';
+      });
+
+      svg.innerHTML = html;
+    }
+
+    // ----- Calcul complet pour une période -----
+    function afficher(periode) {
+      const appels    = data.appels.filter(a => dansPeriode(a.ts, periode));
+      const pannes    = data.pannes.filter(p => dansPeriode(p.ts, periode));
+      const decisions = data.decisions.filter(d => dansPeriode(d.ts, periode));
+      const traites   = appels.filter(a => a.statut === "TERMINE");
+      const scores    = appels.filter(a => a.score !== null).map(a => a.score);
+      const affectes  = appels.filter(a => a.asc !== null);
+
+      // Chiffres clés
+      document.getElementById("kpi-traites").textContent = traites.length;
+      document.getElementById("kpi-total").textContent   = "sur " + appels.length + " appel" + (appels.length > 1 ? "s" : "");
+      document.getElementById("kpi-taux").textContent    = appels.length ? nb(traites.length * 100 / appels.length) + " %" : "—";
+      document.getElementById("kpi-pannes").textContent  = pannes.length;
+      const m = moyenne(scores);
+      document.getElementById("kpi-score").textContent   = m === null ? "—" : nb(m);
+
+      // Performances par ascenseur
+      document.getElementById("table-perf").innerHTML = data.ascenseurs.map(function (asc) {
+        const siens   = affectes.filter(a => a.asc === asc.id);
+        const fini    = siens.filter(a => a.statut === "TERMINE").length;
+        const part    = affectes.length ? nb(siens.length * 100 / affectes.length) + " %" : "—";
+        const sc      = moyenne(siens.filter(a => a.score !== null).map(a => a.score));
+        const nbPannes = pannes.filter(p => p.asc === asc.id).length;
+        const active  = data.pannes.some(p => p.asc === asc.id && p.active);
+        const cellPanne = active
+          ? '<td class="py-2 px-3 text-red-600 font-bold">' + nbPannes + ' (en cours)</td>'
+          : '<td class="py-2 px-3 ' + (nbPannes ? "text-amber-700" : "text-emerald-700") + ' font-medium">' + nbPannes + '</td>';
+        return '<tr class="hover:bg-slate-50/50">' +
+          '<td class="py-2 px-3 font-semibold text-slate-900">' + echapper(asc.nom) + '</td>' +
+          '<td class="py-2 px-3 text-slate-700">' + fini + '</td>' +
+          '<td class="py-2 px-3 text-slate-700">' + part + '</td>' +
+          '<td class="py-2 px-3 text-slate-700">' + (sc === null ? "—" : nb(sc)) + '</td>' +
+          cellPanne + '</tr>';
+      }).join("") || '<tr><td colspan="5" class="py-3 px-3 text-center text-slate-500">Aucun ascenseur.</td></tr>';
+
+      // Décisions de l'algorithme (10 plus récentes)
+      document.getElementById("table-decisions").innerHTML = decisions
+        .sort((a, b) => b.ts - a.ts).slice(0, 10)
+        .map(d =>
+          '<tr class="hover:bg-slate-50/50">' +
+          '<td class="py-2 px-3 font-medium text-slate-900">Palier ' + echapper(d.trajet) + '</td>' +
+          '<td class="py-2 px-3 font-semibold text-[#1e3a8a]">' + echapper(nomAsc(d.asc)) + '</td>' +
+          '<td class="py-2 px-3 font-mono font-bold text-slate-800">' + nb(d.total) + '</td>' +
+          '<td class="py-2 px-3 text-slate-600">' + nb(d.distance) + ' palier' + (d.distance > 1 ? "s" : "") + '</td>' +
+          '<td class="py-2 px-3 text-slate-600">' + plus(d.direction) + '</td>' +
+          '<td class="py-2 px-3 text-slate-600">' + plus(d.charge) + '</td>' +
+          '<td class="py-2 px-3 text-slate-600">' + plus(d.arrets) + '</td>' +
+          '</tr>')
+        .join("") || '<tr><td colspan="7" class="py-3 px-3 text-center text-slate-500">Aucune décision sur la période.</td></tr>';
+
+      graphique(appels, periode);
+
+      // Bouton de période actif
+      carte.querySelectorAll(".stats-periode").forEach(function (b) {
+        const on = b.dataset.periode === periode;
+        ["bg-[#1e3a8a]", "text-white", "font-semibold"].forEach(c => b.classList.toggle(c, on));
+        ["hover:bg-slate-100", "text-slate-600", "font-medium"].forEach(c => b.classList.toggle(c, !on));
+      });
+    }
+
+    carte.querySelectorAll(".stats-periode").forEach(b =>
+      b.addEventListener("click", () => afficher(b.dataset.periode)));
+
+    afficher("jour");
+  })();
+</script>

@@ -488,6 +488,7 @@ class UtilisateurController @Inject() (
                         utilisateurs,
                         simulations,
                         affectations,
+                        retenues,
                         roles
                       )
                     }
@@ -511,6 +512,7 @@ class UtilisateurController @Inject() (
                             utilisateurs,
                             simulations,
                             affectations,
+                            evaluations,
                             roles
                           ) =>
                         Ok(
@@ -533,6 +535,7 @@ class UtilisateurController @Inject() (
                             utilisateurs = utilisateurs,
                             simulations = simulations,
                             affectations = affectations,
+                            evaluations = evaluations,
                             roles = roles
                           )
                         )
