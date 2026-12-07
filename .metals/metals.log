@@ -15132,3 +15132,634 @@ WARNING: Unmatched cancel notification for request id 2292
 2026.11.30 23:26:06 INFO  Exiting server
 2026.12.01 11:15:12 INFO  Started: Metals version 1.6.9 in folders 'C:\Users\franc\Desktop\elevatormanager' for client Visual Studio Code 1.148.0.
 2026.12.01 11:15:12 INFO  Memory monitor started
+2026.12.01 11:15:27 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.01 11:15:28 INFO  Attempting to connect to the build server...
+2026.12.01 11:15:43 ERROR Timeout while sending showMessageRequest
+java.util.concurrent.TimeoutException: Future timed out after [15 seconds]
+	at scala.concurrent.Future$.timeoutError(Future.scala:581)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:258)
+	at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:271)
+	at scala.concurrent.Await$.$anonfun$result$1(package.scala:208)
+	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+	at scala.concurrent.Await$.result(package.scala:125)
+	at scala.meta.internal.metals.MetalsEnrichments$XtensionScalaFuture.$anonfun$withTimeout$1(MetalsEnrichments.scala:297)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:691)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.12.01 11:15:43 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)
+2026.12.01 11:15:43 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.$anonfun$connect$14(BspConnector.scala:161)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.$anonfun$connect$14(BspConnector.scala:161)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.12.01 11:15:43 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.12.01 11:16:22 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:27 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala
+2026.12.01 11:16:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:16:27 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1
+2026.12.01 11:16:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:16:28 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 2
+2026.12.01 11:16:28 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:16:29 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 10
+2026.12.01 11:16:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:16:29 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 13
+2026.12.01 11:16:28 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:28 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\InterventionController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:16:29 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 17
+2026.12.01 11:16:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\InterventionController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:28 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\EtageController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:16:29 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 24
+2026.12.01 11:16:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\EtageController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:16:29 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 30
+2026.12.01 11:16:28 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\BoostController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:16:29 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 31
+2026.12.01 11:16:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\BoostController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:30 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\BatimentController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:16:30 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 38
+2026.12.01 11:16:30 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\BatimentController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:30 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\BatimentController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:30 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\BatimentController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\InterventionController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AuthController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:16:32 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 47
+2026.12.01 11:16:32 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AuthController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AuthController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AuthController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:33 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AuthController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:33 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AscenseurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:33 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AscenseurController.scala. Using presentation compiler with project's scala-library version: 3.3.8Dec 01, 2026 11:16:33 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 56
+
+2026.12.01 11:16:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AscenseurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:16:36 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 63
+2026.12.01 11:16:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:36 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8Dec 01, 2026 11:16:36 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 65
+
+2026.12.01 11:16:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:43 ERROR Timeout waiting for 'build/initialize' response
+2026.12.01 11:16:43 WARN  Retrying connection to the build server sbt
+2026.12.01 11:16:43 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)
+2026.12.01 11:16:43 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.12.01 11:16:43 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.12.01 11:16:58 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:58 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\repositories\AppelRepository.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:16:58 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 86
+2026.12.01 11:16:58 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\repositories\AppelRepository.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:16:58 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\repositories\AppelRepository.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:16:58 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 89
+2026.12.01 11:16:58 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\repositories\AppelRepository.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:17:43 ERROR Timeout waiting for 'build/initialize' response
+2026.12.01 11:17:43 WARN  Retrying connection to the build server sbt
+2026.12.01 11:17:43 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)
+2026.12.01 11:17:43 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.12.01 11:17:43 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.12.01 11:18:43 ERROR Timeout waiting for 'build/initialize' response
+2026.12.01 11:18:43 WARN  Retrying connection to the build server sbt
+2026.12.01 11:18:43 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)
+2026.12.01 11:18:43 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.12.01 11:18:43 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.12.01 11:19:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\repositories\AppelRepository.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:19:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\repositories\AppelRepository.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:19:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:19:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:19:15 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 101
+2026.12.01 11:19:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:19:15 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 105
+2026.12.01 11:19:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:19:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:19:43 ERROR Timeout waiting for 'build/initialize' response
+2026.12.01 11:19:43 WARN  Retrying connection to the build server sbt
+2026.12.01 11:19:43 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)
+2026.12.01 11:19:43 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.12.01 11:19:43 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.12.01 11:20:43 ERROR Timeout waiting for 'build/initialize' response
+2026.12.01 11:20:43 WARN  Retrying connection to the build server sbt
+2026.12.01 11:20:43 INFO  Running BSP server List(C:\Program Files\Java\jdk-21.0.12.1/bin/java, -Xms100m, -Xmx100m, -classpath, C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar, -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat, xsbt.boot.Boot, -bsp)
+2026.12.01 11:20:43 ERROR Running process 'C:\Program Files\Java\jdk-21.0.12.1/bin/java -Xms100m -Xmx100m -classpath C:\Users\franc\AppData\Local\Coursier\cache\arc\https\github.com\sbt\sbt\releases\download\v2.0.12\sbt-2.0.12.zip\sbt\bin\sbt-launch.jar -Dsbt.script=C:\Users\franc\AppData\Local\Coursier\data\bin\sbt.bat xsbt.boot.Boot -bsp' failed
+java.io.IOException: Cannot run program "C:\Program Files\Java\jdk-21.0.12.1/bin/java" (in directory "C:\Users\franc\Desktop\elevatormanager"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:506)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:159)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.12.01 11:20:43 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at C:\Users\franc\Desktop\elevatormanager\.metals\bsp.trace.json or C:\Users\franc\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.12.01 11:21:43 ERROR Timeout waiting for 'build/initialize' response
+2026.12.01 11:21:43 ERROR Failed to connect with build server, no functionality will work.
+java.util.concurrent.TimeoutException
+	at java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1960)
+	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2095)
+	at scala.meta.internal.metals.BuildServerConnection$.initialize(BuildServerConnection.scala:806)
+	at scala.meta.internal.metals.BuildServerConnection$.$anonfun$fromSockets$1(BuildServerConnection.scala:658)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.lang.Thread.run(Thread.java:1583)
+
+2026.12.01 11:21:44 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala
+2026.12.01 11:21:44 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala
+2026.12.01 11:21:44 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:44 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\BatimentController.scala
+2026.12.01 11:21:44 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:44 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\BoostController.scala
+2026.12.01 11:21:44 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\AscenseurController.scala
+2026.12.01 11:21:44 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala
+2026.12.01 11:21:44 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\repositories\AppelRepository.scala
+2026.12.01 11:21:44 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\EtageController.scala
+2026.12.01 11:21:44 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\AuthController.scala
+2026.12.01 11:21:44 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala
+2026.12.01 11:21:44 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\InterventionController.scala
+2026.12.01 11:21:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\etageSelect.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\repositories\AppelRepository.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AppelController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:54 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\BatimentController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:54 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AscenseurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:55 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\InterventionController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:55 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\BoostController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:55 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\EtageController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\AuthController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\PanneController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:56 INFO  time: code lens generation in 12s
+2026.12.01 11:21:56 INFO  time: code lens generation in 12s
+2026.12.01 11:21:56 INFO  time: code lens generation in 12s
+2026.12.01 11:21:56 INFO  time: code lens generation in 12s
+2026.12.01 11:21:56 INFO  time: code lens generation in 12s
+2026.12.01 11:21:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:21:56 INFO  time: code lens generation in 12s
+2026.12.01 11:21:56 INFO  time: code lens generation in 13s
+2026.12.01 11:21:56 INFO  time: code lens generation in 13s
+2026.12.01 11:21:56 INFO  time: code lens generation in 13s
+2026.12.01 11:21:56 INFO  time: code lens generation in 12s
+2026.12.01 11:21:56 INFO  time: code lens generation in 12s
+2026.12.01 11:22:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:22:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:22:54 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:22:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:23:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:23:08 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:23:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:23:55 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:23:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:23:56 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:23:58 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:23:59 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:24:04 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:24:05 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:24:05 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:24:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:24:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:24:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:24:41 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:27:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:27:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:27:48 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:31:20 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:31:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:31:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\NotificationController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:31:36 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\admin\statistiquesAdmin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:31:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\admin\statistiquesAdmin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:31:50 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\admin\statistiquesAdmin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:31:50 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\admin\statistiquesAdmin.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)
+2026.12.01 11:31:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\components\dashbord\admin\statistiquesAdmin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:33:30 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:33:30 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala
+Dec 01, 2026 11:33:30 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 244
+2026.12.01 11:33:30 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:33:30 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:33:30 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:33:39 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:24 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:38 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:38 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:38 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:34:41 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 364
+2026.12.01 11:34:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:41 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:34:43 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 382
+2026.12.01 11:34:43 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:43 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:42 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:43 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:43 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:44 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:44 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:44 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:44 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:49 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:49 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:49 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:49 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:34:51 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 415
+2026.12.01 11:34:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:54 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:53 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:34:55 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:12 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:35:14 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 461
+2026.12.01 11:35:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:35:16 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 471
+2026.12.01 11:35:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:16 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:35:17 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 472
+2026.12.01 11:35:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:35:19 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 491
+2026.12.01 11:35:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:20 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:20 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:20 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:20 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:20 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:20 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:21 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:31 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:32 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:32 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:32 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:32 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:33 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:33 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:33 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:33 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:35 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:37 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:37 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:37 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:37 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:37 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:40 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala
+2026.12.01 11:35:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:40 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:41 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:35:52 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:06 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:06 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:06 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:06 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:11 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:14 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)
+2026.12.01 11:36:14 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:19 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:32 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:32 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:33 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:34 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:36 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:36 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:37 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:37 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:38 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:38 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:38 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)
+2026.12.01 11:36:39 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:41 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:41 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:41 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:41 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)
+2026.12.01 11:36:51 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:36:51 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)
+2026.12.01 11:37:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:37:27 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:37:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:37:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:37:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:37:29 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:37:29 INFO  scalafmt: excluded C:\Users\franc\Desktop\elevatormanager\app\views\dashbord\admin.scala.html (to format this file, update `project.excludeFilters` in .scalafmt.conf)
+2026.12.01 11:38:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:10 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala
+2026.12.01 11:38:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:10 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:09 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:15 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:17 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:38:18 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 720
+2026.12.01 11:38:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:18 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:24 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:24 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:38:25 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala
+2026.12.01 11:38:25 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:38:48 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 803
+2026.12.01 11:38:57 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:48:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:48:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\controllers\UtilisateurController.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:48:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\MouvementService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:48:23 WARN  no build target for: C:\Users\franc\Desktop\elevatormanager\app\services\MouvementService.scala
+2026.12.01 11:48:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\MouvementService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 01, 2026 11:48:23 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 834
+2026.12.01 11:48:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\MouvementService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:48:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\MouvementService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:48:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\MouvementService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:48:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\MouvementService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:48:23 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\MouvementService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:48:26 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\MouvementService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:49:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\MouvementService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:49:13 INFO  no build target found for C:\Users\franc\Desktop\elevatormanager\app\services\MouvementService.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.01 11:49:24 INFO  Shutting down server
+2026.12.01 11:49:24 INFO  Memory monitor stopped
+2026.12.01 11:49:24 INFO  shutting down Metals
+2026.12.01 11:49:24 INFO  Exiting server
