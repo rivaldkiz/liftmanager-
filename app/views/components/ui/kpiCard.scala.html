@@ -1,0 +1,24 @@
+@*
+ * Carte KPI réutilisable
+ * @param titre          libellé en haut à gauche
+ * @param valeur         chiffre affiché
+ * @param icone          nom de l'icône Material Symbols
+ * @param sousTitre      texte sous le chiffre
+ * @param couleurValeur  classe de couleur du chiffre
+ * @param couleurIcone   classe de couleur de l'icône
+ *@
+@(titre: String,
+  valeur: Int,
+  icone: String,
+  sousTitre: String,
+  couleurValeur: String = "text-on-surface",
+  couleurIcone: String = "text-outline")
+
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+  <div class="flex items-center justify-between mb-space-xs">
+    <span class="font-label-md text-label-md text-on-surface-variant font-medium">@titre</span>
+    <span class="material-symbols-outlined @couleurIcone text-[20px]">@icone</span>
+  </div>
+  <div class="font-headline-lg text-headline-lg @couleurValeur font-bold tracking-tight">@valeur</div>
+  <span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs block">@sousTitre</span>
+</div>

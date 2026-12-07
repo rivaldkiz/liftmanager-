@@ -1,3 +1,131 @@
-@(user: Utilisateur)(implicit request: RequestHeader)
+@(user: models.Utilisateur,
+  batiments: Seq[models.Batiment],
+  idBatiment: Option[Long],
+  etages: Seq[models.Etage],
+  tousEtages: Seq[models.Etage],
+  ascenseurs: Seq[models.Ascenseur],
+  desservis: Map[Long, Seq[Long]],
+  appels: Seq[models.Appel],
+  appelsBatiment: Seq[models.Appel],
+  pannes: Seq[models.Panne],
+  pannesBatiment: Seq[models.Panne],
+  interventions: Seq[models.Intervention],
+  historiques: Seq[models.Historique],
+  notifications: Seq[models.Notification],
+  notifsNonLues: Long,
+  utilisateurs: Seq[models.Utilisateur],
+  simulations: Seq[models.Simulation],
+  affectations: Map[Long, Long],
+  evaluations: Seq[models.EvaluationRepartition],
+  roles: Map[Long, String])(implicit request: RequestHeader)
 
+
+<div class=" pt-16 ">
+@main("dashboard/resident/"+user.nom){
+
+   <div class="max-w-[1100px] w-full mx-auto px-6 py-8">
+
+        
+    
+   
+    @components.dashbord.layout.header(utilisateur = user, "Administrateur", notifsNonLues, "dashboard/admin")
+
+   
+
+    <div class="mb-8 flex flex-col gap-2">
+
+     @components.feedback.flash()
+            @* cree une erreur car il n y a pas les appel de l utlisateur*@
+
+    @components.dashbord.admin.batimentAdmin(
+    batiments,
+    idBatiment,
+    routes.UtilisateurController.admin,
+    routes.BatimentController.save,
+    id => routes.BatimentController.update(id)
+    )
+
+    @components.dashbord.admin.syntheseAdmin(ascenseurs, appelsBatiment, interventions)
+
+
+    @components.dashbord.admin.boostAdmin(
+    simulations,
+    appels,
+    ascenseurs,
+    affectations,
+    idBatiment,
+    routes.BoostController.activer,
+    id => routes.BoostController.desactiver(id)
+    )
+
+    @components.dashbord.admin.ascenseursAdmin(
+    ascenseurs,
+    etages,
+    idBatiment,
+    batiments.find(_.idBatiment == idBatiment).map(_.nom).getOrElse(""),
+    desservis,
+    routes.AscenseurController.save,
+    id => routes.AscenseurController.update(id),
+    id => routes.AscenseurController.basculer(id)
+    )
+
+    @components.dashbord.admin.statistiquesAdmin(
+    appelsBatiment,
+    ascenseurs,
+    pannesBatiment,
+    evaluations,
+    etages
+    )
+
+    @components.dashbord.admin.appelsHistoriqueAdmin(
+    appelsBatiment,
+    historiques,
+    etages,
+    ascenseurs,
+    utilisateurs,
+    affectations
+    )
+
+    @components.dashbord.admin.utilisateursAdmin(
+    utilisateurs,
+    roles,
+    user.idUser.get,
+    idBatiment,
+    id => routes.UtilisateurController.modifier(id),
+    id => routes.UtilisateurController.changerStatut(id)
+    )
+
+    @components.dashbord.admin.batimentsEtagesAdmin(
+    batiments,
+    tousEtages,
+    idBatiment,
+    id => routes.BatimentController.update(id),
+    id => routes.BatimentController.basculer(id),
+    routes.EtageController.save,
+    id => routes.EtageController.update(id)
+    )
+
+    @components.dashbord.admin.pannesAdmin(pannesBatiment, interventions, ascenseurs, utilisateurs)
+
+
+    @components.dashbord.notifications(
+        notifications,
+        routes.NotificationController.toutLire,
+        id => routes.NotificationController.lire(id)
+        )
+    
+    
+
+    </div>
+
+
+</div>
+    @components.dashbord.layout.footer(Seq(
+    "Assistance technique" -> "/assistance",
+    "Mentions légales"     -> "/mentions-legales"
+    ))
+
+
+}
+</div>
 

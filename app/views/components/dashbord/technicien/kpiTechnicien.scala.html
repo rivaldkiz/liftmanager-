@@ -1,0 +1,23 @@
+@*
+ * Rangée de 4 KPI du tableau de bord technicien
+ * @param pannes        pannes des ascenseurs du bâtiment actif
+ * @param interventions interventions du technicien
+ *@
+@(pannes: Seq[models.Panne],
+  interventions: Seq[models.Intervention])
+
+@import models.Enums
+
+@nbSignalees  = @{ pannes.count(_.statut == Enums.StatutPanne.Signalee) }
+@nbPlanifiees = @{ interventions.count(_.statut == Enums.StatutIntervention.Planifiee) }
+@nbEnCours    = @{ interventions.count(_.statut == Enums.StatutIntervention.EnCours) }
+@nbTerminees  = @{ interventions.count(_.statut == Enums.StatutIntervention.Terminee) }
+
+<section>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-space-md">
+    @components.ui.kpiCard("Pannes signalées", nbSignalees, "warning", "Nécessitent un suivi", "text-error", "text-error")
+    @components.ui.kpiCard("Planifiées", nbPlanifiees, "schedule", "Prise en charge à venir", "text-primary", "text-outline")
+    @components.ui.kpiCard("En cours", nbEnCours, "engineering", "Intervention active", "text-secondary", "text-secondary")
+    @components.ui.kpiCard("Terminées", nbTerminees, "task_alt", "Clôturées récemment", "text-on-surface", "text-tertiary-container")
+  </div>
+</section>

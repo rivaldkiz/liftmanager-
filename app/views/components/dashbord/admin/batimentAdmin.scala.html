@@ -1,0 +1,209 @@
+@*
+ * Carte « Bâtiment actif » de l'administrateur
+ * @param batiments  tous les bâtiments
+ * @param idBatiment bâtiment actif
+ * @param urlPage    page à recharger au changement de bâtiment (GET, ajoute ?idBatiment=…)
+ * @param creer      route POST de création d'un bâtiment
+ * @param modifier   route POST de modification d'un bâtiment (idBatiment)
+ *@
+@(batiments: Seq[models.Batiment],
+  idBatiment: Option[Long],
+  urlPage: Call,
+  creer: Call,
+  modifier: Long => Call)(implicit request: RequestHeader)
+
+@import helper._
+
+@actif = @{ batiments.find(_.idBatiment == idBatiment) }
+
+@* ---------- Modal réutilisé pour la création et la modification ---------- *@
+@modal(modalId: String, titre: String, action: Call, b: Option[models.Batiment], bouton: String) = {
+  <div class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" id="@modalId"
+       role="dialog" aria-modal="true" aria-labelledby="@{modalId}-titre">
+    <div class="fixed inset-0 bg-on-surface/40 backdrop-blur-xs" data-close-modal></div>
+
+    <div class="relative bg-white rounded-lg shadow-xl max-w-md w-full p-6 z-10">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-[16px] text-on-surface" id="@{modalId}-titre">@titre</h3>
+        <button type="button" data-close-modal aria-label="Fermer"
+                class="text-slate-500 hover:text-on-surface rounded p-1 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form method="POST" action="@action" class="flex flex-col gap-4">
+        @CSRF.formField
+        <input type="hidden" name="idBatimentActif" value="@idBatiment.getOrElse("")">
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-on-surface" for="@{modalId}-nom">Nom</label>
+          <input id="@{modalId}-nom" name="nom" type="text" required maxlength="100"
+                 value="@b.map(_.nom).getOrElse("")"
+                 class="h-9 px-3 rounded border border-slate-200 text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-on-surface" for="@{modalId}-adresse">Adresse</label>
+          <input id="@{modalId}-adresse" name="adresse" type="text" maxlength="255"
+                 value="@b.flatMap(_.adresse).getOrElse("")"
+                 class="h-9 px-3 rounded border border-slate-200 text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-on-surface" for="@{modalId}-description">Description</label>
+          <textarea id="@{modalId}-description" name="description" rows="3" maxlength="500"
+                    class="px-3 py-2 rounded border border-slate-200 text-sm resize-none focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">@b.flatMap(_.description).getOrElse("")</textarea>
+        </div>
+
+        @* Statut : uniquement en modification *@
+        @b.map { bat =>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-sm font-semibold text-on-surface" for="@{modalId}-statut">Statut</label>
+            <select id="@{modalId}-statut" name="statut"
+                    class="h-9 px-3 rounded border border-slate-200 bg-white text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+              <option value="ACTIF"   @if(bat.statut == "ACTIF")  { selected }>Actif</option>
+              <option value="INACTIF" @if(bat.statut == "INACTIF"){ selected }>Inactif</option>
+            </select>
+          </div>
+        }
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" data-close-modal
+                  class="h-9 px-4 rounded border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+            Annuler
+          </button>
+          <button type="submit"
+                  class="h-9 px-4 rounded bg-[#1e3a8a] text-white text-sm font-semibold hover:opacity-90 transition-opacity">
+            @bouton
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+@* ---------- Carte ---------- *@
+<div class="w-full bg-white rounded-lg border border-slate-200/90 shadow-sm" data-accordion id="batiment-admin">
+  <button type="button" aria-expanded="true" aria-controls="batiment-admin-body" data-accordion-trigger
+          class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50/50 transition-colors cursor-pointer select-none">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[#1e3a8a] text-[20px]">apartment</span>
+      <span class="font-bold text-[15px] text-on-surface">Bâtiment actif</span>
+    </div>
+    <span class="material-symbols-outlined text-outline text-[20px] transition-transform duration-200" data-accordion-icon>keyboard_arrow_up</span>
+  </button>
+
+  <div id="batiment-admin-body" data-accordion-body
+       class="px-5 pb-5 pt-1 border-t border-slate-100 flex flex-col gap-3">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+
+      @* Sélecteur : recharge la page avec ?idBatiment=… *@
+      <form method="GET" action="@urlPage.url" id="batiment-admin-form"
+            class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <label class="text-sm font-semibold text-on-surface whitespace-nowrap" for="batiment-select">Bâtiment sélectionné :</label>
+        <div class="relative w-full sm:min-w-[280px] sm:w-auto">
+          <select id="batiment-select" name="idBatiment" @if(batiments.isEmpty) { disabled }
+                  class="w-full h-9 pl-3 pr-8 rounded border border-slate-200 bg-white font-bold text-sm text-on-surface focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a] cursor-pointer shadow-sm">
+            @if(batiments.isEmpty) {
+              <option value="">Aucun bâtiment</option>
+            } else {
+              @for(b <- batiments; id <- b.idBatiment) {
+                <option value="@id" @if(idBatiment.contains(id)) { selected }>
+                  @b.nom@if(b.statut != "ACTIF") { (inactif) }
+                </option>
+              }
+            }
+          </select>
+        </div>
+        @actif.flatMap(_.adresse).map { adresse =>
+          <div class="flex items-center gap-1.5 text-xs text-slate-500">
+            <span class="material-symbols-outlined text-[15px]">location_on</span>
+            <span>@adresse</span>
+          </div>
+        }
+        <noscript>
+          <button type="submit" class="h-8 px-3 rounded border border-slate-300 text-xs font-semibold">Afficher</button>
+        </noscript>
+      </form>
+
+      <div class="flex items-center gap-2">
+        <button type="button" data-open-modal="modal-batiment-creer"
+                class="h-8 px-3 rounded border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition-colors">
+          Ajouter un bâtiment
+        </button>
+        @if(actif.isDefined) {
+          <button type="button" data-open-modal="modal-batiment-modifier"
+                  class="h-8 px-3 rounded border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition-colors">
+            Modifier
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="text-[12px] text-slate-500 flex items-center gap-1.5 pt-1">
+      <span class="material-symbols-outlined text-[14px]">info</span>
+      <span>Les informations affichées concernent le bâtiment choisi.</span>
+    </div>
+  </div>
+</div>
+
+@* Modals *@
+@modal("modal-batiment-creer", "Ajouter un bâtiment", creer, None, "Créer")
+@actif.map { b =>
+  @modal("modal-batiment-modifier", s"Modifier « ${b.nom} »", modifier(b.idBatiment.get), Some(b), "Enregistrer")
+}
+
+<script>
+  (function () {
+    // ----- Accordéon -----
+    const carte   = document.getElementById("batiment-admin");
+    const bouton  = carte.querySelector("[data-accordion-trigger]");
+    const corps   = carte.querySelector("[data-accordion-body]");
+    const icone   = carte.querySelector("[data-accordion-icon]");
+
+    bouton.addEventListener("click", function () {
+      const ouvert = bouton.getAttribute("aria-expanded") === "true";
+      bouton.setAttribute("aria-expanded", String(!ouvert));
+      corps.classList.toggle("hidden", ouvert);
+      icone.style.transform = ouvert ? "rotate(180deg)" : "";
+    });
+
+    // ----- Changement de bâtiment : rechargement -----
+    const select = document.getElementById("batiment-select");
+    if (select) {
+      select.addEventListener("change", function () {
+        document.getElementById("batiment-admin-form").submit();
+      });
+    }
+
+    // ----- Modals -----
+    function ouvrir(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove("hidden");
+      const champ = m.querySelector("input[type=text], textarea");
+      if (champ) champ.focus();
+    }
+    function fermer(m) { m.classList.add("hidden"); }
+
+    document.querySelectorAll("[data-open-modal^='modal-batiment']").forEach(function (b) {
+      b.addEventListener("click", function () { ouvrir(b.dataset.openModal); });
+    });
+
+    ["modal-batiment-creer", "modal-batiment-modifier"].forEach(function (id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.querySelectorAll("[data-close-modal]").forEach(function (el) {
+        el.addEventListener("click", function () { fermer(m); });
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      ["modal-batiment-creer", "modal-batiment-modifier"].forEach(function (id) {
+        const m = document.getElementById(id);
+        if (m) fermer(m);
+      });
+    });
+  })();
+</script>

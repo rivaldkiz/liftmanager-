@@ -1,0 +1,115 @@
+@*
+ * Carte « Synthèse opérationnelle » du bâtiment actif
+ * @param ascenseurs     ascenseurs du bâtiment actif
+ * @param appelsBatiment appels du bâtiment actif
+ * @param interventions  interventions liées aux pannes du bâtiment actif
+ *@
+@(ascenseurs: Seq[models.Ascenseur],
+  appelsBatiment: Seq[models.Appel],
+  interventions: Seq[models.Intervention])
+
+@nbAscenseurs   = @{ ascenseurs.size }
+@nbPanne        = @{ ascenseurs.count(_.etat == "PANNE") }
+@nbMaintenance  = @{ ascenseurs.count(_.etat == "MAINTENANCE") }
+@nbDisponibles  = @{ nbAscenseurs - nbPanne - nbMaintenance }
+@nbAttente      = @{ appelsBatiment.count(_.statut == "EN_ATTENTE") }
+@nbInterv       = @{ interventions.count(_.statut == "EN_COURS") }
+
+@* Singulier / pluriel *@
+@pluriel(n: Int, un: String, plusieurs: String) = @{ if (n > 1) plusieurs else un }
+
+<div class="w-full bg-white rounded-lg border border-slate-200/90 shadow-sm" data-accordion id="synthese-admin">
+  <button type="button" aria-expanded="true" aria-controls="synthese-admin-body" data-accordion-trigger
+          class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50/50 transition-colors cursor-pointer select-none">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[#1e3a8a] text-[20px]">dashboard</span>
+      <span class="font-bold text-[15px] text-on-surface">Synthèse opérationnelle</span>
+    </div>
+    <span class="material-symbols-outlined text-outline text-[20px] transition-transform duration-200" data-accordion-icon>keyboard_arrow_up</span>
+  </button>
+
+  <div id="synthese-admin-body" data-accordion-body class="px-5 pb-5 pt-1 border-t border-slate-100">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 pt-2">
+
+      <!-- Ascenseurs -->
+      <div class="p-3.5 rounded border border-slate-200 bg-slate-50/40 flex flex-col justify-between">
+        <span class="text-xs font-medium text-slate-600">Ascenseurs</span>
+        <div class="mt-2 flex items-baseline gap-1.5">
+          <span class="text-2xl font-bold text-slate-900 tracking-tight">@nbAscenseurs</span>
+          <span class="text-xs text-slate-500 font-normal">@pluriel(nbAscenseurs, "unité", "unités")</span>
+        </div>
+      </div>
+
+      <!-- Disponibles -->
+      <div class="p-3.5 rounded border border-emerald-200 bg-emerald-50/30 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-emerald-900">Disponibles</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-1.5">
+          <span class="text-2xl font-bold text-emerald-800 tracking-tight">@nbDisponibles</span>
+          <span class="text-xs text-emerald-700 font-normal">en service</span>
+        </div>
+      </div>
+
+      <!-- En panne : rouge et « Critique » seulement s'il y en a -->
+      @if(nbPanne > 0) {
+        <div class="p-3.5 rounded border border-red-200 bg-red-50/40 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-red-700">En panne</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-700">Critique</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span class="text-2xl font-bold text-red-600 tracking-tight">@nbPanne</span>
+            <span class="text-xs text-red-700 font-normal">hors service</span>
+          </div>
+        </div>
+      } else {
+        <div class="p-3.5 rounded border border-slate-200 bg-slate-50/40 flex flex-col justify-between">
+          <span class="text-xs font-medium text-slate-600">En panne</span>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span class="text-2xl font-bold text-slate-900 tracking-tight">0</span>
+            <span class="text-xs text-slate-500 font-normal">aucune</span>
+          </div>
+        </div>
+      }
+
+      <!-- Appels en attente -->
+      <div class="p-3.5 rounded border border-slate-200 bg-slate-50/40 flex flex-col justify-between">
+        <span class="text-xs font-medium text-slate-600">Appels en attente</span>
+        <div class="mt-2 flex items-baseline gap-1.5">
+          <span class="text-2xl font-bold text-slate-900 tracking-tight">@nbAttente</span>
+          <span class="text-xs text-slate-500 font-normal">file active</span>
+        </div>
+      </div>
+
+      <!-- Interventions en cours -->
+      <div class="p-3.5 rounded border border-slate-200 bg-slate-50/40 flex flex-col justify-between col-span-2 md:col-span-1">
+        <span class="text-xs font-medium text-slate-600">Interventions en cours</span>
+        <div class="mt-2 flex items-baseline gap-1.5">
+          <span class="text-2xl font-bold text-[#1e3a8a] tracking-tight">@nbInterv</span>
+          <span class="text-xs text-slate-500 font-normal">
+            @if(nbMaintenance > 0) { @nbMaintenance en maintenance } else { technicien sur site }
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // Accordéon : uniquement pour cette carte
+    const carte  = document.getElementById("synthese-admin");
+    const bouton = carte.querySelector("[data-accordion-trigger]");
+    const corps  = carte.querySelector("[data-accordion-body]");
+    const icone  = carte.querySelector("[data-accordion-icon]");
+
+    bouton.addEventListener("click", function () {
+      const ouvert = bouton.getAttribute("aria-expanded") === "true";
+      bouton.setAttribute("aria-expanded", String(!ouvert));
+      corps.classList.toggle("hidden", ouvert);
+      icone.style.transform = ouvert ? "rotate(180deg)" : "";
+    });
+  })();
+</script>

@@ -1,0 +1,168 @@
+@*
+ * Tableau « Pannes signalées » du technicien
+ * @param pannes        pannes à afficher
+ * @param ascenseurs    ascenseurs (nom + bâtiment de la panne)
+ * @param batiments     bâtiments (nom affiché sous l'ascenseur)
+ * @param interventions interventions (pour savoir si la panne est prise en charge)
+ *
+ * Ancres attendues dans la page :
+ *  - #form-intervention       : section du formulaire de création
+ *  - #intervention-panne      : select name="idPanne" de ce formulaire
+ *  - #intervention-<id>       : ligne d'une intervention dans la liste
+ *@
+@(pannes: Seq[models.Panne],
+  ascenseurs: Seq[models.Ascenseur],
+  batiments: Seq[models.Batiment],
+  interventions: Seq[models.Intervention])
+
+@import java.time.LocalDateTime
+@import java.time.format.DateTimeFormatter
+
+@ascenseur(id: Long) = @{ ascenseurs.find(_.idAscenseur.contains(id)) }
+
+@nomBatiment(id: Long) = @{
+  batiments.find(_.idBatiment.contains(id)).map(_.nom).getOrElse("")
+}
+
+@* Intervention la plus récente liée à la panne *@
+@intervention(p: models.Panne) = @{
+  interventions
+    .filter(i => p.idPanne.contains(i.idPanne))
+    .sortBy(_.dateDebut)(Ordering[LocalDateTime].reverse)
+    .headOption
+}
+
+@categorie(c: String) = @{
+  c match {
+    case "ELECTRIQUE"   => "Électrique"
+    case "MECANIQUE"    => "Mécanique"
+    case "ELECTRONIQUE" => "Électronique"
+    case "AUTRE"        => "Autre"
+    case autre          => autre
+  }
+}
+
+@statutPanne(s: String) = @{
+  s match {
+    case "SIGNALEE" => ("Signalée", "bg-error-container text-on-error-container")
+    case "EN_COURS" => ("En cours", "bg-secondary-fixed text-on-secondary-fixed")
+    case "RESOLUE"  => ("Résolue",  "bg-tertiary-fixed text-on-tertiary-fixed")
+    case "ANNULEE"  => ("Annulée",  "bg-surface-container text-on-surface-variant")
+    case autre      => (autre,      "bg-surface-container text-on-surface-variant")
+  }
+}
+
+@statutIntervention(s: String) = @{
+  s match {
+    case "PLANIFIEE" => ("Planifiée", "bg-primary-fixed text-on-primary-fixed")
+    case "EN_COURS"  => ("En cours",  "bg-secondary-fixed text-on-secondary-fixed")
+    case "TERMINEE"  => ("Terminée",  "bg-tertiary-fixed text-on-tertiary-fixed")
+    case "ANNULEE"   => ("Annulée",   "bg-surface-container text-on-surface-variant")
+    case autre       => (autre,       "bg-surface-container text-on-surface-variant")
+  }
+}
+
+@liste = @{ pannes.sortBy(_.datePanne)(Ordering[LocalDateTime].reverse) }
+
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md sm:p-space-lg">
+  <div class="mb-space-md">
+    <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Pannes signalées</h2>
+    <p class="font-body-sm text-body-sm text-on-surface-variant">Alertes transmises par les usagers ou générées par les télé-détecteurs</p>
+  </div>
+
+  @if(liste.isEmpty) {
+    <div class="py-space-xl text-center">
+      <p class="font-body-md text-body-md text-on-surface-variant">Aucune panne signalée.</p>
+    </div>
+  } else {
+    <div class="overflow-x-auto -mx-space-md sm:mx-0">
+      <table class="w-full text-left font-body-md text-body-md border-collapse">
+        <thead>
+          <tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+            <th class="py-space-sm px-space-md rounded-l-lg font-medium" scope="col">Ascenseur</th>
+            <th class="py-space-sm px-space-md font-medium" scope="col">Catégorie</th>
+            <th class="py-space-sm px-space-md font-medium" scope="col">Description</th>
+            <th class="py-space-sm px-space-md font-medium" scope="col">Signalée le</th>
+            <th class="py-space-sm px-space-md font-medium" scope="col">Statut</th>
+            <th class="py-space-sm px-space-md font-medium" scope="col">Intervention</th>
+            <th class="py-space-sm px-space-md text-right rounded-r-lg font-medium" scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-surface-container">
+          @for(p <- liste; idPanne <- p.idPanne) {
+            <tr class="hover:bg-surface-container-low/50 transition-colors">
+
+              <td class="py-space-md px-space-md font-semibold text-on-surface whitespace-nowrap">
+                @ascenseur(p.idAscenseur).map(_.nom).getOrElse("Ascenseur inconnu")
+                <span class="block text-on-surface-variant font-body-sm text-body-sm font-normal">
+                  @ascenseur(p.idAscenseur).map(a => nomBatiment(a.idBatiment)).getOrElse("")
+                </span>
+              </td>
+
+              <td class="py-space-md px-space-md">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant">
+                  @categorie(p.categorie)
+                </span>
+              </td>
+
+              <td class="py-space-md px-space-md text-on-surface max-w-xs font-body-sm text-body-sm">
+                @p.description.getOrElse("—")
+              </td>
+
+              <td class="py-space-md px-space-md text-on-surface-variant font-body-sm text-body-sm whitespace-nowrap">
+                @p.datePanne.format(DateTimeFormatter.ofPattern("dd/MM HH:mm"))
+              </td>
+
+              <td class="py-space-md px-space-md">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold @statutPanne(p.statut)._2">
+                  @statutPanne(p.statut)._1
+                </span>
+              </td>
+
+              @intervention(p) match {
+                case None => {
+                  <td class="py-space-md px-space-md">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant">Aucune</span>
+                  </td>
+                  <td class="py-space-md px-space-md text-right whitespace-nowrap">
+                    <a href="#form-intervention" data-panne="@idPanne"
+                       class="h-9 px-space-md rounded-lg font-label-sm text-label-sm font-semibold border border-primary text-primary hover:bg-primary-fixed/30 transition-colors inline-flex items-center gap-1">
+                      Créer une intervention
+                    </a>
+                  </td>
+                }
+                case Some(i) => {
+                  <td class="py-space-md px-space-md">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-semibold @statutIntervention(i.statut)._2">
+                      @statutIntervention(i.statut)._1
+                    </span>
+                  </td>
+                  <td class="py-space-md px-space-md text-right whitespace-nowrap">
+                    @i.idIntervention.map { idI =>
+                      <a href="#intervention-@idI"
+                         class="h-9 px-space-md rounded-lg font-label-sm text-label-sm font-medium bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors inline-flex items-center gap-1">
+                        Voir l'intervention
+                      </a>
+                    }
+                  </td>
+                }
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
+
+<script>
+  (function () {
+    // « Créer une intervention » : présélectionne la panne dans le formulaire du bas
+    document.querySelectorAll("a[data-panne]").forEach(function (lien) {
+      lien.addEventListener("click", function () {
+        const select = document.getElementById("intervention-panne");
+        if (select) select.value = lien.dataset.panne;
+      });
+    });
+  })();
+</script>

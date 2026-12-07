@@ -5,9 +5,7 @@
 )(implicit request: RequestHeader)
 
 @main("login"){
-   <main class="w-full min-h-screen bg-background">
-    <div class="flex flex-col w-full">
-      <div class="flex flex-col lg:flex-row w-full min-h-screen">
+      <div class="flex flex-col lg:flex-row w-full min-h-screen ">
 
         @components.ui.authPanel(
           brandName    = "LiftManager",
@@ -40,7 +38,7 @@
           )
 
             <!-- Form -->
-            @components.forms.simpleForm(routes.AuthController.login) {
+            @components.forms.simpleForm(routes.AuthController.login, title = "se connecter") {
             
 
                <!-- Field: Email -->
@@ -85,7 +83,6 @@
 
         </div>
       </div>
-    </div>
-  </main>
+
 
 }

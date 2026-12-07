@@ -1,0 +1,20 @@
+@*
+ * Pied de page
+ * @param liens paires (texte, url) affichées à droite
+ *@
+@(liens: Seq[(String, String)] = Seq(
+    "Assistance technique" -> "#",
+    "Mentions légales"     -> "#"
+  ))
+
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant py-space-lg">
+  <div class="max-w-[1100px] mx-auto px-gutter flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-body-sm text-body-sm">
+    <span>© @java.time.Year.now() LiftManager - Télé-opération &amp; Résidence connectée.</span>
+
+    <div class="flex items-center gap-space-lg">
+      @for((texte, url) <- liens) {
+        <a class="hover:text-on-surface transition-colors" href="@url">@texte</a>
+      }
+    </div>
+  </div>
+</footer>

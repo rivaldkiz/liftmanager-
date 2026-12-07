@@ -5,8 +5,9 @@ import play.api._
 import play.api.mvc.Flash
 import play.api.mvc._
 import scala.concurrent.{ExecutionContext, Future}
-import services.AuthService
+import services.{AuthService, HistoriqueService}
 import scala.concurrent.ExecutionContext
+import models.Enums
 
 // import services.AuthService
 
@@ -17,7 +18,8 @@ import scala.concurrent.ExecutionContext
 @Singleton
 class AuthController @Inject() (
     val controllerComponents: ControllerComponents,
-    authService: AuthService
+    authService: AuthService,
+    historiqueservice: HistoriqueService
 )(implicit ec: ExecutionContext)
     extends BaseController {
 
@@ -81,15 +83,31 @@ class AuthController @Inject() (
 
     } else {
 
-      authService.inscrire(nom, email, motDePasse, Option(telephone)).map {
+      authService.inscrire(nom, email, motDePasse, Option(telephone)).flatMap {
 
-        case Right(_) =>
-          Redirect("/login")
-            .flashing("success" -> "Inscription réussie.")
+        case Right(idUser) =>
+
+          historiqueservice
+            .enregistrer(
+              idUser,
+              Enums.TypeAction.Inscription,
+              Some("Inscription d'un nouvel utilisateur")
+            )
+            .map { _ =>
+              Redirect("/login")
+                .flashing("success" -> "Inscription réussie.")
+
+            }
+            .recover { case _ =>
+              Redirect("/login")
+                .flashing("success" -> "Inscription réussie.")
+            }
 
         case Left(erreur) =>
-          Redirect("/register")
-            .flashing("error" -> erreur)
+          Future.successful(
+            Redirect("/register")
+              .flashing("error" -> erreur)
+          )
       }
     }
   }
@@ -164,9 +182,41 @@ class AuthController @Inject() (
   }
 
 // deconnexion
-  def logout = Action {
-    Redirect("/login").withNewSession
-      .flashing("success" -> "Vous avez été déconnecté avec succès.")
+  def logout = Action.async { implicit request =>
+    request.session.get("userId").flatMap(_.toLongOption) match {
+
+      case Some(idUser) =>
+
+        historiqueservice
+          .enregistrer(
+            idUser,
+            Enums.TypeAction.Deconnexion,
+            Some("Déconnexion de l'utilisateur")
+          )
+          .map { _ =>
+            Redirect("/login").withNewSession
+              .flashing(
+                "success" -> "Vous avez été déconnecté avec succès."
+              )
+
+          }
+          .recover { case _ =>
+            // Même si l'enregistrement échoue,
+            // l'utilisateur doit pouvoir se déconnecter.
+            Redirect("/login").withNewSession
+              .flashing(
+                "success" -> "Vous avez été déconnecté avec succès."
+              )
+          }
+
+      case None =>
+        Future.successful(
+          Redirect("/login").withNewSession
+            .flashing(
+              "success" -> "Vous avez été déconnecté avec succès."
+            )
+        )
+    }
   }
 
 }

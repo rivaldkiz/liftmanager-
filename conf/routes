@@ -4,7 +4,67 @@
 # ~~~~
 
 # An example controller showing a sample home page
-GET     /                           controllers.HomeController.index()
+#GET     /                           controllers.HomeController.index()
 
 # Map static resources from the /public folder to the /assets URL path
 GET     /assets/*file               controllers.Assets.versioned(path="/public", file: Asset)
+
+#ROUTES D'AUTHENTIFICATION
+GET /           controllers.AuthController.to_login()
+GET /register   controllers.AuthController.to_register()
+GET /login      controllers.AuthController.to_login()
+GET /logout      controllers.AuthController.logout()
+POST /register  controllers.AuthController.register()
+POST /login     controllers.AuthController.login()
+
+
+#ROUTES DE DASHBORD
+GET /dashbord       controllers.UtilisateurController.dashbord()
+GET /dashbord/resident       controllers.UtilisateurController.resident()
+GET /dashbord/technicien       controllers.UtilisateurController.technicien()
+GET /dashbord/admin       controllers.UtilisateurController.admin()
+
+
+#ROUTES POUR LES BATIMENTS
+POST  /batiments          controllers.BatimentController.save
+POST  /batiments/:id      controllers.BatimentController.update(id: Long)
+POST  /batiments/:id/basculer   controllers.BatimentController.basculer(id: Long)
+
+#ROUTES POUR LES ETAGES
+POST  /etages                   controllers.EtageController.save
+POST  /etages/:id               controllers.EtageController.update(id: Long)
+
+
+#ROUTES POUR LES APPELS
+POST  /appels                  controllers.AppelController.save
+POST  /appels/:id/embarquer    controllers.AppelController.embarquer(id: Long)
+POST  /appels/:id/annuler      controllers.AppelController.annuler(id: Long)
+
+
+#ROUTES POUR LES PANNES 
+POST /pannes        controllers.PanneController.save()
+POST  /pannes/:id/resoudre   controllers.PanneController.resoudre(id: Long)
+
+
+#ROUTES POUR LES INTERVENTIONS
+POST /interventions      controllers.InterventionController.save()
+POST  /interventions/:id   controllers.InterventionController.update(id: Long)
+POST  /interventions/:id/prendre-en-charge   controllers.InterventionController.prendreEnCharge(id: Long)
+
+#ROUTES POUR LES NOTIFICATIONS
+POST  /notifications/lues        controllers.NotificationController.toutLire
+POST  /notifications/:id/lue     controllers.NotificationController.lire(id: Long)
+
+#ROUTES POUR LES ASCENSEURS
+POST  /ascenseurs                controllers.AscenseurController.save
+POST  /ascenseurs/:id/basculer   controllers.AscenseurController.basculer(id: Long)
+POST  /ascenseurs/:id            controllers.AscenseurController.update(id: Long)
+
+
+#ROUTES POUR LES UTILISATEURS
+POST  /utilisateurs/:id/statut   controllers.UtilisateurController.changerStatut(id: Long)
+POST  /utilisateurs/:id          controllers.UtilisateurController.modifier(id: Long)
+
+#ROUTES POUR LES SIMULATIONS
+POST  /boost/activer           controllers.BoostController.activer
+POST  /boost/:id/desactiver    controllers.BoostController.desactiver(id: Long)

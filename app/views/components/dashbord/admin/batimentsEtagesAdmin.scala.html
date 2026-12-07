@@ -1,0 +1,279 @@
+@*
+ * Carte « Bâtiments et étages » (administrateur), fermée par défaut
+ * @param batiments        tous les bâtiments
+ * @param tousEtages       tous les étages (nombre de niveaux par bâtiment)
+ * @param idBatiment       bâtiment actif (ses étages sont listés)
+ * @param modifierBatiment route POST de modification d'un bâtiment (idBatiment)
+ * @param basculerBatiment route POST activer / désactiver un bâtiment (idBatiment)
+ * @param creerEtage       route POST de création d'un étage
+ * @param modifierEtage    route POST de modification d'un étage (idEtage)
+ *@
+@(batiments: Seq[models.Batiment],
+  tousEtages: Seq[models.Etage],
+  idBatiment: Option[Long],
+  modifierBatiment: Long => Call,
+  basculerBatiment: Long => Call,
+  creerEtage: Call,
+  modifierEtage: Long => Call)(implicit request: RequestHeader)
+
+@import helper._
+
+@nbNiveaux(id: Long) = @{ tousEtages.count(_.idBatiment == id) }
+@actif = @{ batiments.find(_.idBatiment == idBatiment) }
+@etagesActifs = @{ tousEtages.filter(e => idBatiment.contains(e.idBatiment)).sortBy(_.numero) }
+
+<div class="w-full bg-white rounded-lg border border-slate-200/90 shadow-sm" data-accordion id="batiments-etages-admin">
+  <button type="button" aria-expanded="false" aria-controls="batiments-etages-body" data-accordion-trigger
+          class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50/50 transition-colors cursor-pointer select-none">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[#1e3a8a] text-[20px]">corporate_fare</span>
+      <span class="font-bold text-[15px] text-on-surface">Bâtiments et étages</span>
+    </div>
+    <span class="material-symbols-outlined text-outline text-[20px] transition-transform duration-200" data-accordion-icon>keyboard_arrow_down</span>
+  </button>
+
+  <div id="batiments-etages-body" data-accordion-body class="px-5 pb-5 pt-3 border-t border-slate-100 flex flex-col gap-4 hidden">
+
+    <!-- ===== Liste des bâtiments ===== -->
+    <div>
+      <div class="text-xs font-semibold text-slate-700 mb-2">Parc immobilier enregistré :</div>
+      @if(batiments.isEmpty) {
+        <p class="text-sm text-slate-500 py-4 text-center border border-dashed border-slate-200 rounded">Aucun bâtiment.</p>
+      } else {
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          @for(b <- batiments; id <- b.idBatiment) {
+            <div class="p-3.5 rounded border flex flex-col justify-between @if(idBatiment.contains(id)){ border-[#1e3a8a]/40 bg-blue-50/30 } else { border-slate-200 bg-slate-50/50 }">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-slate-900 truncate">@b.nom</span>
+                @if(b.statut == "ACTIF") {
+                  <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800">Actif</span>
+                } else {
+                  <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-200 text-slate-700">Inactif</span>
+                }
+              </div>
+              <div class="text-xs text-slate-500 mt-1">
+                @b.adresse.getOrElse("Adresse non renseignée") · @nbNiveaux(id) @if(nbNiveaux(id) > 1){niveaux}else{niveau}
+              </div>
+              <div class="flex items-center gap-2 mt-3 pt-2 border-t border-slate-200">
+                <button type="button" class="btn-be-batiment px-2.5 py-1 rounded border border-slate-300 text-xs font-medium text-slate-700 hover:bg-white"
+                        data-url="@modifierBatiment(id)"
+                        data-nom="@b.nom"
+                        data-adresse="@b.adresse.getOrElse("")"
+                        data-description="@b.description.getOrElse("")">
+                  Modifier
+                </button>
+                <form method="POST" action="@basculerBatiment(id)" class="inline">
+                  @CSRF.formField
+                  <input type="hidden" name="idBatimentActif" value="@idBatiment.getOrElse("")">
+                  @if(b.statut == "ACTIF") {
+                    <button type="submit" onclick="return confirm('Désactiver « @b.nom » ?');"
+                            class="px-2.5 py-1 rounded border border-slate-300 text-xs font-medium text-slate-700 hover:bg-white hover:text-red-700">
+                      Désactiver
+                    </button>
+                  } else {
+                    <button type="submit"
+                            class="px-2.5 py-1 rounded border border-slate-300 text-xs font-medium text-slate-700 hover:bg-white hover:text-emerald-700">
+                      Activer
+                    </button>
+                  }
+                </form>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- ===== Étages du bâtiment actif ===== -->
+    @actif.map { bat =>
+      <div class="pt-2">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold text-slate-700">
+            Étages de : <strong class="text-[#1e3a8a]">@bat.nom</strong>
+          </span>
+          <button type="button" id="btn-be-etage-ajouter"
+                  class="h-7 px-2.5 rounded bg-slate-800 hover:bg-slate-900 text-white font-medium text-xs flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]">add</span>
+            <span>Ajouter un étage</span>
+          </button>
+        </div>
+
+        @if(etagesActifs.isEmpty) {
+          <p class="text-sm text-slate-500 py-4 text-center border border-dashed border-slate-200 rounded">Aucun étage pour ce bâtiment.</p>
+        } else {
+          <div class="border border-slate-200 rounded overflow-hidden">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+                <tr>
+                  <th class="py-2 px-3">Numéro</th>
+                  <th class="py-2 px-3">Nom / Désignation</th>
+                  <th class="py-2 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                @for(e <- etagesActifs; idE <- e.idEtage) {
+                  <tr class="hover:bg-slate-50/50">
+                    <td class="py-2 px-3 font-semibold text-slate-900">Niveau @e.numero</td>
+                    <td class="py-2 px-3 text-slate-600">@e.nom.filter(_.trim.nonEmpty).getOrElse("—")</td>
+                    <td class="py-2 px-3 text-right">
+                      <button type="button" class="btn-be-etage-modifier text-slate-600 hover:underline"
+                              data-url="@modifierEtage(idE)"
+                              data-numero="@e.numero"
+                              data-nom="@e.nom.getOrElse("")">
+                        Modifier
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+@* ---------- Modal : modifier un bâtiment ---------- *@
+<div class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" id="modal-be-batiment"
+     role="dialog" aria-modal="true" aria-labelledby="modal-be-batiment-titre">
+  <div class="fixed inset-0 bg-on-surface/40 backdrop-blur-xs" data-close-modal></div>
+  <div class="relative bg-white rounded-lg shadow-xl max-w-md w-full p-6 z-10">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-bold text-[16px] text-on-surface" id="modal-be-batiment-titre">Modifier le bâtiment</h3>
+      <button type="button" data-close-modal aria-label="Fermer" class="text-slate-500 hover:text-on-surface rounded p-1">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    <form method="POST" action="" id="form-be-batiment" class="flex flex-col gap-4">
+      @CSRF.formField
+      <input type="hidden" name="idBatimentActif" value="@idBatiment.getOrElse("")">
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-on-surface" for="be-batiment-nom">Nom</label>
+        <input id="be-batiment-nom" name="nom" type="text" required maxlength="100"
+               class="h-9 px-3 rounded border border-slate-200 text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-on-surface" for="be-batiment-adresse">Adresse</label>
+        <input id="be-batiment-adresse" name="adresse" type="text" maxlength="255"
+               class="h-9 px-3 rounded border border-slate-200 text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-on-surface" for="be-batiment-description">Description</label>
+        <textarea id="be-batiment-description" name="description" rows="3" maxlength="500"
+                  class="px-3 py-2 rounded border border-slate-200 text-sm resize-none focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]"></textarea>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" data-close-modal class="h-9 px-4 rounded border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">Annuler</button>
+        <button type="submit" class="h-9 px-4 rounded bg-[#1e3a8a] text-white text-sm font-semibold hover:opacity-90">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+@* ---------- Modal : ajouter / modifier un étage ---------- *@
+<div class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" id="modal-be-etage"
+     role="dialog" aria-modal="true" aria-labelledby="modal-be-etage-titre">
+  <div class="fixed inset-0 bg-on-surface/40 backdrop-blur-xs" data-close-modal></div>
+  <div class="relative bg-white rounded-lg shadow-xl max-w-sm w-full p-6 z-10">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-bold text-[16px] text-on-surface" id="modal-be-etage-titre">Ajouter un étage</h3>
+      <button type="button" data-close-modal aria-label="Fermer" class="text-slate-500 hover:text-on-surface rounded p-1">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    <form method="POST" action="@creerEtage" id="form-be-etage" class="flex flex-col gap-4">
+      @CSRF.formField
+      <input type="hidden" name="idBatiment" value="@idBatiment.getOrElse("")">
+      <input type="hidden" name="idBatimentActif" value="@idBatiment.getOrElse("")">
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-on-surface" for="be-etage-numero">Numéro</label>
+        <input id="be-etage-numero" name="numero" type="number" min="0" max="200" required
+               class="h-9 px-3 rounded border border-slate-200 text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-on-surface" for="be-etage-nom">Nom / désignation <span class="font-normal text-slate-500">(facultatif)</span></label>
+        <input id="be-etage-nom" name="nom" type="text" maxlength="100" placeholder="ex. Hall d'entrée"
+               class="h-9 px-3 rounded border border-slate-200 text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" data-close-modal class="h-9 px-4 rounded border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">Annuler</button>
+        <button type="submit" id="be-etage-submit" class="h-9 px-4 rounded bg-[#1e3a8a] text-white text-sm font-semibold hover:opacity-90">Créer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // ----- Accordéon (fermé par défaut) -----
+    const carte  = document.getElementById("batiments-etages-admin");
+    const bouton = carte.querySelector("[data-accordion-trigger]");
+    const corps  = carte.querySelector("[data-accordion-body]");
+    const icone  = carte.querySelector("[data-accordion-icon]");
+    bouton.addEventListener("click", function () {
+      const ouvert = bouton.getAttribute("aria-expanded") === "true";
+      bouton.setAttribute("aria-expanded", String(!ouvert));
+      corps.classList.toggle("hidden", ouvert);
+      icone.style.transform = ouvert ? "" : "rotate(180deg)";
+    });
+
+    // ----- Utilitaires modals -----
+    function brancher(modal) {
+      const fermer = () => modal.classList.add("hidden");
+      modal.querySelectorAll("[data-close-modal]").forEach(el => el.addEventListener("click", fermer));
+      document.addEventListener("keydown", e => { if (e.key === "Escape") fermer(); });
+      return () => modal.classList.remove("hidden");
+    }
+
+    // ----- Modal bâtiment -----
+    const modalBat  = document.getElementById("modal-be-batiment");
+    const ouvrirBat = brancher(modalBat);
+    const formBat   = document.getElementById("form-be-batiment");
+
+    carte.querySelectorAll(".btn-be-batiment").forEach(function (b) {
+      b.addEventListener("click", function () {
+        formBat.action = b.dataset.url;
+        document.getElementById("modal-be-batiment-titre").textContent = "Modifier « " + b.dataset.nom + " »";
+        document.getElementById("be-batiment-nom").value         = b.dataset.nom;
+        document.getElementById("be-batiment-adresse").value     = b.dataset.adresse;
+        document.getElementById("be-batiment-description").value = b.dataset.description;
+        ouvrirBat();
+      });
+    });
+
+    // ----- Modal étage (ajout / modification) -----
+    const modalEt   = document.getElementById("modal-be-etage");
+    const ouvrirEt  = brancher(modalEt);
+    const formEt    = document.getElementById("form-be-etage");
+    const urlCreer  = formEt.getAttribute("action");
+    const titreEt   = document.getElementById("modal-be-etage-titre");
+    const numero    = document.getElementById("be-etage-numero");
+    const nom       = document.getElementById("be-etage-nom");
+    const submitEt  = document.getElementById("be-etage-submit");
+
+    const btnAjouter = document.getElementById("btn-be-etage-ajouter");
+    if (btnAjouter) {
+      btnAjouter.addEventListener("click", function () {
+        formEt.reset();
+        formEt.action = urlCreer;
+        titreEt.textContent = "Ajouter un étage";
+        submitEt.textContent = "Créer";
+        ouvrirEt();
+        numero.focus();
+      });
+    }
+
+    carte.querySelectorAll(".btn-be-etage-modifier").forEach(function (b) {
+      b.addEventListener("click", function () {
+        formEt.action = b.dataset.url;
+        titreEt.textContent = "Modifier le niveau " + b.dataset.numero;
+        submitEt.textContent = "Enregistrer";
+        numero.value = b.dataset.numero;
+        nom.value    = b.dataset.nom;
+        ouvrirEt();
+        nom.focus();
+      });
+    });
+  })();
+</script>

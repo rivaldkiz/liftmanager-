@@ -4,6 +4,8 @@ import javax.inject._
 import database.DatabaseConfig
 import models.Utilisateur
 
+import slick.jdbc.GetResult
+
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
@@ -195,6 +197,13 @@ class UtilisateurRepository @Inject() (
     )
   }
 
+  <<<<<<< HEAD
+    =======
+  // =====================================================
+  // 6. CHERCHER UN ROLE PAR SON ID
+  // =====================================================
+
+  >>>>>>> feature / dashbord
   def findRoleById(idRole: Long): Future[Option[String]] = {
     val query = sql"""
     SELECT NOM_ROLE
@@ -205,4 +214,116 @@ class UtilisateurRepository @Inject() (
     db.run(query)
   }
 
+  <<<<<<< HEAD
+    =======
+  // =====================================================
+// 7. VERIFIER SI UN UTILISATEUR EXISTE PAR SON ID
+// =====================================================
+
+  def existsById(idUser: Long): Future[Boolean] = {
+
+    db.run(
+      sql"""
+      SELECT COUNT(*)
+      FROM UTILISATEUR
+      WHERE ID_USER = $idUser
+    """.as[Long]
+    ).map(_.headOption.getOrElse(0L) > 0)
+  }
+
+  // Récupérer tous les utilisateurs (par nom)
+  // Récupérer tous les utilisateurs (sans le mot de passe)
+  def findAll(): Future[Seq[Utilisateur]] = {
+
+    // Lecture d'une ligne : l'ordre doit être exactement celui du SELECT
+    implicit val utilisateurSansMotDePasse: GetResult[Utilisateur] =
+      GetResult(r => {
+
+        val idUser = r.nextLong()
+        val idRole = r.nextLong()
+        val idSimulation = r.nextLongOption()
+        val nom = r.nextString()
+        val email = r.nextString()
+        val telephone = r.nextStringOption()
+        val statut = r.nextString()
+        val dateCreation = r.nextTimestamp().toLocalDateTime
+
+        Utilisateur(
+          idUser = Some(idUser),
+          idRole = idRole,
+          idSimulation = idSimulation,
+          nom = nom,
+          email = email,
+          motDePasse = "", // volontairement non chargé
+          telephone = telephone,
+          statut = statut,
+          dateCreation = dateCreation
+        )
+      })
+
+    db.run(
+      sql"""
+        SELECT ID_USER, ID_ROLE, ID_SIMULATION, NOM, EMAIL, TELEPHONE, STATUT, DATE_CREATION
+        FROM UTILISATEUR
+        ORDER BY NOM
+      """.as[Utilisateur]
+    )
+  }
+
+  // =====================================================
+  // 9. LISTER TOUS LES ROLES (idRole -> NOM_ROLE)
+  // =====================================================
+
+  def findAllRoles(): Future[Map[Long, String]] = {
+
+    db.run(
+      sql"""
+        SELECT ID_ROLE, NOM_ROLE
+        FROM ROLE
+        ORDER BY NOM_ROLE
+      """.as[(Long, String)]
+    ).map(_.toMap)
+  }
+
+  // =====================================================
+  // 10. MODIFIER LES INFORMATIONS D'UN UTILISATEUR
+  //     (sans toucher au mot de passe ni au statut)
+  // =====================================================
+
+  def updateInfos(
+      idUser: Long,
+      nom: String,
+      email: String,
+      telephone: Option[String],
+      idRole: Long
+  ): Future[Int] = {
+
+    db.run(
+      sqlu"""
+        UPDATE UTILISATEUR
+        SET NOM = $nom,
+            EMAIL = $email,
+            TELEPHONE = $telephone,
+            ID_ROLE = $idRole
+        WHERE ID_USER = $idUser
+      """
+    )
+  }
+
+  // =====================================================
+  // 11. MODIFIER LE STATUT D'UN UTILISATEUR
+  // =====================================================
+
+  def updateStatut(idUser: Long, statut: String): Future[Int] = {
+
+    db.run(
+      sqlu"""
+        UPDATE UTILISATEUR
+        SET STATUT = $statut
+        WHERE ID_USER = $idUser
+      """
+    )
+  }
+
+  >>>>>>> feature / dashbord
 }

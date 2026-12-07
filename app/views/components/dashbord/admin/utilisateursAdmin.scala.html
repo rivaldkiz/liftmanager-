@@ -1,0 +1,255 @@
+@*
+ * Carte « Utilisateurs et rôles » (administrateur), fermée par défaut
+ * @param utilisateurs  tous les utilisateurs
+ * @param roles         noms des rôles (idRole -> ADMIN, RESIDENT, TECHNICIEN, SUPERVISEUR)
+ * @param idCourant     administrateur connecté (ses actions sensibles sont protégées)
+ * @param idBatiment    bâtiment actif (pour revenir au même endroit)
+ * @param modifier      route POST de modification (idUser)
+ * @param changerStatut route POST de changement de statut (idUser)
+ *@
+@(utilisateurs: Seq[models.Utilisateur],
+  roles: Map[Long, String],
+  idCourant: Long,
+  idBatiment: Option[Long],
+  modifier: Long => Call,
+  changerStatut: Long => Call)(implicit request: RequestHeader)
+
+@import helper._
+
+@* Comptes réels uniquement : les utilisateurs virtuels appartiennent au Boost *@
+@liste = @{ utilisateurs.filter(_.idSimulation.isEmpty).sortBy(_.nom.toLowerCase) }
+
+@nomRole(idRole: Long) = @{ roles.getOrElse(idRole, "—") }
+
+@couleurRole(role: String) = @{
+  role match {
+    case "ADMIN"       => "bg-[#1e3a8a] text-white"
+    case "TECHNICIEN"  => "bg-blue-100 text-[#1e3a8a]"
+    case "SUPERVISEUR" => "bg-purple-100 text-purple-800"
+    case _             => "bg-slate-100 text-slate-800"
+  }
+}
+
+@statut(s: String) = @{
+  s match {
+    case "ACTIF"     => ("Actif",     "bg-emerald-100 text-emerald-800")
+    case "BLOQUE"    => ("Bloqué",    "bg-red-100 text-red-700")
+    case "DESACTIVE" => ("Désactivé", "bg-slate-200 text-slate-700")
+    case autre       => (autre,       "bg-slate-100 text-slate-700")
+  }
+}
+
+<div class="w-full bg-white rounded-lg border border-slate-200/90 shadow-sm" data-accordion id="utilisateurs-admin">
+  <button type="button" aria-expanded="false" aria-controls="utilisateurs-admin-body" data-accordion-trigger
+          class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50/50 transition-colors cursor-pointer select-none">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[#1e3a8a] text-[20px]">group</span>
+      <span class="font-bold text-[15px] text-on-surface">Utilisateurs et rôles (@liste.size)</span>
+    </div>
+    <span class="material-symbols-outlined text-outline text-[20px] transition-transform duration-200" data-accordion-icon>keyboard_arrow_down</span>
+  </button>
+
+  <div id="utilisateurs-admin-body" data-accordion-body class="px-5 pb-5 pt-3 border-t border-slate-100 flex flex-col gap-3.5 hidden">
+
+    <!-- Recherche -->
+    <div class="relative w-full sm:w-72">
+      <input id="recherche-utilisateur" type="text" placeholder="Rechercher par nom ou email..."
+             class="w-full h-8 pl-8 pr-3 rounded border border-slate-300 text-xs focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+      <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[16px]">search</span>
+    </div>
+
+    <div class="w-full overflow-x-auto border border-slate-200 rounded">
+      <table class="w-full text-left text-xs whitespace-nowrap">
+        <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+          <tr>
+            <th class="py-2.5 px-3">Nom</th>
+            <th class="py-2.5 px-3">Email</th>
+            <th class="py-2.5 px-3">Rôle</th>
+            <th class="py-2.5 px-3">Statut</th>
+            <th class="py-2.5 px-3 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for(u <- liste; id <- u.idUser) {
+            @defining(id == idCourant) { estMoi =>
+              <tr class="ligne-utilisateur @if(estMoi){ bg-blue-50/20 } else { hover:bg-slate-50/50 }"
+                  data-recherche="@u.nom.toLowerCase @u.email.toLowerCase">
+                <td class="py-2.5 px-3 text-slate-900 @if(estMoi){ font-bold } else { font-semibold }">
+                  @u.nom@if(estMoi){ (vous)}
+                </td>
+                <td class="py-2.5 px-3 text-slate-600">@u.email</td>
+                <td class="py-2.5 px-3">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold @couleurRole(nomRole(u.idRole))">@nomRole(u.idRole)</span>
+                </td>
+                <td class="py-2.5 px-3">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold @statut(u.statut)._2">@statut(u.statut)._1</span>
+                </td>
+                <td class="py-2.5 px-3 text-right">
+                  <div class="inline-flex items-center gap-1.5">
+                    <button type="button"
+                            class="btn-utilisateur-modifier px-2 py-0.5 rounded border border-slate-200 hover:bg-slate-50 font-medium text-slate-700"
+                            data-url="@modifier(id)"
+                            data-nom="@u.nom"
+                            data-email="@u.email"
+                            data-telephone="@u.telephone.getOrElse("")"
+                            data-role="@u.idRole"
+                            data-moi="@estMoi">
+                      Modifier
+                    </button>
+
+                    @if(estMoi) {
+                      <span class="text-[11px] text-slate-400 italic px-1">Statut protégé (votre compte)</span>
+                    } else {
+                      <form method="POST" action="@changerStatut(id)" class="inline">
+                        @CSRF.formField
+                        <input type="hidden" name="idBatimentActif" value="@idBatiment.getOrElse("")">
+                        @if(u.statut == "ACTIF") {
+                          <input type="hidden" name="statut" value="DESACTIVE">
+                          <button type="submit" onclick="return confirm('Désactiver le compte de @u.nom ?');"
+                                  class="px-2 py-0.5 rounded border border-slate-200 hover:bg-red-50 hover:text-red-700 font-medium text-slate-700">
+                            Désactiver
+                          </button>
+                        } else {
+                          <input type="hidden" name="statut" value="ACTIF">
+                          <button type="submit"
+                                  class="px-2 py-0.5 rounded border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 font-medium text-slate-700">
+                            @if(u.statut == "BLOQUE") { Débloquer } else { Activer }
+                          </button>
+                        }
+                      </form>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+    <p id="utilisateurs-vide" class="hidden text-xs text-slate-500 text-center py-3">Aucun utilisateur ne correspond à la recherche.</p>
+  </div>
+</div>
+
+@* ---------- Modal de modification ---------- *@
+<div class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" id="modal-utilisateur"
+     role="dialog" aria-modal="true" aria-labelledby="modal-utilisateur-titre">
+  <div class="fixed inset-0 bg-on-surface/40 backdrop-blur-xs" data-close-modal></div>
+
+  <div class="relative bg-white rounded-lg shadow-xl max-w-md w-full p-6 z-10">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-bold text-[16px] text-on-surface" id="modal-utilisateur-titre">Modifier l'utilisateur</h3>
+      <button type="button" data-close-modal aria-label="Fermer" class="text-slate-500 hover:text-on-surface rounded p-1">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <form method="POST" action="" id="form-utilisateur" class="flex flex-col gap-4">
+      @CSRF.formField
+      <input type="hidden" name="idBatimentActif" value="@idBatiment.getOrElse("")">
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-on-surface" for="utilisateur-nom">Nom</label>
+        <input id="utilisateur-nom" name="nom" type="text" required maxlength="100"
+               class="h-9 px-3 rounded border border-slate-200 text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-on-surface" for="utilisateur-email">Email</label>
+        <input id="utilisateur-email" name="email" type="email" required maxlength="150"
+               class="h-9 px-3 rounded border border-slate-200 text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-on-surface" for="utilisateur-telephone">Téléphone</label>
+        <input id="utilisateur-telephone" name="telephone" type="tel" maxlength="20"
+               class="h-9 px-3 rounded border border-slate-200 text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a]">
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-on-surface" for="utilisateur-role">Rôle</label>
+        <select id="utilisateur-role" name="idRole"
+                class="h-9 px-3 rounded border border-slate-200 bg-white text-sm focus:outline-none focus:border-[#1e3a8a] focus:ring-1 focus:ring-[#1e3a8a] disabled:bg-slate-50 disabled:text-slate-500">
+          @for((idR, nom) <- roles.toSeq.sortBy(_._2)) {
+            <option value="@idR">@nom</option>
+          }
+        </select>
+        <span id="utilisateur-role-info" class="hidden text-[11px] text-slate-500">Vous ne pouvez pas modifier votre propre rôle.</span>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" data-close-modal
+                class="h-9 px-4 rounded border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          Annuler
+        </button>
+        <button type="submit" class="h-9 px-4 rounded bg-[#1e3a8a] text-white text-sm font-semibold hover:opacity-90">
+          Enregistrer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // ----- Accordéon (fermé par défaut) -----
+    const carte  = document.getElementById("utilisateurs-admin");
+    const bouton = carte.querySelector("[data-accordion-trigger]");
+    const corps  = carte.querySelector("[data-accordion-body]");
+    const icone  = carte.querySelector("[data-accordion-icon]");
+    bouton.addEventListener("click", function () {
+      const ouvert = bouton.getAttribute("aria-expanded") === "true";
+      bouton.setAttribute("aria-expanded", String(!ouvert));
+      corps.classList.toggle("hidden", ouvert);
+      icone.style.transform = ouvert ? "" : "rotate(180deg)";
+    });
+
+    // ----- Recherche par nom ou email -----
+    const recherche = document.getElementById("recherche-utilisateur");
+    const lignes    = carte.querySelectorAll(".ligne-utilisateur");
+    const vide      = document.getElementById("utilisateurs-vide");
+    recherche.addEventListener("input", function () {
+      const terme = recherche.value.trim().toLowerCase();
+      let visibles = 0;
+      lignes.forEach(function (l) {
+        const ok = l.dataset.recherche.includes(terme);
+        l.classList.toggle("hidden", !ok);
+        if (ok) visibles++;
+      });
+      vide.classList.toggle("hidden", visibles > 0);
+    });
+
+    // ----- Modal de modification -----
+    const modal     = document.getElementById("modal-utilisateur");
+    const form      = document.getElementById("form-utilisateur");
+    const titre     = document.getElementById("modal-utilisateur-titre");
+    const nom       = document.getElementById("utilisateur-nom");
+    const email     = document.getElementById("utilisateur-email");
+    const telephone = document.getElementById("utilisateur-telephone");
+    const role      = document.getElementById("utilisateur-role");
+    const roleInfo  = document.getElementById("utilisateur-role-info");
+
+    function fermer() { modal.classList.add("hidden"); }
+
+    carte.querySelectorAll(".btn-utilisateur-modifier").forEach(function (b) {
+      b.addEventListener("click", function () {
+        form.action     = b.dataset.url;
+        titre.textContent = "Modifier « " + b.dataset.nom + " »";
+        nom.value       = b.dataset.nom;
+        email.value     = b.dataset.email;
+        telephone.value = b.dataset.telephone;
+        role.value      = b.dataset.role;
+
+        // Son propre rôle n'est pas modifiable (évite de perdre l'accès admin)
+        const estMoi = b.dataset.moi === "true";
+        role.disabled = estMoi;
+        roleInfo.classList.toggle("hidden", !estMoi);
+
+        modal.classList.remove("hidden");
+        nom.focus();
+      });
+    });
+
+    modal.querySelectorAll("[data-close-modal]").forEach(el => el.addEventListener("click", fermer));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") fermer(); });
+  })();
+</script>

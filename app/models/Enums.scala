@@ -18,8 +18,9 @@ object Enums {
     val values = Seq(Actif, Inactif)
   }
   object DirectionAscenseur {
-    val Montee = "MONTEE"; val Descente = "DESCENTE"; val Arret = "ARRET"
-    val values = Seq(Montee, Descente, Arret)
+
+    val Montee = "MONTEE"; val Descend = "DESCENTE"; val Arret = "ARRET"
+    val values = Seq(Montee, Descend, Arret)
   }
   object EtatAscenseur {
     val Arret = "ARRET"; val Montee = "MONTEE"; val Descente = "DESCENTE";
@@ -77,7 +78,9 @@ object Enums {
   }
   object TypeAction {
     val Connexion = "CONNEXION"; val Deconnexion = "DECONNEXION";
-    val AppelCree = "APPEL_CREE"
+    val Inscription = "INSCRIPTION";
+    val AppelCree = "APPEL_CREE";
+    val AppelAnnule = "APPEL_ANNULE";
     val AppelAffecte = "APPEL_AFFECTE"; val Embarquement = "EMBARQUEMENT";
     val Debarquement = "DEBARQUEMENT"
     val AscenseurDeplace = "ASCENSEUR_DEPLACE";
@@ -87,10 +90,18 @@ object Enums {
     val SimulationDemarree = "SIMULATION_DEMARREE";
     val SimulationArretee = "SIMULATION_ARRETEE"
     val UtilisateurBloque = "UTILISATEUR_BLOQUE";
-    val UtilisateurModifie = "UTILISATEUR_MODIFIE"
+    val UtilisateurModifie = "UTILISATEUR_MODIFIE";
+    val InterventionCreee = "INTERVENTION_CREEE";
+    val InterventionTerminee = "INTERVENTION_TERMINEE";
+    val InterventionModifiee = "INTERVENTION_MODIFIEE";
+    val BatimentCree = "BATIMENT_CREE";
+    val BatimentModifie = "BATIMENT_MODIFIE";
+    val AscenseurCree = "ASCENSEUR_CREE";
+    val AscenseurModifie = "ASCENSEUR_MODIFIE"
     val values = Seq(
       Connexion,
       Deconnexion,
+      Inscription,
       AppelCree,
       AppelAffecte,
       Embarquement,
@@ -103,7 +114,15 @@ object Enums {
       SimulationDemarree,
       SimulationArretee,
       UtilisateurBloque,
-      UtilisateurModifie
+      UtilisateurModifie,
+      InterventionCreee,
+      InterventionTerminee,
+      InterventionModifiee,
+      AppelAnnule,
+      BatimentCree,
+      AscenseurModifie,
+      AscenseurCree,
+      BatimentModifie
     )
   }
 }
